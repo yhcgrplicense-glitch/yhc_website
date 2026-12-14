@@ -154,6 +154,8 @@ export function renderWork(content, korean) {
       while (points.length && points[0].time < time - 420) points.shift();
       context.clearRect(0, 0, innerWidth, innerHeight);
       context.strokeStyle = getComputedStyle(filters.querySelector('[aria-pressed="true"]')).backgroundColor;
+      const selected = filters.querySelector('[aria-pressed="true"]');
+      context.strokeStyle = getComputedStyle(selected).getPropertyValue('--category-color').trim();
       context.lineWidth = 1.25;
       context.lineCap = 'round';
       for (let index = 1; index < points.length; index++) {
