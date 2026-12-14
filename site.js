@@ -121,7 +121,6 @@ if (isContact) {
 
 if (document.body.classList.contains('home-page')) {
   const intro = document.querySelector('.intro h1');
-  const callout = document.querySelector('.contact-callout');
   language.href = initialKorean ? './' : '?lang=ko';
   if (initialKorean) {
     document.documentElement.lang = 'ko';
@@ -130,8 +129,6 @@ if (document.body.classList.contains('home-page')) {
       <span class="intro-line">바탕으로 <strong>문화적 경험</strong>과 <strong>미디어 콘텐츠</strong>를</span>
       <span class="intro-line">디자인합니다.</span>
     `;
-    callout.querySelector('h2').textContent = '문의';
-    callout.querySelector('p').textContent = '새로운 프로젝트에 대한 이야기를 기다립니다.';
   }
 
   const gallery = document.querySelector('.gallery');
