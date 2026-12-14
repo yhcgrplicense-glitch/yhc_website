@@ -14,6 +14,28 @@ footer.innerHTML = `
   <div class="footer-social"><a href="https://www.instagram.com/yhcgrp/" aria-label="YHC Group on Instagram"><img src="./assets/076e1ff0ea7fac7d.svg" width="23" height="23" alt=""></a></div>
 `;
 
+if (!isContact) {
+  footer.insertAdjacentHTML('afterend', `
+    <div class="floating-actions">
+      <button type="button" class="page-back floating-top" aria-label="Back to top" hidden><span aria-hidden="true"></span></button>
+      <a class="floating-contact" href="./contact.html" data-contact>Contact</a>
+    </div>
+  `);
+  const topButton = document.querySelector('.floating-top');
+
+  function syncTopButton() {
+    topButton.hidden = scrollY <= 0;
+  }
+
+  topButton.addEventListener('click', () => {
+    const behavior = matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth';
+    window.scrollTo({ top: 0, behavior });
+  });
+  addEventListener('scroll', syncTopButton, { passive: true });
+  addEventListener('pageshow', syncTopButton);
+  syncTopButton();
+}
+
 function setLanguageLinks(korean) {
   document.querySelectorAll('[data-contact]').forEach(link => {
     link.href = korean ? './contact.html?lang=ko' : './contact.html';
@@ -24,6 +46,7 @@ function setLanguageLinks(korean) {
     else url.searchParams.delete('lang');
     link.href = url;
   });
+  document.querySelector('.floating-top')?.setAttribute('aria-label', korean ? '맨 위로' : 'Back to top');
   language?.setAttribute('aria-label', korean ? 'Switch to English' : '한국어로 전환');
 }
 
@@ -102,7 +125,11 @@ if (document.body.classList.contains('home-page')) {
   language.href = initialKorean ? './' : '?lang=ko';
   if (initialKorean) {
     document.documentElement.lang = 'ko';
-    intro.innerHTML = '<strong class="wordmark">YHC GROUP</strong>은 <strong>공간의 고유한 감각</strong>을 바탕으로 <strong>문화적 경험</strong>과 <strong>미디어 콘텐츠</strong>를 디자인합니다.';
+    intro.innerHTML = `
+      <span class="intro-line"><strong class="wordmark">YHC GROUP</strong>은 <strong>공간의 고유한 감각</strong>을</span>
+      <span class="intro-line">바탕으로 <strong>문화적 경험</strong>과 <strong>미디어 콘텐츠</strong>를</span>
+      <span class="intro-line">디자인합니다.</span>
+    `;
     callout.querySelector('h2').textContent = '문의';
     callout.querySelector('p').textContent = '새로운 프로젝트에 대한 이야기를 기다립니다.';
   }
