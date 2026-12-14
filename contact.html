@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Get in touch with YHC Group about your project.">
+  <title>Contact | YHC GROUP</title>
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./site.js"></script>
+</head>
+<body class="contact-page">
+  <header class="header">
+    <a class="brand" href="./" aria-label="YHC Group home"><img src="./assets/e3988999db5d2acb.png" alt="YHC Group"></a>
+    <nav aria-label="Primary navigation">
+      <a href="./work.html">Work</a><a href="./about.html">About</a><a href="./contact.html" aria-current="page" data-contact>Contact</a>
+      <button class="language" type="button" aria-label="한국어"><img src="./assets/6cdad7c128dbc9a9.svg" width="22" height="22" alt=""></button>
+    </nav>
+  </header>
+  <main class="contact-layout">
+    <section class="contact-intro">
+      <h1 data-copy="heading">Have a<br> project<br> in mind?</h1>
+      <p>새로운 프로젝트에 대한 이야기를 기다립니다.</p>
+    </section>
+    <form class="inquiry">
+      <div class="form-heading"><strong data-copy="inquiry">Project inquiry</strong><span data-copy="required">All fields are required</span></div>
+      <label class="field"><span data-copy="name">Contact name</span><input name="name" autocomplete="name" placeholder="Enter your name." required></label>
+      <div class="field">
+        <label for="phone" data-copy="phone">Phone number</label>
+        <div class="phone">
+          <select name="code" aria-label="Country calling code">
+            <option value="+82" data-copy="korea">KR +82</option><option value="+1">US / CA +1</option><option value="+44">UK +44</option><option value="+81">JP +81</option><option value="+86">CN +86</option><option value="">Other</option>
+          </select><input id="phone" name="phone" type="tel" autocomplete="tel-national" placeholder="010-0000-0000" required>
+        </div>
+      </div>
+      <label class="field"><span data-copy="company">Company</span><input name="company" autocomplete="organization" placeholder="Enter your company name." required></label>
+      <label class="field"><span data-copy="email">Email</span><input name="email" type="email" autocomplete="email" placeholder="name@company.com" required></label>
+      <label class="field"><span data-copy="date">Preferred project date</span><input name="date" type="date" required></label>
+      <label class="field"><span data-copy="project">Tell us about your project</span><textarea name="project" placeholder="Please tell us about your project goals, estimated budget, and any challenges you are facing." required></textarea></label>
+      <label class="consent"><input name="consent" type="checkbox" required><span data-copy="consent">[Required] I agree to the collection and use of personal information.</span></label>
+      <button class="submit" type="submit" data-copy="submit">Submit inquiry</button>
+      <p class="form-note" role="status"></p>
+    </form>
+  </main>
+  <footer class="footer"></footer>
+</body>
+</html>
