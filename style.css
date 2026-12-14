@@ -116,6 +116,7 @@ button{cursor:pointer}
 .floating-contact{
   display:grid;place-items:center;width:clamp(116px,10.7vw,154px);min-height:44px;border-radius:999px;color:#fff;font-size:.95rem;
   background:linear-gradient(45deg,#086ECF 0%,#12EDF0 100%);
+  background:linear-gradient(45deg,#2133B5 24%,#086ECF 49%,#12EDF0 76%);
   background-size:250% 250%;
   animation:contactGradient 6s ease-in-out infinite;
 }
@@ -160,6 +161,19 @@ button{cursor:pointer}
 .work-toolbar{margin:0 4.2%}
 .work-filters{display:flex;flex-wrap:wrap;gap:14px;margin:clamp(55px,8vw,120px) 0 16px}
 .work-filters>*{display:grid;place-items:center;min-width:135px;min-height:48px;padding:0 16px;border:0;border-radius:50px;background:#1e1e1e;font-size:.875rem;font-weight:700}
+.work-filters{
+  --filter-width:clamp(96px,10vw,144px);
+  --filter-gap:clamp(8px,1.04vw,15px);
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
+  width:min(100%,calc(3 * var(--filter-width) + 2 * var(--filter-gap)));
+  gap:var(--filter-gap);margin:clamp(54px,8.47vw,122px) 0 clamp(24px,3.33vw,48px);
+}
+.work-filters button{
+  display:grid;place-items:center;min-width:0;height:clamp(42px,3.82vw,55px);
+  padding:0 4px;border:0;border-radius:50px;background:#1e1e1e;color:white;text-align:center;
+  font-size:clamp(.75rem,3.65vw,.875rem);font-weight:700;line-height:1;white-space:nowrap;
+  transition:background-color .22s;
+}
 .work-list{width:min(88%,882px);margin:auto;display:grid;gap:30px}
 .work-list a{position:relative}
 .work-page .contact-callout{padding-top:clamp(90px,14vw,205px)}
@@ -180,10 +194,11 @@ button{cursor:pointer}
 .work-page .work-toolbar{margin:0 4.24%}
 .work-page .work-toolbar .page-back{display:grid;width:clamp(34px,2.99vw,43px);height:clamp(34px,2.99vw,43px)}
 .work-page .work-filters{gap:clamp(8px,1.04vw,15px);margin:clamp(54px,8.47vw,122px) 0 clamp(24px,3.33vw,48px)}
-.work-page .work-filters button{width:clamp(96px,10vw,144px);min-width:0;min-height:clamp(42px,3.82vw,55px);padding:4px 10px 0;background:#1e1e1e;color:white;transition:background-color .22s}
+.work-page .work-filters button{width:clamp(96px,10vw,144px);min-width:0;min-height:clamp(42px,3.82vw,55px);padding:0 6px;line-height:1;white-space:nowrap;background:#1e1e1e;color:white;transition:background-color .22s}
 .work-filters [data-category="media"]{--category-color:#8460dc;--category-gradient:radial-gradient(ellipse at center,#8460dc 40%,#9381f4 100%);--category-ink:#010101}
 .work-filters [data-category="production"]{--category-color:#39fac0;--category-ink:#010101}
 .work-filters [data-category="contribution"]{--category-color:#ecf6a3;--category-ink:#010101}
+.work-filters [data-category="contribution"]{--category-color:#E8F792;--category-ink:#010101}
 .work-page .work-filters button[aria-pressed="true"],.work-page .work-filters button:hover,.work-page .work-filters button:focus-visible{background-color:var(--category-color);background-image:var(--category-gradient,none);color:var(--category-ink);filter:none}
 .work-page .work-list{width:min(84%,61.25vw,1060px);gap:clamp(16px,2.08vw,30px)}
 .work-page .work-list > a{display:block}
@@ -208,4 +223,3 @@ button{cursor:pointer}
 .work-more a{text-decoration:underline;text-underline-offset:4px}
 @media(max-width:740px){.work-page .work-list{width:90%}}
 @media(prefers-reduced-motion:reduce){.home-page .gallery-column{transform:none}}
-
