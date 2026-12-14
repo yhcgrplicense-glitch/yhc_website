@@ -8,14 +8,13 @@ function photo(file, height, crop = [], eager = false) {
 }
 
 function backLink(href, label) {
-  return `<a class="page-back" href="${href}" aria-label="${label}"><img src="./assets/cb1cf21262c518b2.svg" alt=""></a>`;
+  return `<a class="page-back" href="${href}" aria-label="${label}"><span aria-hidden="true"></span></a>`;
 }
 
 export function renderAbout(content, korean) {
   const logos = clientLogos.map(([left, top, width, height, x, y, w, h]) =>
     `<span style="left:${left / 10.9}%;top:${top / 3.085}%;width:${width / 10.9}%;height:${height / 3.085}%"><img src="./assets/3b46631e5d006ed6.png" alt="" loading="lazy" style="left:${x}%;top:${y}%;width:${w}%;height:${h}%"></span>`
   ).join('');
-  const contact = `./contact.html${korean ? '?lang=ko' : ''}`;
   content.innerHTML = `
     <header class="about-title"><h1>Space-based startup &amp; media art group</h1>
       <p lang="ko">YHC GROUP(와이에이치씨 그룹)은 공간감각을 기반으로 다양한 콘텐츠를 설계하고 문화를 디자인하고 있습니다.</p>
@@ -24,7 +23,6 @@ export function renderAbout(content, korean) {
     <div class="about-statement">
       <p>${korean ? '예술과 기술이 융합된 콘텐츠를 자체 개발, 연구하고 있으며, 공간에 특화된 콘텐츠를 기획하고 제작하고 있습니다.' : 'YHC GROUP designs <strong>cultural experiences</strong> and <strong>media content</strong> grounded in a <strong>unique sense of space.</strong>'}</p>
       <ul aria-label="Disciplines"><li>Media art</li><li>Production</li><li>Contribution</li><li>Branding</li><li>Spatial design</li><li>Visual</li><li>Motion</li><li>Architecture</li></ul>
-      <div class="about-side"><a href="#" class="about-top" aria-label="Back to top"><img src="./assets/ed0d9b0c9d513546.svg" alt=""></a><a class="about-contact" href="${contact}" data-contact>Contact</a></div>
     </div>
     ${photo('f0c863c501c17583.png', 867)}
     <div class="about-fields">
