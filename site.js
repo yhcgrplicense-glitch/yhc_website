@@ -122,14 +122,7 @@ if (isContact) {
 if (document.body.classList.contains('home-page')) {
   const intro = document.querySelector('.intro h1');
   language.href = initialKorean ? './' : '?lang=ko';
-  if (initialKorean) {
-    document.documentElement.lang = 'ko';
-    intro.innerHTML = `
-      <span class="intro-line"><strong class="wordmark">YHC GROUP</strong>은 <strong>공간의 고유한 감각</strong>을</span>
-      <span class="intro-line">바탕으로 <strong>문화적 경험</strong>과 <strong>미디어 콘텐츠</strong>를</span>
-      <span class="intro-line">디자인합니다.</span>
-    `;
-  }
+  intro.lang = 'en';
 
   const gallery = document.querySelector('.gallery');
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
