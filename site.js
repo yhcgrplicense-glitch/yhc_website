@@ -55,6 +55,14 @@ setLanguageLinks(initialKorean);
 
 if (isContact) {
   const form = document.querySelector('.inquiry');
+  const inquiryFields = [...form.querySelectorAll('.field input, .field textarea')];
+  function syncSubmitColor() {
+    form.classList.toggle('has-inquiry-content', inquiryFields.some(field => field.value.trim() !== ''));
+  }
+  form.addEventListener('input', syncSubmitColor);
+  form.addEventListener('change', syncSubmitColor);
+  addEventListener('pageshow', syncSubmitColor);
+  syncSubmitColor();
   const copy = {
     heading: '프로젝트가<br>있으신가요?', inquiry: '프로젝트 문의', required: '모든 항목은 필수입니다',
     name: '성함', phone: '연락처', korea: '한국 +82', company: '회사명', email: '이메일',
@@ -144,6 +152,7 @@ if (document.body.classList.contains('home-page')) {
       card.style.setProperty('--delay', `${columnIndex * 45}ms`);
       card.dataset.id = id;
       card.innerHTML = `<span class="card-media"><img src="./assets/${file}" alt="" decoding="async" ${row < 2 ? '' : 'loading="lazy"'}></span><span class="card-caption">${title}<span aria-hidden="true">+</span></span>`;
+      card.innerHTML = `<span class="card-media"><img src="./assets/${file}" alt="" decoding="async" ${row < 2 ? '' : 'loading="lazy"'}></span><span class="card-caption">${title}</span>`;
       lane.append(card);
       cards.push(card);
     });
