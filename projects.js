@@ -44,6 +44,60 @@ export const projects = {
     footerHeight: 652,
     production: false
   },
+  "four-seasons-for-you": {
+    title: "4 SEASONS\nFOR YOU",
+    credits: [["Service", "Media Wall"]],
+    media: [["four-seasons-for-you-1.jpg", 810], ["four-seasons-for-you-2.jpg", 445], ["four-seasons-for-you-3.jpg", 445], ["four-seasons-for-you-4.jpg", 444], ["four-seasons-for-you-5.jpg", 447]],
+    info: [["WHAT WE DID", "병원에 머무는 환자와 가족을 위해 사계절의 변화를 미디어월에 담았다. 봄의 생명력에서 겨울의 고요함까지, 계절이 바뀌는 흐름에 회복의 시간을 겹쳐 놓았다. 같은 장면을 여러 번 마주하는 병원 환경을 고려해 색의 변화와 움직임을 부드럽게 조절했다."], ["사용 툴", "Unreal Engine, After Effects, Cinema 4D, Adobe Photoshop, Adobe Illustrator, Substance 3D, Redshift Renderer"]],
+    articleHeight: 530,
+    footerHeight: 552,
+    production: false
+  },
+  "ss-silk-road": {
+    title: "SS SILK ROAD",
+    credits: [["Date", "2021"], ["Venue", "성수나눔공유센터"], ["Service", "Projection Mapping / Motion Graphics / Generative Graphics"]],
+    media: [["ss-silk-road-1.jpg", 810], ["ss-silk-road-2.jpg", 2160], ["ss-silk-road-3.jpg", 1033]],
+    info: [["WHAT WE DID", "성동구 미디어아트 축제에서 성수나눔공유센터 외벽을 화면으로 삼았다. 건물의 윤곽을 따라 입자가 흩어지고 다시 모이면서 팬데믹으로 끊겼던 시간과 관계가 이어지는 과정을 그린다. 관객이 건물 주변을 걸으면 바라보는 각도에 따라 그래픽과 건축물의 형태가 다르게 겹쳐 보인다."], ["사용 기술", "Projection Mapping, Media Facade, Generative Graphics, Real-time Visual System"], ["사용 툴", "TouchDesigner, MadMapper, Unreal Engine, After Effects, Cinema 4D, Blender, Ableton Live, Resolume Arena, Adobe Photoshop, Illustrator"]],
+    articleHeight: 530,
+    footerHeight: 552,
+    production: false
+  },
+  "code-register-of-identity": {
+    title: "CODE:\nREGISTER OF IDENTITY",
+    credits: [["Date", "2021"], ["Venue", "온라인 전시"], ["Service", "Interactive Media Art Pavilion"]],
+    media: [["code-register-of-identity-1.jpg", 810], ["code-register-of-identity-2.jpg", 784], ["code-register-of-identity-3.jpg", 1309]],
+    info: [["WHAT WE DID", "관객이 QR 코드로 입력한 정보와 심장박동 데이터를 실시간으로 빛과 소리로 바꾸는 미디어아트 파빌리온이다. 구조물 안의 입자와 그래픽은 관객마다 다른 생체 신호에 반응한다. 팬데믹 시기에 제작한 이 작품은 익명의 참여자가 자신의 데이터를 통해 공간에 어떤 흔적을 남기는지 탐구한다."], ["사용 기술", "Audio Reactive Visuals, Bio Data Interaction (Heart Rate), QR Code-based Data Input, Real-time Generative Graphics"], ["사용 툴", "TouchDesigner, Unreal Engine, Rhino 3D, MadMapper, Ableton Live"]],
+    articleHeight: 530,
+    footerHeight: 552,
+    production: false
+  },
+  "artificial-forest-seoul": {
+    title: "ARTIFICIAL FOREST\n(SEOUL)",
+    credits: [["Date", "2022"], ["Venue", "렌더아웃풋"], ["Service", "Audio Interactive Art / Pavilion / Installation Art"]],
+    media: [["artificial-forest-seoul-1.jpg", 810], ["artificial-forest-seoul-2.jpg", 1920], ["artificial-forest-seoul-3.jpg", 808], ["artificial-forest-seoul-4.jpg", 1445]],
+    info: [["WHAT WE DID", "알루미늄 구조물에 수직으로 세운 LED 바가 나무처럼 공간을 채운다. 소리에 맞춰 빛의 밀도와 리듬이 달라지고, 관객이 그 사이를 걸으면 가까운 조명과 멀리 보이는 도시의 불빛이 겹친다. 도시 한가운데에서 빛과 소리로 숲의 감각을 경험하는 설치 작품이다."], ["사용 기술", "LED Mapping, Audio Reactive Lighting System, Spatial Light Installation"], ["사용 툴", "TouchDesigner, MadMapper, Ableton Live, Rhino 3D, Adobe After Effects, Cinema 4D"]],
+    articleHeight: 530,
+    footerHeight: 552,
+    production: false
+  },
+  "disorient-ringularity": {
+    title: "DISORIENT:\nRINGULARITY",
+    credits: [["Date", "2022"], ["Venue", "김희수아트센터"], ["Service", "Motion Detection / Pavilion / Installation Art"]],
+    media: [["disorient-ringularity-1.jpg", 810], ["disorient-ringularity-2.jpg", 1920], ["disorient-ringularity-3.jpg", 1080], ["disorient-ringularity-4.jpg", 1931], ["disorient-ringularity-5.jpg", 1364]],
+    info: [["WHAT WE DID", "‘disorient’ 시리즈의 두 번째 작품은 회전하는 블랙홀의 고리 모양 특이점에서 출발한다. 어두운 구조물 안에서 관객이 움직이면 센서가 이를 감지해 투사된 입자와 빛의 흐름을 바꾼다. 고리 안팎의 경계가 흔들리면서 관객은 자신이 서 있는 위치와 방향을 새롭게 가늠하게 된다."], ["사용 기술", "Projection Mapping, Motion Detection Interaction, Spatial Data Visualization"], ["사용 툴", "TouchDesigner, Unity, Rhino 3D, MadMapper, Unreal Engine, Adobe After Effects, Cinema 4D"]],
+    articleHeight: 530,
+    footerHeight: 552,
+    production: false
+  },
+  "personal-media-art-test": {
+    title: "PERSONAL MEDIA\nART TEST",
+    credits: [["Date", "2022"], ["Venue", "랜더아웃풋"], ["Service", "Projection Mapping / Web Interaction"]],
+    media: [["personal-media-art-test-1.jpg", 810], ["personal-media-art-test-2.jpg", 1920], ["personal-media-art-test-3.jpg", 1443], ["personal-media-art-test-4.jpg", 768]],
+    info: [["WHAT WE DID", "관객이 웹 화면에서 선택한 답에 따라 각기 다른 그래픽이 실시간으로 만들어진다. 알고리즘이 입력 데이터를 시각 패턴으로 바꾸고, 프로젝터가 그 결과를 공간에 펼친다. 관객은 자신의 선택이 주변 풍경을 어떻게 바꾸는지 직접 확인할 수 있다."], ["사용 기술", "Projection Mapping, Data-driven Visual System, Web-based Interaction, Real-time Generative Graphics"], ["사용 툴", "TouchDesigner, MadMapper, WebGL, JavaScript (Web Interaction)"]],
+    articleHeight: 530,
+    footerHeight: 552,
+    production: false
+  },
   "sageun-documentary": {
     title: "SAGEUN URBAN\nREGENERATION SUPPORT\nCENTER ARCHIVING\nDOCUMENTARY",
     credits: [["Client","Sageun Urban Regeneration Support Center, Saranggwananum Association"],["Date","2023"],["Director","YunHyuk Chang"],["D.O.P","Yoonho Jang"]],

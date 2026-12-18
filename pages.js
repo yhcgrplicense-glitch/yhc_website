@@ -44,7 +44,13 @@ const workFrames = {
     ['4ef6b4de69dd965f.png', 'Artificial Shadow — Gallery Sejul', 'code-gallery-sejul'],
     ['46176a382b3c39f3.png', 'The Operator: #2 Notated Human', 'notated-human'],
     ['f0c863c501c17583.png', 'CODE: Exposing Identity — Platform-L', 'code-platform-l'],
-    ['da69777b035e7b51.png', 'CODE: inherent identity', 'code-inherent-identity']
+    ['da69777b035e7b51.png', 'CODE: inherent identity', 'code-inherent-identity'],
+    ["four-seasons-for-you-1.jpg", "4 SEASONS FOR YOU", "four-seasons-for-you"],
+    ["ss-silk-road-1.jpg", "SS SILK ROAD", "ss-silk-road"],
+    ["code-register-of-identity-1.jpg", "CODE: REGISTER OF IDENTITY", "code-register-of-identity"],
+    ["artificial-forest-seoul-1.jpg", "ARTIFICIAL FOREST (SEOUL)", "artificial-forest-seoul"],
+    ["disorient-ringularity-1.jpg", "DISORIENT: RINGULARITY", "disorient-ringularity"],
+    ["personal-media-art-test-1.jpg", "PERSONAL MEDIA ART TEST", "personal-media-art-test"]
   ],
   production: [
     ['artist-talk-1.jpg', 'Artist Talk (Branding)', 'artist-talk'],
