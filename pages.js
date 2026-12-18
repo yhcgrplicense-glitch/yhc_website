@@ -47,11 +47,16 @@ const workFrames = {
     ['da69777b035e7b51.png', 'CODE: inherent identity', 'code-inherent-identity']
   ],
   production: [
-    ['308e3b4ae0f1b863.png', 'Lone Digger', 'lone-digger'],
-    ['c052019f50cde082.png', 'Production still — studio'],
+    ['artist-talk-1.jpg', 'Artist Talk (Branding)', 'artist-talk'],
+    ['c052019f50cde082.png', 'Lost Face of a Musical 1895 Making Film', 'lost-face'],
     ['8baaa95bea56c5da.png', 'Lone Digger', 'lone-digger'],
-    ['0f5c97da916f6f2d.png', 'Production still — portrait'],
-    ['d8b007724e6beed8.png', '공감 2021']
+    ['0f5c97da916f6f2d.png', 'Waited', 'waited'],
+    ['d8b007724e6beed8.png', '공감 2021', 'gonggam'],
+    ['aa234feff59983e1.png', 'Sageun Archiving Documentary', 'sageun-documentary'],
+    ['884e46ad8c0e5b88.png', '2021 Gugak Artist Lab', 'gugak-artist-lab'],
+    ['silk-road-1.jpg', 'Asia Culture Map — Silk Road', 'silk-road'],
+    ['seongsu-1.jpg', 'Seongsu Silk Road', 'seongsu'],
+    ['ergosphere-1.jpg', 'disorient: Ergosphere', 'ergosphere']
   ],
   contribution: []
 };
@@ -127,10 +132,6 @@ export function renderWork(content, korean) {
     }).join('');
     cards = [...list.querySelectorAll('.work-card')];
     queueCards();
-    if (category === 'production') {
-      const extras = ['sageun-documentary', 'gugak-artist-lab'];
-      list.insertAdjacentHTML('beforeend', `<nav class="work-more" aria-label="More production work">${extras.map(id => `<a href="./project.html?id=${id}${query}">${projects[id].title.replaceAll('\n', ' ')}</a>`).join('')}</nav>`);
-    }
   }
   const initial = new URL(location.href).searchParams.get('category');
   renderCategory(Object.hasOwn(workFrames, initial) ? initial : 'media');
@@ -153,7 +154,6 @@ export function renderWork(content, korean) {
       frame = undefined;
       while (points.length && points[0].time < time - 420) points.shift();
       context.clearRect(0, 0, innerWidth, innerHeight);
-      context.strokeStyle = getComputedStyle(filters.querySelector('[aria-pressed="true"]')).backgroundColor;
       const selected = filters.querySelector('[aria-pressed="true"]');
       context.strokeStyle = getComputedStyle(selected).getPropertyValue('--category-color').trim();
       context.lineWidth = 1.25;
@@ -186,7 +186,8 @@ export function renderWork(content, korean) {
 
 export function renderProject(content, korean, url) {
   const id = url.searchParams.get('id');
-  const project = Object.hasOwn(projects, id) ? projects[id] : undefined;
+  const legacyId = ['lone-digger', 'lost-face', 'lone-digger', 'waited', 'gonggam'][url.searchParams.get('still')];
+  const project = Object.hasOwn(projects, id) ? projects[id] : projects[legacyId];
   const still = url.searchParams.get('still');
   const frame = /^[0-4]$/.test(still ?? '') ? workFrames.production[Number(still)] : undefined;
   const artwork = frame ? [still, frame[0], 270, frame[1]] : columns.flat().find(([number]) => String(number) === url.searchParams.get('photo'));

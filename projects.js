@@ -61,8 +61,72 @@ export const projects = {
     articleHeight: 585,
     footerHeight: 597,
     production: true
+  },
+  "lost-face": {
+    title: "LOST FACE OF A MUSICAL\n1895 MAKING FILM",
+    credits: [["Client", "Giioii, Seoul Performing Arts Company, ifland, maniamind"], ["Director", "YunHyuk Chang"], ["D.O.P", "Daniel Choi"], ["Camera Assistant", "Yeram Kim, YoonHo Jang"], ["Edit", "YunHyuk Chang"]],
+    media: [["lost-face-1.jpg", 813], ["lost-face-2.jpg", 806], ["lost-face-3.jpg", 806], ["lost-face-4.jpg", 806], ["lost-face-5.jpg", 806], ["lost-face-6.jpg", 806], ["lost-face-7.jpg", 806], ["lost-face-8.jpg", 806], ["lost-face-9.jpg", 806], ["lost-face-10.jpg", 806], ["lost-face-11.jpg", 806], ["lost-face-12.jpg", 806]],
+    info: [],
+    articleHeight: 649,
+    footerHeight: 597,
+    production: true
+  },
+  "waited": {
+    title: "WAITED",
+    credits: [["Artist", "SWRY"], ["Executive Director", "YunHyuk Chang"], ["Director", "Daniel Choi"], ["D.O.P", "Haemin Lee"], ["Camera Assistant", "Jiyong Lee, YoonHo Jang"], ["Art", "YunHyuk Chang"], ["VFX", "Hyunjoon Lee"], ["Edit", "Daniel Choi"]],
+    media: [["waited-1.jpg", 813], ["waited-2.jpg", 806], ["waited-3.jpg", 806], ["waited-4.jpg", 806]],
+    info: [],
+    articleHeight: 649,
+    footerHeight: 597,
+    production: true
+  },
+  "gonggam": {
+    title: "GONGGAM 2021",
+    credits: [["Client", "team Scale, Weekly Gonggam Magazine"], ["Director", "YunHyuk Chang"], ["D.O.P", "Haemin Lee"], ["Camera Assistant", "Yoonho Jang"], ["Edit", "Yoonho Jang"]],
+    media: [["gonggam-1.jpg", 813], ["gonggam-2.jpg", 806], ["gonggam-3.jpg", 806], ["gonggam-4.jpg", 806]],
+    info: [],
+    articleHeight: 583,
+    footerHeight: 597,
+    production: true
+  },
+  "silk-road": {
+    title: "ASIA CULTURE MAP\nSILK ROAD – THE ROAD OF HAECHO",
+    credits: [["Client", "GIST (Gwangju Institute of Science and Technology)"], ["Director", "YunHyuk Chang"], ["D.O.P", "Yoonho Jang"], ["Camera Assistant", "Sam Hong"], ["Title/VFX", "YunHyuk Chang"], ["Edit", "Yoonho Jang"]],
+    media: [["silk-road-1.jpg", 813], ["silk-road-2.jpg", 806], ["silk-road-3.jpg", 806], ["silk-road-4.jpg", 806], ["silk-road-5.jpg", 806]],
+    info: [],
+    articleHeight: 649,
+    footerHeight: 597,
+    production: true
+  },
+  "seongsu": {
+    title: "SEONGSU URBAN REGENERATION\nMEDIA ART FESTIVAL\n〈SEONGSU SILK ROAD〉",
+    credits: [["Client", "Seongdong-gu Office, Seongsu Urban Regeneration Support Center, Seongsusien co-operative"], ["Director", "YunHyuk Chang"], ["D.O.P", "Yoonho Jang"], ["Camera Assistant", "Hong Sam, Yongtaek Shin"], ["Edit", "Yoonho Jang"], ["Color Grading", "Sooyeon Jo"]],
+    media: [["seongsu-1.jpg", 813], ["seongsu-2.jpg", 806]],
+    info: [],
+    articleHeight: 715,
+    footerHeight: 597,
+    production: true
+  },
+  "ergosphere": {
+    title: "EXHIBITION ARCHIVING\nDISORIENT: ERGOSPHERE",
+    credits: [["Client", "Media art team SXs"], ["Director", "YunHyuk Chang"], ["D.O.P", "Yoonho Jang"], ["Camera Assistant", "Sunguk Seo"], ["Edit", "Yoonho Jang"]],
+    media: [["ergosphere-1.jpg", 813], ["ergosphere-2.jpg", 806], ["ergosphere-3.jpg", 806], ["ergosphere-4.jpg", 806]],
+    info: [],
+    articleHeight: 649,
+    footerHeight: 597,
+    production: true
+  },
+  "artist-talk": {
+    title: "ARTIST TALK (BRANDING)",
+    credits: [["Artist", "Joo Jihan"], ["Director", "YoonHo Jang"], ["D.O.P", "YoonHo Jang"], ["Color Grading", "YunHyuk Chang"], ["Edit", "Yoonho Jang"]],
+    media: [["artist-talk-1.jpg", 813], ["artist-talk-2.jpg", 806], ["artist-talk-3.jpg", 806], ["artist-talk-4.jpg", 806]],
+    info: [],
+    articleHeight: 583,
+    footerHeight: 597,
+    production: true
   }
 };
+
 
 // Match home photographs to the corresponding Figma project frames.
 export const featuredProjects = {
