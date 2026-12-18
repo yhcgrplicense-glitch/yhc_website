@@ -50,7 +50,7 @@ function setLanguageLinks(korean) {
   language?.setAttribute('aria-label', korean ? 'Switch to English' : '한국어로 전환');
 }
 
-const initialKorean = page.searchParams.get('lang') === 'ko';
+const initialKorean = isContact ? page.searchParams.get('lang') !== 'en' : page.searchParams.get('lang') === 'ko';
 setLanguageLinks(initialKorean);
 
 if (isContact) {
@@ -63,35 +63,22 @@ if (isContact) {
   form.addEventListener('change', syncSubmitColor);
   addEventListener('pageshow', syncSubmitColor);
   syncSubmitColor();
-  const copy = {
-    heading: '프로젝트가<br>있으신가요?', inquiry: '프로젝트 문의', required: '모든 항목은 필수입니다',
-    name: '성함', phone: '연락처', korea: '한국 +82', company: '회사명', email: '이메일',
-    date: '희망 프로젝트 일정', project: '프로젝트 소개',
-    consent: '[필수] 개인정보 수집 및 이용에 동의합니다.',
-    submit: '문의 보내기'
-  };
-  const placeholders = {
-    name: '성함을 입력해 주세요.', company: '회사명을 입력해 주세요.',
-    project: '프로젝트의 목표와 예상 예산, 현재 고민하고 계신 내용을 알려주세요.'
-  };
-  const labels = [...document.querySelectorAll('[data-copy]')].map(node => [node, node.innerHTML]);
-  const englishPlaceholders = Object.fromEntries(Object.keys(placeholders).map(name => [name, form.elements[name].placeholder]));
+  const labels = [...form.closest('main').querySelectorAll('[data-copy]')].map(node => [node, node.innerHTML]);
+  const fields = [...form.querySelectorAll('[data-en-placeholder]')].map(node => [node, node.placeholder]);
   let korean = initialKorean;
 
   function renderContact() {
     document.documentElement.lang = korean ? 'ko' : 'en';
     setLanguageLinks(korean);
-    labels.forEach(([node, original]) => node.innerHTML = korean ? copy[node.dataset.copy] : original);
-    for (const [name, value] of Object.entries(korean ? placeholders : englishPlaceholders)) {
-      form.elements[name].placeholder = value;
-    }
+    labels.forEach(([node, original]) => node.innerHTML = korean ? original : node.dataset.en);
+    fields.forEach(([node, original]) => node.placeholder = korean ? original : node.dataset.enPlaceholder);
     form.querySelector('.form-note').textContent = '';
   }
   renderContact();
   language.addEventListener('click', () => {
     korean = !korean;
     if (korean) page.searchParams.set('lang', 'ko');
-    else page.searchParams.delete('lang');
+    else page.searchParams.set('lang', 'en');
     history.replaceState(null, '', page);
     renderContact();
   });
