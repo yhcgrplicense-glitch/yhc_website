@@ -191,8 +191,23 @@ export const projects = {
 };
 
 
-// Match home photographs to the corresponding Figma project frames.
+// Link home photographs to verified portfolio projects.
 export const featuredProjects = {
+  57: 'four-seasons-for-you',
+  60: 'artificial-forest-seoul',
+  68: 'four-seasons-for-you',
+  69: 'four-seasons-for-you',
+  70: 'ss-silk-road',
+  75: 'ss-silk-road',
+  76: 'disorient-ringularity',
+  77: 'artificial-forest-seoul',
+  78: 'artificial-forest-seoul',
+  79: 'personal-media-art-test',
+  80: 'four-seasons-for-you',
+  81: 'artificial-forest-seoul',
+  83: 'personal-media-art-test',
+  84: 'code-register-of-identity',
+
   54: 'code-inherent-identity',
   58: 'code-platform-l',
   65: 'code-inherent-identity',
