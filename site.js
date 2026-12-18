@@ -131,15 +131,14 @@ if (document.body.classList.contains('home-page')) {
     column.forEach(([id, file, height, label], row) => {
       const card = document.createElement('a');
       const project = featuredProjects[id];
-      const title = label;
+      card.setAttribute('aria-label', label);
       card.href = `./project.html?${project ? `id=${project}` : `photo=${id}`}&from=home${languageQuery}`;
       card.className = 'card';
       card.style.setProperty('--height', height);
       card.style.setProperty('--entry-x', `${(columnIndex - 1.5) * 38}px`);
       card.style.setProperty('--delay', `${columnIndex * 45}ms`);
       card.dataset.id = id;
-      card.innerHTML = `<span class="card-media"><img src="./assets/${file}" alt="" decoding="async" ${row < 2 ? '' : 'loading="lazy"'}></span><span class="card-caption">${title}<span aria-hidden="true">+</span></span>`;
-      card.innerHTML = `<span class="card-media"><img src="./assets/${file}" alt="" decoding="async" ${row < 2 ? '' : 'loading="lazy"'}></span><span class="card-caption">${title}</span>`;
+      card.innerHTML = `<span class="card-media"><img src="./assets/${file}" alt="" decoding="async" ${row < 2 ? '' : 'loading="lazy"'}></span>`;
       lane.append(card);
       cards.push(card);
     });
