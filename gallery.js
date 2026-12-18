@@ -10,7 +10,7 @@ export const columns = [
     [85, "81031c44063fb909.png", 207, "Digital art gallery"]
   ],
   [
-    [111, "46176a382b3c39f3.png", 200, "Immersive screen installation"],
+    [111, "46176a382b3c39f3.png", 200, "The Operator: #2 Notated Human"],
     [58, "04eab15970d052b0.png", 213, "Green tower projection"],
     [65, "756c23ee79049904.png", 249, "Green installation"],
     [73, "a0f8b706c22a0417.png", 222, "Floor projection"],

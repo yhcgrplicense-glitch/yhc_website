@@ -40,9 +40,9 @@ export function renderAbout(content, korean) {
 
 const workFrames = {
   media: [
-    ['81031c44063fb909.png', 'The Operator: AI Prototype', 'the-operator', [128.39, 1030.05, -14.21, -291.28]],
+    ['81031c44063fb909.png', 'The Operator: #1 Prototype', 'the-operator', [128.39, 1030.05, -14.21, -291.28]],
     ['4ef6b4de69dd965f.png', 'CODE: Exposing Identity — Gallery Sejul', 'code-gallery-sejul'],
-    ['46176a382b3c39f3.png', 'Immersive screen installation', 'the-operator'],
+    ['46176a382b3c39f3.png', 'The Operator: #2 Notated Human', 'notated-human'],
     ['f0c863c501c17583.png', 'CODE: Exposing Identity — Platform-L', 'code-platform-l'],
     ['da69777b035e7b51.png', 'CODE: inherent identity', 'code-inherent-identity']
   ],

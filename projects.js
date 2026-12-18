@@ -1,9 +1,18 @@
 export const projects = {
   "the-operator": {
-    title: "THE OPERATOR:\nAI PROTOTYPE",
-    credits: [["Date","2023"],["Venue","서울"],["Service","Media Art / Installation Art"]],
-    media: [["81031c44063fb909.png",811,128.39,1026.88,-14.24,-185.86],["81031c44063fb909.png",808,128.39,1030.05,-14.21,-291.28],["81031c44063fb909.png",810,128.39,1028.46,-14.15,-602.44],["2d23bf072ae177ad.png",691],["81031c44063fb909.png",810,128.39,1028.46,-14.23,-706.76],["81031c44063fb909.png",810,128.39,1028.46,-14.23,-500.24],["81031c44063fb909.png",657,128.39,1267.97,-14.19,-1150.4]],
-    info: [["WHAT WE DID","‘THE OPERATOR’ 시리즈의 첫 번째 작품 프로토타입은인간과 인공지능 간의 대화 구조를 기반으로 생성되는미디어 환경을 실험한 인터랙티브 설치 작업이다. 한 명의 관객이 대화의 주체로 참여하고, 두 개의인공지능은 주어진 주제를 바탕으로 서로 다른 관점에서대화를 전개한다."],["사용 기술","Bio Data Interaction (Fingerprint, Heart Rate), Person Detection, LED Mapping, Surround Audio System, Multi-channel Visual System"],["사용 툴","TouchDesigner, Ableton Live, MadMapper, Light Console System, Rhino 3D, Blender, Unreal Engine, Adobe After Effects"]],
+    title: "THE OPERATOR:\n#1 PROTOTYPE",
+    credits: [["Date", "2023"], ["Venue", "한국콘텐츠진흥원, 서울"], ["Service", "Interactive Pavilion / Surround Audio / Installation Art"]],
+    media: [["81031c44063fb909.png", 811, 128.39, 1026.88, -14.24, -185.86], ["81031c44063fb909.png", 808, 128.39, 1030.05, -14.21, -291.28], ["81031c44063fb909.png", 810, 128.39, 1028.46, -14.15, -602.44], ["2d23bf072ae177ad.png", 691], ["81031c44063fb909.png", 810, 128.39, 1028.46, -14.23, -706.76], ["81031c44063fb909.png", 810, 128.39, 1028.46, -14.23, -500.24], ["81031c44063fb909.png", 657, 128.39, 1267.97, -14.19, -1150.4]],
+    info: [["WHAT WE DID", "관객이 질문을 던지면 두 인공지능이 서로 다른 관점에서 대화를 이어간다. 시스템은 대화의 흐름을 실시간으로 분석해 여러 화면의 추상적인 이미지와 공간을 채우는 소리로 바꾼다. 관객은 질문을 통해 대화를 시작하고 작품을 작동시키는 오퍼레이터가 된다."], ["사용 기술", "AI Dialogue System, Real-time Generative Visuals, Multi-channel Display, Surround Audio System"], ["사용 툴", "TouchDesigner, Unreal Engine, MadMapper, Ableton Live, Light Console System, Rhino 3D, Blender, Adobe After Effects"]],
+    articleHeight: 576,
+    footerHeight: 588,
+    production: false
+  },
+  "notated-human": {
+    title: "THE OPERATOR:\n#2 NOTATED HUMAN",
+    credits: [["Date", "2023–2024"], ["Venue", "서울"], ["Service", "Interactive Pavilion / Surround Audio / Installation Art"]],
+    media: [["46176a382b3c39f3.png", 810], ["notated-human-cctv.jpg", 932]],
+    info: [["WHAT WE DID", "관객이 여러 화면으로 둘러싸인 공간에 들어서면 CCTV가 움직임을 기록하고 인공지능이 이를 분석한다. 영상과 데이터의 조각들이 여러 화면에 나뉘어 나타난다. 관객은 화면을 바라보는 동시에 자신도 관찰과 기록의 대상이 되는 경험을 한다. 작품은 감시 시스템이 사람을 어떤 데이터로 기록하고 해석하는지 묻는다."], ["사용 기술", "Live Data Capture (CCTV), AI-based Analysis System, Multi-channel Display, Surround Audio System, Person Detection Interaction"], ["사용 툴", "TouchDesigner, Unreal Engine, MadMapper, Ableton Live, Light Console System, Rhino 3D, Blender, Adobe After Effects"]],
     articleHeight: 576,
     footerHeight: 588,
     production: false
@@ -135,5 +144,5 @@ export const featuredProjects = {
   65: 'code-inherent-identity',
   71: 'the-operator',
   85: 'the-operator',
-  111: 'the-operator'
+  111: 'notated-human'
 };
