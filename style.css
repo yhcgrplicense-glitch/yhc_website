@@ -136,7 +136,8 @@ button{cursor:pointer}
 .about-method{padding:clamp(24px,2.7vw,45px) 0 clamp(32px,6.6vw,100px)}
 .about-pair{display:grid;grid-template-columns:618fr 463fr;gap:1%}
 .about-page .contact-callout{padding:clamp(100px,14.8vw,235px) 0 clamp(80px,8vw,130px)}
-.project-page .header{position:absolute;width:100%;background:transparent}
+.project-page .header{position:fixed;inset:0 0 auto;width:100%;background:linear-gradient(#0008,transparent);pointer-events:none}
+.project-page .header a{pointer-events:auto;filter:drop-shadow(0 1px 3px #0008)}
 .project-hero,.work-toolbar{position:relative}
 .page-back{display:inline-grid;place-items:center;width:44px;height:44px;border:1px solid #fff;border-radius:50%;color:#fff}
 .page-back span{display:block;width:20px;height:9px;background:currentColor;clip-path:polygon(0 50%,38% 0,38% 41%,100% 41%,100% 59%,38% 59%,38% 100%)}
@@ -223,4 +224,3 @@ button{cursor:pointer}
 .work-more a{text-decoration:underline;text-underline-offset:4px}
 @media(max-width:740px){.work-page .work-list{width:90%}}
 @media(prefers-reduced-motion:reduce){.home-page .gallery-column{transform:none}}
-
