@@ -11,12 +11,39 @@ toggle.innerHTML = '<img src="./menu.svg" alt="">';
 const drawer = document.createElement('dialog');
 drawer.id = 'mobile-menu';
 drawer.setAttribute('aria-label', 'Navigation');
-drawer.innerHTML = '<button type="button" aria-label="Close menu"><img src="./menu-close.svg" alt=""></button>';
+drawer.innerHTML = '<button type="button" aria-label="Close menu"><img src="./714a370ae19bd3d6.svg" alt=""></button>';
 header.append(toggle, drawer);
 
+const language = nav.querySelector('.language');
+const picker = document.createElement('div');
+picker.className = 'locale-picker';
+picker.setAttribute('role', 'group');
+picker.setAttribute('aria-label', 'Language');
+picker.innerHTML = `
+  <img src="./assets/6cdad7c128dbc9a9.svg" width="22" height="22" alt="">
+  <button type="button" data-lang="en" aria-label="English">EN</button>
+  <img src="./74ce9fe82d772495.svg" alt="">
+  <button type="button" data-lang="ko" aria-label="한국어">KR</button>`;
+picker.addEventListener('click', event => {
+  const target = event.target.closest('button')?.dataset.lang;
+  if (!target) return;
+  if (language.tagName === 'BUTTON') {
+    if (document.documentElement.lang !== target) language.click();
+    return;
+  }
+  const url = new URL(location.href);
+  if (target === 'ko') url.searchParams.set('lang', 'ko');
+  else url.searchParams.delete('lang');
+  if (url.href !== location.href) location.assign(url);
+});
+
 function syncMenu() {
-  if (mobile.matches) drawer.append(nav);
+  if (mobile.matches) {
+    nav.append(picker);
+    drawer.append(nav);
+  }
   else {
+    picker.remove();
     drawer.close();
     header.querySelector('.brand').after(nav);
   }
