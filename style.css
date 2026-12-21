@@ -224,3 +224,11 @@ button{cursor:pointer}
 .work-more a{text-decoration:underline;text-underline-offset:4px}
 @media(max-width:740px){.work-page .work-list{width:90%}}
 @media(prefers-reduced-motion:reduce){.home-page .gallery-column{transform:none}}
+
+.language-picker{position:relative;pointer-events:auto}
+.language-picker .language{padding:0}
+.language[aria-expanded="true"]{background:#1a1a1a}
+#language-options:not([hidden]){display:flex;position:absolute;top:100%;right:0;padding:4px;gap:2px;background:#121212;border:1px solid #ffffff40;border-radius:28px;box-shadow:0 3px 14px #0004}
+#language-options button{border:0;background:transparent;color:white;min-width:44px;height:40px;font-size:13px;font-weight:700;border-radius:24px}
+#language-options button:is(:hover,:focus-visible){background:#444}
+#language-options button[aria-pressed="true"]{background:white;color:#111}
