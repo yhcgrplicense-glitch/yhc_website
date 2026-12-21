@@ -182,7 +182,7 @@ export const projects = {
   "artist-talk": {
     title: "ARTIST TALK (BRANDING)",
     credits: [["Artist", "Joo Jihan"], ["Director", "YoonHo Jang"], ["D.O.P", "YoonHo Jang"], ["Color Grading", "YunHyuk Chang"], ["Edit", "Yoonho Jang"]],
-    media: [["artist-talk-2.jpg", 806], ["artist-talk-1.jpg", 813], ["artist-talk-3.jpg", 806], ["artist-talk-4.jpg", 806]],
+    media: [["artist-talk-1.jpg", 813], ["artist-talk-2.jpg", 806], ["artist-talk-3.jpg", 806], ["artist-talk-4.jpg", 806]],
     info: [],
     articleHeight: 583,
     footerHeight: 597,
