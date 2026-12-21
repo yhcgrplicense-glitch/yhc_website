@@ -224,11 +224,22 @@ button{cursor:pointer}
 .work-more a{text-decoration:underline;text-underline-offset:4px}
 @media(max-width:740px){.work-page .work-list{width:90%}}
 @media(prefers-reduced-motion:reduce){.home-page .gallery-column{transform:none}}
-
-.language-picker{position:relative;pointer-events:auto}
-.language-picker .language{padding:0}
-.language[aria-expanded="true"]{background:#1a1a1a}
-#language-options:not([hidden]){display:flex;position:absolute;top:100%;right:0;padding:4px;gap:2px;background:#121212;border:1px solid #ffffff40;border-radius:28px;box-shadow:0 3px 14px #0004}
-#language-options button{border:0;background:transparent;color:white;min-width:44px;height:40px;font-size:13px;font-weight:700;border-radius:24px}
-#language-options button:is(:hover,:focus-visible){background:#444}
-#language-options button[aria-pressed="true"]{background:white;color:#111}
+.header nav .language{
+  --open:130px;--space:16px;pointer-events:auto;display:flex;align-items:center;justify-content:center;
+  width:44px;height:44px;margin-block:-10px;padding:0;border:1px solid transparent;border-radius:999px;
+  color:#fff;background:transparent;font-size:14px;font-weight:700;letter-spacing:.04em;
+  transition:width .24s ease,height .24s ease,border-color .2s;
+}
+.language img{flex:none}
+.language span{overflow:hidden;white-space:nowrap;width:0;opacity:0;transition:width .24s ease,opacity .16s,margin .24s ease}
+.header nav .language:is(:hover,:focus-visible){width:var(--open);height:64px;border-color:#ffffff55;background:transparent}
+.language:is(:hover,:focus-visible) span{width:1.6em;margin-left:var(--space);opacity:1}
+@media(max-width:740px),(hover:none){
+  .header nav .language,.header nav .language:is(:hover,:focus-visible){--space:6px;width:68px;height:40px;font-size:12px;border-color:#ffffff55}
+  .language span{width:1.6em;margin-left:var(--space);opacity:1}
+}
+@media(max-width:360px){
+  .header nav .language,.header nav .language:is(:hover,:focus-visible){width:50px;--space:3px;font-size:11px}
+  .header .brand img{max-width:27vw}
+}
+@media(prefers-reduced-motion:reduce){.header nav .language,.language span{transition:none}}

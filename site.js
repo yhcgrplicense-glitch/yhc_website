@@ -5,61 +5,9 @@ import { renderAbout, renderWork, renderProject } from './pages.js';
 const email = 'yhcgrp.contact@gmail.com';
 const page = new URL(location.href);
 const isContact = document.body.classList.contains('contact-page');
-function setupLanguageMenu() {
-  const original = document.querySelector('.language');
-  if (!original) return;
-  const wrap = document.createElement('div');
-  wrap.className = 'language-picker';
-  wrap.innerHTML = `<button type="button" class="language" aria-expanded="false" aria-controls="language-options"></button>
-    <div id="language-options" hidden>
-      <button type="button" data-lang="en" lang="en">EN</button>
-      <button type="button" data-lang="ko" lang="ko">KR</button>
-    </div>`;
-  const trigger = wrap.querySelector('.language');
-  const options = wrap.querySelector('#language-options');
-  trigger.append(...original.childNodes);
-  original.replaceWith(wrap);
-  function show(open) {
-    trigger.setAttribute('aria-expanded', String(open));
-    options.hidden = !open;
-  }
-  wrap.addEventListener('pointerenter', e => {
-    if (e.pointerType === 'mouse') show(true);
-  });
-  wrap.addEventListener('pointerleave', e => {
-    if (e.pointerType === 'mouse' && !options.contains(document.activeElement)) show(false);
-  });
-  trigger.addEventListener('click', e => show(e.pointerType === 'mouse' || options.hidden));
-  wrap.addEventListener('focusout', e => {
-    if (!wrap.contains(e.relatedTarget)) show(false);
-  });
-  document.addEventListener('keydown', e => {
-    if (e.key === 'Escape' && !options.hidden) {
-      if (wrap.contains(document.activeElement)) trigger.focus();
-      show(false);
-    }
-  });
-  document.addEventListener('pointerdown', e => {
-    if (!wrap.contains(e.target)) show(false);
-  });
-  options.addEventListener('click', e => {
-    const lang = e.target.dataset.lang;
-    if (!lang) return;
-    trigger.focus({preventScroll:true});
-    show(false);
-    if (e.target.getAttribute('aria-pressed') === 'true') return;
-    if (isContact) {
-      trigger.dispatchEvent(new CustomEvent('selectlanguage', {detail:lang}));
-      return;
-    }
-    const url = new URL(location.href);
-    if (lang === 'ko') url.searchParams.set('lang', lang);
-    else url.searchParams.delete('lang');
-    location.assign(url);
-  });
-  return trigger;
-}
-const language = setupLanguageMenu();
+const language = document.querySelector('.language');
+const languageLabel = document.createElement('span');
+language?.append(languageLabel);
 const footer = document.querySelector('.footer');
 
 footer.innerHTML = `
@@ -101,10 +49,16 @@ function setLanguageLinks(korean) {
     link.href = url;
   });
   document.querySelector('.floating-top')?.setAttribute('aria-label', korean ? '맨 위로' : 'Back to top');
-  language?.setAttribute('aria-label', korean ? '언어 선택' : 'Select language');
-  document.querySelectorAll('#language-options button').forEach(button => {
-    button.setAttribute('aria-pressed', String(button.dataset.lang === (korean ? 'ko' : 'en')));
-  });
+  if (language) {
+    languageLabel.textContent = korean ? 'EN' : 'KR';
+    language.setAttribute('aria-label', korean ? 'Switch to English' : '한국어로 전환');
+    if (!isContact) {
+      const target = new URL(location.href);
+      if (korean) target.searchParams.delete('lang');
+      else target.searchParams.set('lang', 'ko');
+      language.href = target.href;
+    }
+  }
 }
 
 const initialKorean = isContact ? page.searchParams.get('lang') !== 'en' : page.searchParams.get('lang') === 'ko';
@@ -132,8 +86,8 @@ if (isContact) {
     form.querySelector('.form-note').textContent = '';
   }
   renderContact();
-  language.addEventListener('selectlanguage', e => {
-    korean = e.detail === 'ko';
+  language.addEventListener('click', () => {
+    korean = !korean;
     if (korean) page.searchParams.set('lang', 'ko');
     else page.searchParams.set('lang', 'en');
     history.replaceState(null, '', page);
