@@ -166,10 +166,10 @@ button{cursor:pointer}
 .work-filters{display:flex;flex-wrap:wrap;gap:14px;margin:clamp(55px,8vw,120px) 0 16px}
 .work-filters>*{display:grid;place-items:center;min-width:135px;min-height:48px;padding:0 16px;border:0;border-radius:50px;background:#1e1e1e;font-size:.875rem;font-weight:700}
 .work-filters{
-  --filter-width:clamp(118px,10vw,144px);
+  --filter-width:clamp(96px,10vw,144px);
   --filter-gap:clamp(8px,1.04vw,15px);
-  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));
-  width:min(100%,calc(4 * var(--filter-width) + 3 * var(--filter-gap)));
+    display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
+  width:min(100%,calc(3 * var(--filter-width) + 2 * var(--filter-gap)));
   gap:var(--filter-gap);margin:clamp(54px,8.47vw,122px) 0 clamp(24px,3.33vw,48px);
 }
 .work-filters button{
