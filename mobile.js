@@ -24,6 +24,11 @@ picker.innerHTML = `
   <button type="button" data-lang="en" aria-label="English">EN</button>
   <img src="./74ce9fe82d772495.svg" alt="">
   <button type="button" data-lang="ko" aria-label="한국어">KR</button>`;
+function syncLocale() {
+  for (const option of picker.querySelectorAll('button')) {
+    option.setAttribute('aria-pressed', String(option.dataset.lang === document.documentElement.lang));
+  }
+}
 picker.addEventListener('click', event => {
   const target = event.target.closest('button')?.dataset.lang;
   if (!target) return;
@@ -51,6 +56,7 @@ function syncMenu() {
 syncMenu();
 mobile.addEventListener('change', syncMenu);
 toggle.addEventListener('click', () => {
+  syncLocale();
   drawer.showModal();
   toggle.setAttribute('aria-expanded', 'true');
 });

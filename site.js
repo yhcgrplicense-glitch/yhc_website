@@ -39,8 +39,17 @@ if (!isContact) {
 }
 
 function setLanguageLinks(korean) {
+  const title = korean ? '프로젝트 문의하기' : 'Contact';
+  const callout = document.querySelector('.contact-callout');
+  if (callout) {
+    callout.querySelector('h2').textContent = title;
+    callout.querySelector('p').textContent = korean
+      ? '아이디어를 공간의 경험으로 구현합니다.'
+      : 'Have a project in mind? Let’s talk.';
+  }
   document.querySelectorAll('[data-contact]').forEach(link => {
-    link.href = korean ? './contact.html?lang=ko' : './contact.html';
+    if (link.classList.contains('floating-contact')) link.textContent = title;
+    link.href = korean ? './contact.html?lang=ko' : './contact.html?lang=en';
   });
   document.querySelectorAll('.brand, nav a:not(.language):not([data-contact])').forEach(link => {
     const url = new URL(link.href);
