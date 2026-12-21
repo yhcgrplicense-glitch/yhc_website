@@ -346,3 +346,19 @@ body:not(.contact-page) .footer{
   .project-article dl>div{grid-template-columns:94px minmax(0,1fr)}
   .project-article h1{overflow-wrap:anywhere}
 }
+
+/* Home: dock floating controls above the footer when it enters view. */
+.home-page .floating-actions{
+  bottom:max(calc(clamp(24px,4vh,54px) + env(safe-area-inset-bottom)), var(--footer-clearance,0px));
+}
+body.home-page .footer{
+  grid-template-columns:auto minmax(0,1fr) auto;
+  padding-inline:2.1% 3%;
+  padding-bottom:calc(24px + env(safe-area-inset-bottom));
+}
+.home-page .footer .footer-social{grid-area:1 / 3;margin:0;justify-self:end;gap:0}
+@media(max-width:740px){
+  body.home-page .footer{grid-template-columns:minmax(0,1fr) auto;padding-inline:4%}
+  .home-page .footer .footer-social{grid-area:1 / 2}
+  .home-page .footer p{grid-area:2 / 1 / auto / -1}
+}

@@ -16,6 +16,11 @@ footer.innerHTML = `
   <div class="footer-social"><a href="https://www.instagram.com/yhcgrp/" aria-label="YHC Group on Instagram"><img src="./assets/076e1ff0ea7fac7d.svg" width="23" height="23" alt=""></a></div>
 `;
 
+if (document.body.classList.contains('home-page')) {
+  footer.querySelector('.footer-social').insertAdjacentHTML('beforeend',
+    '<a href="https://www.instagram.com/render_seongsu/" aria-label="Render Seongsu on Instagram"><img src="./assets/076e1ff0ea7fac7d.svg" width="23" height="23" alt=""></a>');
+}
+
 if (!isContact) {
   footer.insertAdjacentHTML('afterend', `
     <div class="floating-actions">
@@ -24,6 +29,21 @@ if (!isContact) {
     </div>
   `);
   const topButton = document.querySelector('.floating-top');
+
+  const homeActions = document.querySelector('.home-page .floating-actions');
+  function clearHomeFooter() {
+    const visible = Math.max(0, window.innerHeight - footer.getBoundingClientRect().top);
+    homeActions.style.setProperty('--footer-clearance', (visible + 12) + 'px');
+  }
+  if (homeActions) {
+    addEventListener('resize', clearHomeFooter);
+    addEventListener('pageshow', clearHomeFooter);
+    addEventListener('scroll', clearHomeFooter, { passive: true });
+    const observer = new ResizeObserver(clearHomeFooter);
+    observer.observe(document.querySelector('main'));
+    observer.observe(footer);
+    clearHomeFooter();
+  }
 
   function syncTopButton() {
     topButton.hidden = scrollY <= 0;
