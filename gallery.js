@@ -26,7 +26,7 @@ export const columns = [
     [66,"aa234feff59983e1.png",215,"Sageun Archiving Documentary"],
     [69, "1aa7672c178fd49a.png", 184, "Blue architectural projection"],
     [55,"seongsu-1.jpg",245,"Seongsu Silk Road"],
-    [80, "f3d4cda65776d95a.png", 200, "Blue outdoor projection"],
+    [80, "4ef6b4de69dd965f.png", 200, "Artificial Shadow — Gallery Sejul"],
     [81, "601eb6132886ada1.png", 443, "Teal light columns"]
   ],
   [
@@ -40,4 +40,3 @@ export const columns = [
     [77, "e374fc0f9b3111a2.png", 184, "Green light bars"]
   ]
 ];
-

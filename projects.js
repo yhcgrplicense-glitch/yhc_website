@@ -215,7 +215,7 @@ export const featuredProjects = {
   77: 'artificial-forest-seoul',
   78: 'artificial-forest-seoul',
   79: 'personal-media-art-test',
-  80: 'four-seasons-for-you',
+  80: 'code-gallery-sejul',
   81: 'artificial-forest-seoul',
   83: 'personal-media-art-test',
   84: 'code-register-of-identity',
