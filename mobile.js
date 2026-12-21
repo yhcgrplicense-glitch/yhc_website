@@ -1,6 +1,6 @@
 const header = document.querySelector('.header');
 const nav = header.querySelector('nav');
-const mobile = matchMedia('(max-width: 840px)');
+const mobile = matchMedia('(max-width: 840px), (pointer: coarse)');
 const toggle = document.createElement('button');
 toggle.className = 'menu-toggle';
 toggle.type = 'button';
