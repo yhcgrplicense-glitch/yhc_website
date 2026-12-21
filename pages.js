@@ -64,6 +64,7 @@ const workFrames = {
     ['seongsu-1.jpg', 'Seongsu Silk Road', 'seongsu'],
     ['ergosphere-1.jpg', 'disorient: Ergosphere', 'ergosphere']
   ],
+  spatial: [],
   contribution: []
 };
 
@@ -75,6 +76,7 @@ export function renderWork(content, korean) {
       <div class="work-filters" aria-label="Project categories">
         <button type="button" data-category="media" aria-controls="work-list" aria-pressed="true">Media art</button>
         <button type="button" data-category="production" aria-controls="work-list" aria-pressed="false">Production</button>
+        <button type="button" data-category="spatial" aria-controls="work-list" aria-pressed="false">Spatial design</button>
         <button type="button" data-category="contribution" aria-controls="work-list" aria-pressed="false">Contribution</button>
       </div>
     </div>
@@ -241,3 +243,4 @@ export function renderProject(content, korean, url) {
     callout.querySelector('p').textContent = '아이디어를 공간의 경험으로 구현합니다.';
   }
 }
+

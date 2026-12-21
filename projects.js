@@ -193,6 +193,18 @@ export const projects = {
 
 // Link home photographs to verified portfolio projects.
 export const featuredProjects = {
+  59: 'lost-face',
+  74: 'artist-talk',
+  63: 'ergosphere',
+  55: 'seongsu',
+  67: 'silk-road',
+  82: 'gugak-artist-lab',
+  66: 'sageun-documentary',
+  73: 'gonggam',
+  64: 'waited',
+  72: 'lone-digger',
+  56: 'lost-face',
+  62: 'artist-talk',
   57: 'four-seasons-for-you',
   60: 'artificial-forest-seoul',
   68: 'four-seasons-for-you',
@@ -215,3 +227,4 @@ export const featuredProjects = {
   85: 'the-operator',
   111: 'notated-human'
 };
+
