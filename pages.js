@@ -137,8 +137,7 @@ export function renderWork(content, korean) {
     }
     list.innerHTML = frames.map(([file, title, id, crop = []], index) => {
       const href = id ? `id=${id}` : `still=${index}`;
-      return `<a class="work-card" href="./project.html?${href}${query}" aria-label="${title}">${photo(file, 810, crop, index === 0)}</a>`;
-    }).join('');
+return file ? `<a class="work-card" href="./project.html?${href}${query}" aria-label="${title}">${photo(file, 810, crop, index === 0)}<span class="work-card-title">${title}</span></a>` : `<div class="work-card" role="img" aria-label="${title}"><div class="work-card-placeholder" aria-hidden="true"></div><span class="work-card-title">${title}</span></div>`;    }).join('');
     cards = [...list.querySelectorAll('.work-card')];
     queueCards();
   }
