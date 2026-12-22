@@ -1,3 +1,4 @@
+
 import { columns } from './gallery.js';
 import { featuredProjects } from './projects.js';
 import { renderAbout, renderWork, renderProject } from './pages.js?work-cards=1';
