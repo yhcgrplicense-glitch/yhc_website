@@ -150,18 +150,18 @@ if (document.body.classList.contains('home-page')) {
 
   const gallery = document.querySelector('.gallery');
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
-  const offsets = [100, 0, 0, 26];
+  const offsets = [28.5, 55, 28.5, 83.5];
   const cards = [];
   const languageQuery = initialKorean ? '&lang=ko' : '';
   columns.forEach((column, columnIndex) => {
     const lane = document.createElement('div');
     lane.className = 'gallery-column';
     lane.style.setProperty('--offset', `${offsets[columnIndex] / 14.4}vw`);
-    column.forEach(([id, file, height, label], row) => {
+    column.forEach(([id, file, height, label, projectId], row) => {
       const card = document.createElement('a');
-      const project = projects[id];
+      const project = projectId && projects[projectId];
       card.setAttribute('aria-label', label);
-      card.href = `./project.html?${project ? `id=${project}` : `photo=${id}`}&from=home${languageQuery}`;
+      card.href = `./project.html?${project ? `id=${encodeURIComponent(projectId)}` : `photo=${id}`}&from=home${languageQuery}`;
       card.className = 'card';
       card.style.setProperty('--height', height);
       card.style.setProperty('--entry-x', `${(columnIndex - 1.5) * 38}px`);
