@@ -291,3 +291,9 @@ renderWork = (content, korean) => {
   showTitles();
   content.querySelectorAll('.work-filters button').forEach(button => button.addEventListener('click', showTitles));
 };
+
+
+// User-provided Work inventory. Empty image paths render as titled gray placeholders.
+workFrames.media = [['', '2026 다시봄'], ['', '2025 구리시'], ['', '2024 서울라이티움 — The Operator: Notated Human'], ['81031c44063fb909.png', '2023 The Operator: prototype', 'the-operator'], ['f0c863c501c17583.png', '2023 Code: Exposing Identity', 'code-platform-l'], ['4ef6b4de69dd965f.png', '2023 Artificial Shadow', 'code-gallery-sejul'], ['', '2023 송정벚꽃축제'], ['', '2023 의정부길거리맵핑'], ['', '2022 Disorient: ringularity'], ['da69777b035e7b51.png', '2022 Code: inherent identity', 'code-inherent-identity'], ['', '2022 렌더아웃풋'], ['', '2021 성수나눔공유센터'], ['ergosphere-1.jpg', '2021 Disorient: Ergo-Sphere', 'ergosphere']];
+workFrames.production = [['', '2024 서울시예술단 가을음악회'], ['', '2024 프릴리베베'], ['', '2023 창3동 도시재생아카이빙'], ['', '2023 용산구 스마트도시 부서별성과'], ['', '2023 의정부 스마트도시'], ['', '2023 개발X사경 매칭데이'], ['', '2023 양청구 신월3동 스마트리빙랩'], ['', '2023 충남다회용기'], ['', '2022 종로구 수어통역싸인커넥트'], ['', '2021 창부애가'], ['gonggam-1.jpg', '2021 정책주간지 공감', 'gonggam'], ['silk-road-1.jpg', '2021 광주혜초의길', 'silk-road'], ['aa234feff59983e1.png', '2021 사근동아카이빙', 'sageun-documentary']];
+workFrames.contribution = [['', '2023 The Operator: Notated Human — 한전아트센터'], ['', '2024 한국콘텐츠진흥원'], ['', '2024 The Operator 시리즈 1 — 서울라이티움'], ['', '2024 The Operator 시리즈 2 — 서울라이티움'], ['', '2026 방랑자'], ['', '2025 소년소년백서'], ['', '2024 춤의 정원']];
