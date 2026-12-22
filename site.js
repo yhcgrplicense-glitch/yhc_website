@@ -1,6 +1,6 @@
 import { columns } from './gallery.js';
 import { featuredProjects } from './projects.js';
-import { renderAbout, renderWork, renderProject } from './pages.js';
+import { renderAbout, renderWork, renderProject } from './pages.js?work-cards=1';
 
 const email = 'yhcgrp.contact@gmail.com';
 const page = new URL(location.href);
@@ -11,7 +11,7 @@ language?.append(languageLabel);
 const footer = document.querySelector('.footer');
 
 footer.innerHTML = `
-  <a class="brand" href="./" aria-label="YHC Group home"><img src="./assets/e3988999db5d2acb.png" alt="YHC Group"></a>
+  <a class="brand" href="./" aria-label="YHC Group home"><img src="./assets/e3988999db5d2acb.web.png" alt="YHC Group"></a>
   <p><span lang="ko">서울특별시 성동구 성수일로12길 20</span><br><a href="mailto:${email}">${email}</a> · © 2026 YHC GROUP. All rights reserved.</p>
   <div class="footer-social"><a href="https://www.instagram.com/yhcgrp/" aria-label="YHC Group on Instagram"><img src="./assets/076e1ff0ea7fac7d.svg" width="23" height="23" alt=""></a></div>
 `;
@@ -68,7 +68,7 @@ function setLanguageLinks(korean) {
       : 'Have a project in mind? Let’s talk.';
   }
   document.querySelectorAll('[data-contact]').forEach(link => {
-    if (link.classList.contains('floating-contact')) link.textContent = title;
+    if (!link.querySelector('h2')) link.textContent = title;
     link.href = korean ? './contact.html?lang=ko' : './contact.html?lang=en';
   });
   document.querySelectorAll('.brand, nav a:not(.language):not([data-contact])').forEach(link => {
@@ -95,6 +95,9 @@ setLanguageLinks(initialKorean);
 
 if (isContact) {
   const form = document.querySelector('.inquiry');
+  const nextInput = form.querySelector('[name="_next"]');
+  const urlInput = form.querySelector('[name="_url"]');
+  const subjectInput = form.querySelector('[name="_subject"]');
   const inquiryFields = [...form.querySelectorAll('.field input, .field textarea')];
   function syncSubmitColor() {
     form.classList.toggle('has-inquiry-content', inquiryFields.some(field => field.value.trim() !== ''));
@@ -112,7 +115,15 @@ if (isContact) {
     setLanguageLinks(korean);
     labels.forEach(([node, original]) => node.innerHTML = korean ? original : node.dataset.en);
     fields.forEach(([node, original]) => node.placeholder = korean ? original : node.dataset.enPlaceholder);
-    form.querySelector('.form-note').textContent = '';
+    const next = new URL('./contact.html', location.href);
+    next.searchParams.set('lang', korean ? 'ko' : 'en');
+    next.searchParams.set('sent', '1');
+    nextInput.value = next.href;
+    urlInput.value = `${location.origin}${location.pathname}?lang=${korean ? 'ko' : 'en'}`;
+    subjectInput.value = korean ? 'YHC GROUP 프로젝트 문의' : 'YHC GROUP project inquiry';
+    form.querySelector('.form-note').textContent = page.searchParams.get('sent') === '1'
+      ? (korean ? '문의가 전달되었습니다. 빠르게 확인 후 연락드릴게요.' : 'Your inquiry has been sent. We will get back to you soon.')
+      : '';
   }
   renderContact();
   language.addEventListener('click', () => {
@@ -123,24 +134,6 @@ if (isContact) {
     renderContact();
   });
 
-  form.addEventListener('submit', event => {
-    event.preventDefault();
-    const data = new FormData(form);
-    const fieldNames = ['name', 'phone', 'company', 'email', 'date', 'project'];
-    const body = fieldNames.map(name => {
-      const label = form.querySelector(`[data-copy="${name}"]`).textContent;
-      const value = name === 'phone' ? [data.get('code'), data.get(name)].filter(Boolean).join(' ') : data.get(name);
-      return `${label}: ${value}`;
-    }).join('\n');
-    const subject = korean ? '프로젝트 문의' : 'YHC Group project inquiry';
-    const draft = `mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-    const message = form.querySelector('.form-note');
-    const link = document.createElement('a');
-    link.href = draft;
-    link.textContent = korean ? '이메일 초안 열기' : 'Open email draft';
-    message.replaceChildren(korean ? '메일 앱에서 문의를 확인한 후 보내 주세요. ' : 'Review and send the inquiry from your email app. ', link);
-    location.href = draft;
-  });
 } else {
   document.documentElement.lang = initialKorean ? 'ko' : 'en';
   const content = document.querySelector('.about-content, .work-content, .project-content');
