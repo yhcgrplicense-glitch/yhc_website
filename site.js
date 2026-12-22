@@ -1,6 +1,6 @@
 
 import { columns } from './gallery.js';
-import { featuredProjects } from './projects.js';
+import { projects } from './projects.js';
 import { renderAbout, renderWork, renderProject } from './pages.js?work-cards=1';
 
 const email = 'yhcgrp.contact@gmail.com';
@@ -159,7 +159,7 @@ if (document.body.classList.contains('home-page')) {
     lane.style.setProperty('--offset', `${offsets[columnIndex] / 14.4}vw`);
     column.forEach(([id, file, height, label], row) => {
       const card = document.createElement('a');
-      const project = featuredProjects[id];
+      const project = projects[id];
       card.setAttribute('aria-label', label);
       card.href = `./project.html?${project ? `id=${project}` : `photo=${id}`}&from=home${languageQuery}`;
       card.className = 'card';
