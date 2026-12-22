@@ -1,4 +1,5 @@
-import { columns } from './gallery.js';
+
+  import { columns } from './gallery.js';
 import { projects } from './projects.js';
 import { clientLogos } from './about-logos.js';
 
