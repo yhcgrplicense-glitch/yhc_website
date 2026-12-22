@@ -1,5 +1,5 @@
 
-import { columns } from './gallery.js';
+import { columns } from './gallery.js?figma-home-2049';
 import { projects } from './projects.js';
 import { renderAbout, renderWork, renderProject } from './pages.js?work-cards=1';
 
