@@ -244,3 +244,50 @@ export function renderProject(content, korean, url) {
   }
 }
 
+
+
+const addedWorkCards = [
+  ['2022 <렌더아웃풋 #1>', '2022 <Render Output #1>', ['spatial']],
+  ['2022 <공간, 기억, 사람> 무대·공간 디자인', '2022 <Space, Memory, People> — Stage & Spatial Design', ['spatial']],
+  ['2021 미디어아트 체험관 <루카치키> 프로그래밍', '2021 <Lukachiki> Media Art Experience — Programming', ['spatial']],
+  ['2021 <콘텐츠임팩트> Ergo-sphere 연출·디자인', '2021 <Content Impact> — Ergo-sphere Direction & Design', ['spatial']],
+  ['2021 <Code: Register of Identity> 총괄', '2021 <Code: Register of Identity> — Direction', ['spatial']],
+  ['2021 무용극 <춤의 정원> 무대영상디자인', '2021 <Garden of Dance> — Stage Visual Design', ['spatial']],
+  ['2021 낭독극 <청소의 원리> 공간디자인', '2021 <The Principle of Cleaning> — Spatial Design', ['spatial']],
+  ['2021 연극 <청소의 원리> 무대·무대영상디자인', '2021 <The Principle of Cleaning> — Stage & Visual Design', ['spatial']],
+  ['2020 연극 <연애차사> 무대연출', '2020 <Love Messenger> — Stage Direction', ['spatial']],
+  ['2020 뮤지컬 <코드네임> 무대디자인', '2020 Musical <Code Name> — Stage Design', ['spatial']],
+  ['2017 한양대학교 예술극장 리모델링 디자인 총괄', '2017 Hanyang University Arts Theater — Renovation Design', ['spatial']],
+  ['2022 A-maze-ing', '2022 A-maze-ing', ['contribution']],
+  ['2022 뮤지컬 <유진과 유진> 무대디자인', '2022 Musical <Eugene & Eugene> — Stage Design', ['contribution']],
+  ['2021 <신명: 무감서다> 공간·파빌리온 디자인', '2021 <Shinmyeong: Mugamseoda> — Spatial & Pavilion Design', ['contribution']],
+  ['2021 광주 디자인 비엔날레 신명 공간기획·디자인', '2021 Gwangju Design Biennale — Shinmyeong Spatial Design', ['contribution']],
+  ['2021 ACC 디자인 포커스 공간 디자인', '2021 ACC Design Focus — Spatial Design', ['contribution']],
+  ['2021 <내일의예술로> 신명 공간기획·디자인', '2021 <Art of Tomorrow> — Shinmyeong Spatial Design', ['contribution']],
+  ['2021 뮤지컬 <유진과 유진> 무대디자인', '2021 Musical <Eugene & Eugene> — Stage Design', ['contribution']],
+  ['2021 뮤지컬 <술루우수우> 무대디자인', '2021 Musical <Sulluusu> — Stage Design', ['contribution']],
+  ['2020 다원예술 <굿, 트랜스 그리고 신명> 공간디자인', '2020 <Gut, Trance and Shinmyeong> — Spatial Design', ['contribution']],
+  ['2019 대구연경지구 통합학교 설계공모 당선', '2019 Daegu Yeongyeong Integrated School — Competition Winner', ['contribution']]
+];
+for (const [ko, en, categories] of addedWorkCards) {
+  for (const category of categories) workFrames[category].push(['', ko, `work-placeholder-${workFrames[category].length}`, []]);
+}
+const renderWorkWithPlaceholders = renderWork;
+renderWork = (content, korean) => {
+  renderWorkWithPlaceholders(content, korean);
+  const showTitles = () => {
+    content.querySelectorAll('.work-list a[aria-label]').forEach(card => {
+      const entry = addedWorkCards.find(([ko, en]) => card.getAttribute('aria-label') === ko || card.getAttribute('aria-label') === en);
+      if (!entry) return;
+      const title = korean ? entry[0] : entry[1];
+      const cardBox = document.createElement('div');
+      cardBox.className = 'work-card';
+      cardBox.setAttribute('role', 'img');
+      cardBox.setAttribute('aria-label', title);
+      cardBox.innerHTML = `<div class="work-card-placeholder" aria-hidden="true"></div><span class="work-card-title">${title.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;')}</span>`;
+      card.replaceWith(cardBox);
+    });
+  };
+  showTitles();
+  content.querySelectorAll('.work-filters button').forEach(button => button.addEventListener('click', showTitles));
+};
