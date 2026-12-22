@@ -1,4 +1,3 @@
-
 import { columns } from './gallery.js?figma-home-2049';
 import { projects } from './projects.js';
 import { renderAbout, renderWork, renderProject } from './pages.js?work-cards=1';
@@ -108,14 +107,43 @@ if (isContact) {
   addEventListener('pageshow', syncSubmitColor);
   syncSubmitColor();
   const labels = [...form.closest('main').querySelectorAll('[data-copy]')].map(node => [node, node.innerHTML]);
-  const fields = [...form.querySelectorAll('[data-en-placeholder]')].map(node => [node, node.placeholder]);
+  const fields = [...form.querySelectorAll('.field input[placeholder], .field textarea[placeholder]')].map(node => [node, node.placeholder]);
+  const translations = {
+    heading: '프로젝트가<br>있으신가요?',
+    intro: '새로운 프로젝트에 대한 이야기를 기다립니다.',
+    inquiry: '프로젝트 문의',
+    required: '모든 항목은 필수입니다',
+    name: '성함',
+    phone: '연락처',
+    korea: '한국 +82',
+    company: '회사명',
+    email: '이메일',
+    date: '희망 프로젝트 일정',
+    project: '프로젝트 소개',
+    consent: '[필수] 개인정보 수집 및 이용에 동의합니다.',
+    submit: '문의 보내기'
+  };
+  const placeholders = {
+    name: ['성함을 입력해 주세요.', 'Enter your name.'],
+    phone: ['010-0000-0000', '010-0000-0000'],
+    company: ['회사명을 입력해 주세요.', 'Enter your company name.'],
+    email: ['name@company.com', 'name@company.com'],
+    project: ['프로젝트의 목표와 예상 예산, 현재 고민하고 계신 내용을 알려주세요.', 'Please tell us about your project goals, estimated budget, and any challenges you are facing.']
+  };
   let korean = initialKorean;
 
   function renderContact() {
     document.documentElement.lang = korean ? 'ko' : 'en';
     setLanguageLinks(korean);
-    labels.forEach(([node, original]) => node.innerHTML = korean ? original : node.dataset.en);
-    fields.forEach(([node, original]) => node.placeholder = korean ? original : node.dataset.enPlaceholder);
+    labels.forEach(([node, original]) => {
+      const key = node.dataset.copy;
+      node.innerHTML = korean ? (translations[key] ?? original) : (node.dataset.en ?? original);
+    });
+    fields.forEach(([node, original]) => {
+      const values = placeholders[node.name || node.id];
+      if (values) node.placeholder = values[korean ? 0 : 1];
+      else node.placeholder = original;
+    });
     const next = new URL('./contact.html', location.href);
     next.searchParams.set('lang', korean ? 'ko' : 'en');
     next.searchParams.set('sent', '1');
