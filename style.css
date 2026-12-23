@@ -356,25 +356,23 @@ html:lang(ko) .contact-callout h2{font-size:clamp(24px,8vw,55px);line-height:1.1
 }
 @media(max-width:309px){.work-page .work-filters{grid-template-columns:repeat(4,minmax(0,1fr));row-gap:0}}
 
-/* Keep footer details clear of the fixed controls. */
+/* Keep desktop footer items in one row; mobile moves Instagram above the logo. */
 .footer{
-  display:grid;
-  grid-template-columns:auto minmax(0,1fr);
-  grid-template-rows:auto auto;
-  grid-template-areas:"social ." "brand details";
+  display:flex;
   align-items:center;
-  column-gap:24px;
-  row-gap:8px;
+  gap:36px;
   padding:24px 3% calc(24px + env(safe-area-inset-bottom)) 2.1%;
 }
-.footer .footer-social{grid-area:social;display:flex;gap:9px;margin:0;justify-self:start}
-.footer>.brand{grid-area:brand}
-.footer>p{grid-area:details}
+.footer>.brand{order:1}
+.footer>p{order:2}
+.footer .footer-social{order:3;display:flex;gap:9px;margin-left:auto}
 .footer-social a{display:grid;place-items:center;width:44px;height:44px}
 .footer p,.project-article dd,.project-info{min-width:0;overflow-wrap:anywhere}
 @media(max-width:740px){
-  .footer{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto auto;grid-template-areas:"social" "brand" "details";gap:8px;padding:20px 4% calc(28px + env(safe-area-inset-bottom))}
-  .footer .footer-social{gap:0}
+  .footer{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto auto;grid-template-areas:"social" "brand" "details";gap:8px;padding:20px 4% calc(28px + env(safe-area-inset-bottom))}
+  .footer .footer-social{grid-area:social;order:initial;gap:0;margin:0;justify-self:start}
+  .footer>.brand{grid-area:brand;order:initial}
+  .footer>p{grid-area:details;order:initial}
   .footer .brand img{width:100px}
   .footer p{line-height:1.65}
   .project-article h1{overflow-wrap:anywhere}
