@@ -12,9 +12,9 @@ language?.append(languageLabel);
 const footer = document.querySelector('.footer');
 
 footer.innerHTML = `
+  <div class="footer-social"><a href="https://www.instagram.com/yhcgrp/" aria-label="YHC Group on Instagram"><img src="./assets/076e1ff0ea7fac7d.svg" width="23" height="23" alt=""></a><a href="https://www.instagram.com/render_seongsu/" aria-label="Render Seongsu on Instagram"><img src="./assets/076e1ff0ea7fac7d.svg" width="23" height="23" alt=""></a></div>
   <a class="brand" href="./" aria-label="YHC Group home"><img src="./assets/e3988999db5d2acb.web.png" alt="YHC Group"></a>
   <p><span lang="ko">서울특별시 성동구 성수일로12길 20</span><br><a href="mailto:${email}">${email}</a> · © 2026 YHC GROUP. All rights reserved.</p>
-  <div class="footer-social"><a href="https://www.instagram.com/yhcgrp/" aria-label="YHC Group on Instagram"><img src="./assets/076e1ff0ea7fac7d.svg" width="23" height="23" alt=""></a><a href="https://www.instagram.com/render_seongsu/" aria-label="Render Seongsu on Instagram"><img src="./assets/076e1ff0ea7fac7d.svg" width="23" height="23" alt=""></a></div>
 `;
 
 if (!isContact) {
