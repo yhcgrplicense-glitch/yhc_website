@@ -1,4 +1,4 @@
-import { columns } from './gallery.js?figma-home-all-works';
+import { columns } from './gallery.js?homepage-work-cards-v2';
 import { projects } from './projects.js';
 import { renderAbout, renderWork, renderProject } from './pages.js?work-cards=1&footer-unified1';
 
