@@ -5,6 +5,7 @@ import { renderAbout, renderWork, renderProject } from './pages.js?work-cards=1'
 const email = 'yhcgrp.contact@gmail.com';
 const page = new URL(location.href);
 const isContact = document.body.classList.contains('contact-page');
+const isAbout = document.body.classList.contains('about-page');
 const language = document.querySelector('.language');
 const languageLabel = document.createElement('span');
 language?.append(languageLabel);
@@ -80,8 +81,8 @@ function setLanguageLinks(korean) {
   });
   document.querySelectorAll('.brand, nav a:not(.language):not([data-contact])').forEach(link => {
     const url = new URL(link.href);
-    if (korean) url.searchParams.delete('lang');
-    else url.searchParams.set('lang', 'en');
+    if (korean) url.searchParams.set('lang', 'ko');
+    else url.searchParams.delete('lang');
     link.href = url;
   });
   document.querySelector('.floating-top')?.setAttribute('aria-label', korean ? '맨 위로' : 'Back to top');
@@ -90,14 +91,18 @@ function setLanguageLinks(korean) {
     language.setAttribute('aria-label', korean ? 'Switch to English' : '한국어로 전환');
     if (!isContact) {
       const target = new URL(location.href);
-      if (korean) target.searchParams.set('lang', 'en');
-      else target.searchParams.delete('lang');
+      if (korean) {
+        if (isAbout) target.searchParams.set('lang', 'en');
+        else target.searchParams.delete('lang');
+      } else target.searchParams.set('lang', 'ko');
       language.href = target.href;
     }
   }
 }
 
-const initialKorean = page.searchParams.get('lang') !== 'en';
+const initialKorean = (isContact || isAbout)
+  ? page.searchParams.get('lang') !== 'en'
+  : page.searchParams.get('lang') === 'ko';
 setLanguageLinks(initialKorean);
 
 if (isContact) {
@@ -220,18 +225,13 @@ if (isContact) {
 
 if (document.body.classList.contains('home-page')) {
   const intro = document.querySelector('.intro h1');
-  if (initialKorean) {
-    intro.lang = 'ko';
-    intro.innerHTML = '<span class="intro-line"><strong class="wordmark">YHC GROUP</strong>은 공간감각을 기반으로</span><span class="intro-line"><strong>다양한 콘텐츠</strong>를 설계하고</span><span class="intro-line"><strong>문화를 디자인합니다.</strong></span>';
-  } else {
-    intro.lang = 'en';
-  }
+  intro.lang = 'en';
 
   const gallery = document.querySelector('.gallery');
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
   const offsets = [28.5, 55, 28.5, 83.5];
   const cards = [];
-  const languageQuery = initialKorean ? '&lang=ko' : '&lang=en';
+  const languageQuery = initialKorean ? '&lang=ko' : '';
   columns.forEach((column, columnIndex) => {
     const lane = document.createElement('div');
     lane.className = 'gallery-column';

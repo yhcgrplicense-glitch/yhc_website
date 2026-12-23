@@ -32,7 +32,7 @@ export function renderAbout(content, korean) {
     <div class="about-clients" role="img" aria-label="YHC Group client logos">${logos}</div>
     ${photo('640034ae7abebf86.png', 874, [100, 134.36, 0, -26.84])}
     <section class="about-method" lang="${korean ? 'ko' : 'en'}"><h2>How we do it</h2>
-      <p>${korean ? '<span class="about-method-line"><strong>예술과 기술, 공간의 접점</strong>을 탐구하며 새로운 경험을 만듭니다. </span><span class="about-method-line">건축, 공연, 영상, AI 등 다양한 분야의 전문성을 바탕으로 </span><span class="about-method-line"><strong>공간에 특화된 콘텐츠</strong>를 기획하고 제작합니다.</span>' : 'We Explore The Intersection Of Art, Technology, And Space To Create New Forms Of Experience. From Architecture And Performance To Video And AI, Our Multidisciplinary Team Plans And Produces Content Designed Specifically For Each Space.'}</p>
+      <p>${korean ? '<span class="about-method-line"><strong>예술과 기술, 공간의 접점</strong>을 탐구하며 <strong>새로운 경험</strong>을 만듭니다. </span><span class="about-method-line">건축, 공연, 영상, AI 등 다양한 분야의 전문성을 바탕으로 </span><span class="about-method-line"><strong>공간에 특화된 콘텐츠</strong>를 기획하고 제작합니다.</span>' : 'We Explore The Intersection Of Art, Technology, And Space To Create New Forms Of Experience. From Architecture And Performance To Video And AI, Our Multidisciplinary Team Plans And Produces Content Designed Specifically For Each Space.'}</p>
     </section>
     ${korean ? `<div class="about-pair">${photo('efb8f47267202895.png', 1440)}${photo('4549d75feab5dd40.png', 1922)}</div>` : photo('da69777b035e7b51.png', 808)}
   `;
@@ -100,8 +100,8 @@ for (const work of addedWorks) {
 }
 
 export function renderWork(content, korean) {
-  const query = korean ? '&lang=ko' : '&lang=en';
-  const home = korean ? './?lang=ko#work' : './?lang=en#work';
+  const query = korean ? '&lang=ko' : '';
+  const home = korean ? './?lang=ko#work' : './#work';
   content.innerHTML = `
     <div class="work-toolbar">${backLink(home, korean ? '홈으로' : 'Back to home')}
       <div class="work-filters" aria-label="Project categories">
@@ -257,7 +257,7 @@ export function renderProject(content, korean, url) {
   const still = url.searchParams.get('still');
   const frame = /^[0-4]$/.test(still ?? '') ? workFrames.production[Number(still)] : undefined;
   const artwork = frame ? [still, frame[0], 270, frame[1]] : columns.flat().find(([number]) => String(number) === url.searchParams.get('photo'));
-  const query = korean ? '?lang=ko' : '?lang=en';
+  const query = korean ? '?lang=ko' : '';
   const fromHome = url.searchParams.get('from') === 'home';
   const category = project?.production || frame ? `${query ? '&' : '?'}category=production` : '';
   const work = !fromHome && (project || frame) ? `./work.html${query}${category}` : `./${query}#work`;

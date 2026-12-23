@@ -37,8 +37,14 @@ picker.addEventListener('click', event => {
     return;
   }
   const url = new URL(location.href);
-  if (target === 'ko') url.searchParams.delete('lang');
-  else url.searchParams.set('lang', 'en');
+  const koreanDefault = document.body.classList.contains('about-page');
+  if (target === 'ko') {
+    if (koreanDefault) url.searchParams.delete('lang');
+    else url.searchParams.set('lang', 'ko');
+  } else {
+    if (koreanDefault) url.searchParams.set('lang', 'en');
+    else url.searchParams.delete('lang');
+  }
   if (url.href !== location.href) location.assign(url);
 });
 

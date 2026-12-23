@@ -121,7 +121,7 @@ html:lang(ko) .contact-intro h1{font-size:calc(var(--title-size) * .81);min-heig
 html:lang(ko) .about-statement{grid-template-columns:minmax(0,630px) minmax(0,1fr);gap:clamp(24px,15%,164px)}
 html:lang(ko) .about-statement p{font-size:clamp(1.3rem,2.78vw,2.5rem);line-height:1.25}
 .about-line{display:block;white-space:nowrap}
-.about-statement ul{list-style:none;margin:0;padding:0;font-size:13px;line-height:18px}
+.about-statement ul{list-style:none;margin:0;padding:0;font-size:13px;font-weight:500;line-height:18px;color:#d8d8d8}
 .about-statement li{white-space:nowrap}
 .about-field-line,.about-method-line{display:block;white-space:nowrap}
 .floating-actions{position:fixed;z-index:6;right:calc(clamp(18px,4.24vw,64px) + env(safe-area-inset-right));bottom:calc(clamp(24px,4vh,54px) + env(safe-area-inset-bottom));display:flex;align-items:flex-end;flex-direction:column;gap:clamp(16px,2.2vw,32px)}
@@ -147,7 +147,8 @@ html:lang(ko) .about-statement p{font-size:clamp(1.3rem,2.78vw,2.5rem);line-heig
 .about-fields h2,.about-method h2{font-size:13px;font-weight:500;margin:0 0 .9em}
 .about-fields p{margin:0;font-size:23px;line-height:31px;letter-spacing:normal}
 .about-method p{margin:0;font-size:27px;line-height:37px;letter-spacing:.04em}
-.about-method p strong{font-weight:700}
+.about-method p{color:#a6a6a6}
+.about-method p strong{color:#fff;font-weight:700}
 .about-clients{position:relative;aspect-ratio:1090 / 309;margin:clamp(40px,11.9vw,190px) 0 clamp(22px,3.75vw,65px)}
 :lang(ko) .about-clients{margin-inline:5.2%}
 .about-clients span{position:absolute;overflow:hidden}
