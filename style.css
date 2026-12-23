@@ -393,3 +393,7 @@ html:lang(ko) .contact-callout h2{font-size:clamp(24px,8vw,55px);line-height:1.1
 .home-page .floating-actions{
   bottom:max(calc(clamp(24px,4vh,54px) + env(safe-area-inset-bottom)), var(--footer-clearance,0px));
 }
+
+
+/* Give Work filters comfortable text clearance on desktop. */
+@media(min-width:841px){.work-page .work-filters{--filter-width:clamp(116px,10vw,156px)}.work-page .work-filters button{padding-inline:10px;font-size:clamp(.75rem,3.65vw,.8125rem)}}
