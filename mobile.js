@@ -37,8 +37,8 @@ picker.addEventListener('click', event => {
     return;
   }
   const url = new URL(location.href);
-  if (target === 'ko') url.searchParams.set('lang', 'ko');
-  else url.searchParams.delete('lang');
+  if (target === 'ko') url.searchParams.delete('lang');
+  else url.searchParams.set('lang', 'en');
   if (url.href !== location.href) location.assign(url);
 });
 
