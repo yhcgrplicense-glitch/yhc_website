@@ -7,7 +7,7 @@ export const columns = [
     [82, "1fe06a1574ed9cf5.png", 317, "2021 Gugak Artist Lab", "gugak-artist-lab"],
     [76, "ce2dc7a0700edea5.png", 222, "Lone Digger", "lone-digger"],
     [63, "83c3653b99917acc.png", 266, "Waited", "waited"],
-    [71, "09aed20709f4013d.png", 276, "Digital exhibition", "the-operator"],
+    [71, "09aed20709f4013d.png", 276, "Digital exhibition", "media"],
     [74, "eb17fdbaa22e939d.png", 404, "Asia Culture Map — Silk Road", "silk-road"],
     [77, "e374fc0f9b3111a2.png", 192, "Sageun Archiving Documentary", "sageun-documentary"],
     [200, null, 245, "2026 Dasibom", "media"],

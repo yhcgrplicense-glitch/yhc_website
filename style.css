@@ -50,7 +50,7 @@ button{cursor:pointer}
 .contact-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,min(38.9vw,560px));gap:5%;align-items:start;max-width:1440px;margin:auto;padding:clamp(72px,9.8vw,142px) 4.15% 168px;min-height:1233px}
 .contact-intro{--title-size:clamp(4.5rem,7.78vw,7rem);--title-line:calc(var(--title-size) * .88)}
 .contact-intro h1{margin:0;min-height:calc(3 * var(--title-line));text-transform:uppercase;font-weight:750;font-size:var(--title-size);letter-spacing:-.055em;line-height:var(--title-line)}
-html:lang(ko) .contact-intro h1{--title-line:calc(var(--title-size) * 1.04);font-size:var(--title-size);letter-spacing:.01em;line-height:var(--title-line);min-height:calc(2 * var(--title-line))}
+html:lang(ko) .contact-intro h1{--title-line:calc(var(--title-size) * 1.14);font-size:var(--title-size);letter-spacing:.01em;line-height:var(--title-line);min-height:calc(2 * var(--title-line))}
 .contact-intro p{margin:46px 0 0 5px;color:#c7c7c7;font-size:1.125rem;line-height:1.75}
 .form-heading{display:flex;justify-content:space-between;gap:8px;padding:0 0 16px;border-bottom:1px solid var(--line);color:#aaa;text-transform:uppercase;font-size:.65rem;line-height:15px;letter-spacing:.08em;font-weight:700}
 .field{display:block;padding-top:30px;font-size:.75rem;line-height:1.25;font-weight:700}
