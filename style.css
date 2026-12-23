@@ -405,3 +405,11 @@ html:lang(ko) .contact-callout h2{font-size:clamp(24px,8vw,55px);line-height:1.1
 .home-page .floating-actions{
   bottom:max(calc(clamp(24px,4vh,54px) + env(safe-area-inset-bottom)), var(--footer-clearance,0px));
 }
+
+
+/* Keep inquiry typography consistent across pages and languages. */
+.contact-callout h2{margin-bottom:16px;line-height:1.14;letter-spacing:-.025em}
+html:lang(ko) .contact-callout h2{letter-spacing:.02em}
+.contact-callout p{line-height:1.69;letter-spacing:.01em}
+.contact-intro h1{letter-spacing:-.04em}
+html:lang(ko) .contact-intro h1{--title-line:calc(var(--title-size) * .88);line-height:var(--title-line)}
