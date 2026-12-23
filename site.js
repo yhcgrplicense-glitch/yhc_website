@@ -74,6 +74,7 @@ function setLanguageLinks(korean) {
   // Navigation labels stay in English in both language versions.
   const navLabels = new Map([['work.html', 'Work'], ['about.html', 'About'], ['contact.html', 'Contact']]);
   document.querySelectorAll('nav a').forEach(link => {
+    if (link.classList.contains('language')) return;
     const file = new URL(link.href).pathname.split('/').pop();
     if (navLabels.has(file)) link.textContent = navLabels.get(file);
   });
