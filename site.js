@@ -1,4 +1,4 @@
-import { columns } from './gallery.js?figma-home-2049';
+import { columns } from './gallery.js?figma-home-all-works';
 import { projects } from './projects.js';
 import { renderAbout, renderWork, renderProject } from './pages.js?work-cards=1';
 
@@ -68,8 +68,14 @@ function setLanguageLinks(korean) {
       : 'Have a project in mind? Let’s talk.';
   }
   document.querySelectorAll('[data-contact]').forEach(link => {
-    if (!link.querySelector('h2')) link.textContent = title;
+    if (!link.closest('nav') && !link.querySelector('h2')) link.textContent = title;
     link.href = korean ? './contact.html?lang=ko' : './contact.html?lang=en';
+  });
+  // Navigation labels stay in English in both language versions.
+  const navLabels = new Map([['work.html', 'Work'], ['about.html', 'About'], ['contact.html', 'Contact']]);
+  document.querySelectorAll('nav a').forEach(link => {
+    const file = new URL(link.href).pathname.split('/').pop();
+    if (navLabels.has(file)) link.textContent = navLabels.get(file);
   });
   document.querySelectorAll('.brand, nav a:not(.language):not([data-contact])').forEach(link => {
     const url = new URL(link.href);
@@ -155,6 +161,45 @@ if (isContact) {
       : '';
   }
   renderContact();
+  form.addEventListener('submit', async event => {
+    event.preventDefault();
+    if (!form.reportValidity()) return;
+
+    const submitButton = form.querySelector('.submit');
+    const note = form.querySelector('.form-note');
+    const originalLabel = submitButton.textContent;
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 30000);
+    submitButton.disabled = true;
+    submitButton.textContent = korean ? '전송 중…' : 'Sending…';
+    note.textContent = '';
+
+    try {
+      const response = await fetch(form.action.replace('formsubmit.co/', 'formsubmit.co/ajax/'), {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify(Object.fromEntries(new FormData(form))),
+        signal: controller.signal
+      });
+      const result = await response.json();
+      if (!response.ok || !(result.success === true || result.success === 'true')) {
+        throw new Error('FormSubmit did not confirm the submission');
+      }
+      form.reset();
+      syncSubmitColor();
+      note.textContent = korean
+        ? '문의가 전달되었습니다. 빠르게 확인 후 연락드릴게요.'
+        : 'Your inquiry has been sent. We will get back to you soon.';
+    } catch {
+      note.textContent = korean
+        ? '전송 여부를 확인하지 못했습니다. 메일 수신 여부를 확인한 뒤 다시 시도해 주세요.'
+        : 'We could not confirm delivery. Please check your inbox before trying again.';
+    } finally {
+      clearTimeout(timeout);
+      submitButton.disabled = false;
+      submitButton.textContent = originalLabel;
+    }
+  });
   language.addEventListener('click', () => {
     korean = !korean;
     if (korean) page.searchParams.set('lang', 'ko');
@@ -189,13 +234,20 @@ if (document.body.classList.contains('home-page')) {
       const card = document.createElement('a');
       const project = projectId && projects[projectId];
       card.setAttribute('aria-label', label);
-      card.href = `./project.html?${project ? `id=${encodeURIComponent(projectId)}` : `photo=${id}`}&from=home${languageQuery}`;
+      card.href = project
+        ? `./project.html?id=${encodeURIComponent(projectId)}&from=home${languageQuery}`
+        : file
+          ? `./project.html?photo=${id}&from=home${languageQuery}`
+          : `./work.html?category=${encodeURIComponent(projectId)}${languageQuery}`;
       card.className = 'card';
+      if (!file) card.classList.add('card-placeholder-link');
       card.style.setProperty('--height', height);
       card.style.setProperty('--entry-x', `${(columnIndex - 1.5) * 38}px`);
       card.style.setProperty('--delay', `${columnIndex * 45}ms`);
       card.dataset.id = id;
-      card.innerHTML = `<span class="card-media"><img src="./assets/${file}" alt="" decoding="async" ${row < 2 ? '' : 'loading="lazy"'}></span>`;
+      card.innerHTML = file
+        ? `<span class="card-media"><img src="./assets/${file}" alt="" decoding="async" ${row < 2 ? '' : 'loading="lazy"'}></span>`
+        : `<span class="card-media card-placeholder">${label}</span>`;
       lane.append(card);
       cards.push(card);
     });
