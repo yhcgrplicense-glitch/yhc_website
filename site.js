@@ -1,6 +1,6 @@
 import { columns } from './gallery.js?figma-home-all-works';
 import { projects } from './projects.js';
-import { renderAbout, renderWork, renderProject } from './pages.js?work-cards=1';
+import { renderAbout, renderWork, renderProject } from './pages.js?work-cards=1&about-statement-fix4';
 
 const email = 'yhcgrp.contact@gmail.com';
 const page = new URL(location.href);

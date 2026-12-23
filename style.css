@@ -115,13 +115,13 @@ html:lang(ko) .contact-intro h1{font-size:calc(var(--title-size) * .81);min-heig
 .about-title{padding:clamp(42px,6.6vw,112px) 0 clamp(25px,4.17vw,72px) .45%}
 .about-title h1{margin:0 0 .35em;font-size:clamp(1.35rem,2.78vw,2.5rem);line-height:1.05;letter-spacing:-.2px;font-weight:600}
 .about-title p{margin:0;width:min(100%,534px);font-size:clamp(.85rem,1.6vw,1.4375rem);line-height:1.348;font-weight:700}
-.about-statement{position:relative;display:grid;grid-template-columns:61.3% 1fr;gap:11.4%;padding:clamp(24px,5.14vw,80px) 0 clamp(24px,1.74vw,40px)}
+.about-statement{position:relative;display:grid;grid-template-columns:61.3% 1fr;gap:11.4%;align-items:start;padding:clamp(36px,5.14vw,80px) 0}
 .about-statement p{margin:0;color:#a6a6a6;font-size:clamp(1.3rem,2.78vw,2.5rem);line-height:1.1;letter-spacing:-.03em;word-break:keep-all;overflow-wrap:normal;hyphens:none}
-.about-statement p strong{color:#fff;font-weight:700}
+.about-statement p strong{color:#fff;font-size:1.08em;font-weight:700}
 html:lang(ko) .about-statement{grid-template-columns:minmax(0,630px) minmax(0,1fr);gap:clamp(24px,15%,164px)}
 html:lang(ko) .about-statement p{font-size:clamp(1.3rem,2.78vw,2.5rem);line-height:1.25}
 .about-line{display:block;white-space:nowrap}
-.about-statement ul{list-style:none;margin:0;padding:0;font-size:13px;font-weight:500;line-height:18px;color:#d8d8d8}
+.about-statement ul{list-style:none;margin:0;padding:0;font-size:16px;font-weight:500;line-height:22px;color:#d8d8d8;letter-spacing:-.02em}
 .about-statement li{white-space:nowrap}
 .about-field-line,.about-method-line{display:block;white-space:nowrap}
 .floating-actions{position:fixed;z-index:6;right:calc(clamp(18px,4.24vw,64px) + env(safe-area-inset-right));bottom:calc(clamp(24px,4vh,54px) + env(safe-area-inset-bottom));display:flex;align-items:flex-end;flex-direction:column;gap:clamp(16px,2.2vw,32px)}
