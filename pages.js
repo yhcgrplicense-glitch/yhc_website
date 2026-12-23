@@ -22,7 +22,7 @@ export function renderAbout(content, korean) {
     ${photo('46176a382b3c39f3.web.jpg', 810, [], true)}
     <div class="about-statement">
       <p>${korean ? '<span class="about-line"><strong>예술과 기술이 융합된 콘텐츠</strong>를 자체 개발,</span><span class="about-line">연구하고 있으며, <strong>공간에 특화된 콘텐츠</strong>를</span><span class="about-line">기획하고 제작하고 있습니다.</span>' : 'YHC GROUP designs <strong>cultural experiences</strong> and <strong>media content</strong> grounded in a <strong>unique sense of space.</strong>'}</p>
-      <ul aria-label="Disciplines"><li>Media art</li><li>Production</li><li>Contribution</li><li>Branding</li><li>Spatial design</li><li>Visual</li><li>Motion</li><li>Architecture</li></ul>
+      <ul aria-label="Disciplines"><li>Media art</li><li>Production</li><li>Contribution</li><li>Spatial design</li><li>Visual</li><li>Motion</li><li>Architecture</li></ul>
     </div>
     ${photo('f0c863c501c17583.png', 867)}
     <div class="about-fields">

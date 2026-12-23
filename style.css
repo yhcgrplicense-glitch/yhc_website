@@ -351,25 +351,18 @@ html:lang(ko) .contact-callout h2{font-size:clamp(24px,8vw,55px);line-height:1.1
 /* Keep footer details clear of the fixed controls. */
 .footer{
   display:grid;
-  grid-template-columns:44px auto minmax(0,1fr);
+  grid-template-columns:auto minmax(0,1fr) auto;
   gap:18px;
-  padding:24px 3% calc(36px + env(safe-area-inset-bottom)) 2.1%;
+  padding:24px 3% calc(24px + env(safe-area-inset-bottom)) 2.1%;
 }
-body:not(.contact-page) .footer{
-  padding-right:calc(168px + clamp(18px,4.24vw,64px) + env(safe-area-inset-right));
-}
-.footer .footer-social{grid-column:1;grid-row:1;margin:0}
+.footer .footer-social{grid-column:3;grid-row:1;margin:0;justify-self:end}
 .footer-social a{display:grid;place-items:center;width:44px;height:44px}
 .footer p,.project-article dd,.project-info{min-width:0;overflow-wrap:anywhere}
 @media(max-width:740px){
-  .footer{grid-template-columns:minmax(0,1fr);gap:12px;padding:20px 4% calc(28px + env(safe-area-inset-bottom))}
-  body:not(.contact-page) .footer{
-    padding-right:calc(66px + env(safe-area-inset-right));
-    padding-bottom:calc(clamp(24px,4vh,54px) + env(safe-area-inset-bottom));
-  }
-  .footer .footer-social{grid-row:3;margin-left:-10px}
+  .footer{grid-template-columns:minmax(0,1fr) auto;gap:12px;padding:20px 4% calc(28px + env(safe-area-inset-bottom))}
+  .footer .footer-social{grid-column:2;grid-row:1;margin:0;justify-self:end;gap:0}
   .footer .brand img{width:100px}
-  .footer p{line-height:1.65}
+  .footer p{grid-column:1 / -1;grid-row:2;line-height:1.65}
   .project-article h1{overflow-wrap:anywhere}
 }
 @media(max-width:480px){
@@ -399,15 +392,4 @@ body:not(.contact-page) .footer{
 /* Home: dock floating controls above the footer when it enters view. */
 .home-page .floating-actions{
   bottom:max(calc(clamp(24px,4vh,54px) + env(safe-area-inset-bottom)), var(--footer-clearance,0px));
-}
-body.home-page .footer{
-  grid-template-columns:auto minmax(0,1fr) auto;
-  padding-inline:2.1% 3%;
-  padding-bottom:calc(24px + env(safe-area-inset-bottom));
-}
-.home-page .footer .footer-social{grid-area:1 / 3;margin:0;justify-self:end;gap:0}
-@media(max-width:740px){
-  body.home-page .footer{grid-template-columns:minmax(0,1fr) auto;padding-inline:4%}
-  .home-page .footer .footer-social{grid-area:1 / 2}
-  .home-page .footer p{grid-area:2 / 1 / auto / -1}
 }

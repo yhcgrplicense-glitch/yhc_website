@@ -1,6 +1,6 @@
 import { columns } from './gallery.js?figma-home-all-works';
 import { projects } from './projects.js';
-import { renderAbout, renderWork, renderProject } from './pages.js?work-cards=1&about-statement-fix4';
+import { renderAbout, renderWork, renderProject } from './pages.js?work-cards=1&footer-unified1';
 
 const email = 'yhcgrp.contact@gmail.com';
 const page = new URL(location.href);
@@ -14,13 +14,8 @@ const footer = document.querySelector('.footer');
 footer.innerHTML = `
   <a class="brand" href="./" aria-label="YHC Group home"><img src="./assets/e3988999db5d2acb.web.png" alt="YHC Group"></a>
   <p><span lang="ko">서울특별시 성동구 성수일로12길 20</span><br><a href="mailto:${email}">${email}</a> · © 2026 YHC GROUP. All rights reserved.</p>
-  <div class="footer-social"><a href="https://www.instagram.com/yhcgrp/" aria-label="YHC Group on Instagram"><img src="./assets/076e1ff0ea7fac7d.svg" width="23" height="23" alt=""></a></div>
+  <div class="footer-social"><a href="https://www.instagram.com/yhcgrp/" aria-label="YHC Group on Instagram"><img src="./assets/076e1ff0ea7fac7d.svg" width="23" height="23" alt=""></a><a href="https://www.instagram.com/render_seongsu/" aria-label="Render Seongsu on Instagram"><img src="./assets/076e1ff0ea7fac7d.svg" width="23" height="23" alt=""></a></div>
 `;
-
-if (document.body.classList.contains('home-page')) {
-  footer.querySelector('.footer-social').insertAdjacentHTML('beforeend',
-    '<a href="https://www.instagram.com/render_seongsu/" aria-label="Render Seongsu on Instagram"><img src="./assets/076e1ff0ea7fac7d.svg" width="23" height="23" alt=""></a>');
-}
 
 if (!isContact) {
   footer.insertAdjacentHTML('afterend', `
@@ -31,19 +26,19 @@ if (!isContact) {
   `);
   const topButton = document.querySelector('.floating-top');
 
-  const homeActions = document.querySelector('.home-page .floating-actions');
-  function clearHomeFooter() {
+  const floatingActions = document.querySelector('.floating-actions');
+  function clearFooter() {
     const visible = Math.max(0, window.innerHeight - footer.getBoundingClientRect().top);
-    homeActions.style.setProperty('--footer-clearance', (visible + 12) + 'px');
+    floatingActions.style.setProperty('--footer-clearance', (visible + 12) + 'px');
   }
-  if (homeActions) {
-    addEventListener('resize', clearHomeFooter);
-    addEventListener('pageshow', clearHomeFooter);
-    addEventListener('scroll', clearHomeFooter, { passive: true });
-    const observer = new ResizeObserver(clearHomeFooter);
+  if (floatingActions) {
+    addEventListener('resize', clearFooter);
+    addEventListener('pageshow', clearFooter);
+    addEventListener('scroll', clearFooter, { passive: true });
+    const observer = new ResizeObserver(clearFooter);
     observer.observe(document.querySelector('main'));
     observer.observe(footer);
-    clearHomeFooter();
+    clearFooter();
   }
 
   function syncTopButton() {
