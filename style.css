@@ -149,9 +149,8 @@ html:lang(ko) .about-statement p{font-size:clamp(1.3rem,2.78vw,2.5rem);line-heig
 .about-method p{margin:0;font-size:27px;line-height:37px;letter-spacing:.04em}
 .about-method p{color:#a6a6a6}
 .about-method p strong{color:#fff;font-weight:700}
-.about-clients{position:relative;aspect-ratio:1090 / 309;margin:0}
-.about-client-frame{position:relative;width:100%;aspect-ratio:1087 / 341;margin:clamp(40px,5.28vw,76px) 0 clamp(24px,1.95vw,28px);background:#111}
-.about-client-frame .about-clients{position:absolute;inset:9.97% 2.94% 12.9%;aspect-ratio:auto;margin:0}
+.about-clients{position:relative;aspect-ratio:1090 / 309;margin:clamp(40px,11.9vw,190px) 0 clamp(22px,3.75vw,65px)}
+:lang(ko) .about-clients{margin-inline:5.2%}
 .about-clients span{position:absolute;overflow:hidden}
 .about-clients img{position:absolute;max-width:none;display:block}
 .about-method{padding:clamp(32px,4.24vw,61px) 0 clamp(32px,6.6vw,100px)}
@@ -159,9 +158,12 @@ html:lang(ko) .about-statement p{font-size:clamp(1.3rem,2.78vw,2.5rem);line-heig
 .about-image-rotator{position:relative;aspect-ratio:1440 / var(--photo-height);margin:0;overflow:hidden;background:#080808}
 .about-image-rotator img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.1s ease-in-out}
 .about-image-rotator img.is-active{opacity:1}
+.about-client-frame{position:relative;width:100%;aspect-ratio:1087 / 341;margin:clamp(40px,5.28vw,76px) 0 clamp(24px,1.95vw,28px);background:transparent}
+.about-client-frame .about-clients{position:absolute;inset:9.97% 2.94% 12.9%;aspect-ratio:auto;margin:0}
 .page-photo-fullbleed,.about-image-rotator-fullbleed{width:100vw;max-width:none;margin-left:calc((100% - 100vw) / 2)}
-.about-image-rotator-fullbleed{aspect-ratio:1440 / var(--photo-height)}
-.about-image-rotator img[style]{right:auto;bottom:auto}
+.page-photo-fullbleed{height:clamp(320px,42vw,680px);aspect-ratio:auto}
+.page-photo-fullbleed img{object-fit:cover}
+.about-image-rotator-fullbleed{height:clamp(320px,42vw,680px);aspect-ratio:auto}
 .about-page .contact-callout{padding:clamp(100px,14.8vw,235px) 0 clamp(80px,8vw,130px)}
 .project-page .header{position:fixed;inset:0 0 auto;width:100%;background:linear-gradient(#0008,transparent);pointer-events:none}
 .project-page .header a{pointer-events:auto;filter:drop-shadow(0 1px 3px #0008)}
@@ -189,7 +191,7 @@ html:lang(ko) .about-statement p{font-size:clamp(1.3rem,2.78vw,2.5rem);line-heig
 .work-filters{display:flex;flex-wrap:wrap;gap:14px;margin:clamp(55px,8vw,120px) 0 16px}
 .work-filters>*{display:grid;place-items:center;min-width:135px;min-height:48px;padding:0 16px;border:0;border-radius:50px;background:#1e1e1e;font-size:.875rem;font-weight:700}
 .work-filters{
-  --filter-width:clamp(100px,10vw,148px);
+  --filter-width:clamp(116px,10vw,156px);
   --filter-gap:clamp(8px,1.04vw,15px);
     display:grid;grid-template-columns:repeat(4,minmax(0,1fr));
   width:min(100%,calc(4 * var(--filter-width) + 3 * var(--filter-gap)));
@@ -197,8 +199,8 @@ html:lang(ko) .about-statement p{font-size:clamp(1.3rem,2.78vw,2.5rem);line-heig
 }
 .work-filters button{
   display:grid;place-items:center;min-width:0;height:clamp(42px,3.82vw,55px);
-  padding:0 4px;border:0;border-radius:50px;background:#1e1e1e;color:white;text-align:center;
-  font-size:clamp(.75rem,3.65vw,.875rem);font-weight:700;line-height:1;white-space:nowrap;
+  padding:0 10px;border:0;border-radius:50px;background:#1e1e1e;color:white;text-align:center;
+  font-size:clamp(.75rem,3.65vw,.8125rem);font-weight:700;line-height:1;white-space:nowrap;
   transition:background-color .22s;
 }
 .work-list{width:min(88%,882px);margin:auto;display:grid;gap:30px}
@@ -341,10 +343,9 @@ html:lang(ko) .contact-callout h2{font-size:clamp(24px,8vw,55px);line-height:1.1
   .home-page .card{--entry-x:0px!important}
   .work-page .work-toolbar{margin:0 3.5%;padding:32px 0 24px}
   .work-page .work-toolbar .page-back,.work-trail{display:none}
-  .work-page .work-filters{margin:0;width:min(100%,calc(4 * var(--filter-width) + 3 * var(--filter-gap)));grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(4px,2.8vw,14px)}
-  .work-page .work-filters button{min-height:31px;height:clamp(31px,7.7vw,44px);padding:0 1px;font-size:clamp(9px,2.48vw,14px);text-transform:capitalize;position:relative}
+  .work-page .work-filters{--filter-width:clamp(120px,15vw,136px);margin:0;width:min(100%,calc(4 * var(--filter-width) + 3 * var(--filter-gap)));grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(4px,2.8vw,14px)}
+  .work-page .work-filters button{min-height:31px;height:clamp(31px,7.7vw,44px);padding:0 clamp(5px,1vw,9px);font-size:clamp(9px,2.48vw,14px);text-transform:capitalize;position:relative}
   .work-page .work-filters button::after{content:"";position:absolute;inset:-6px 0}
-  .work-page .work-filters button[aria-pressed=true]:not(:hover):not(:focus-visible){background:#1e1e1e;color:white}
   .work-page .work-list{width:90%;gap:clamp(16px,5.7vw,32px)}
   .work-page .work-list>a .page-photo{transform:none}
   .work-page .work-list>a .page-photo img{scale:1;translate:none}
@@ -380,16 +381,6 @@ html:lang(ko) .contact-callout h2{font-size:clamp(24px,8vw,55px);line-height:1.1
   .field input,.field textarea,.field select{font-size:16px;max-width:100%}
   .inquiry,.contact-intro{min-width:0}
   .phone{grid-template-columns:minmax(104px,25%) minmax(0,1fr);gap:12px}
-
-/* Keep selected category colors visible on touch widths and give Spatial Design room on tablets. */
-@media (min-width:461px) and (max-width:840px){
-  body .work-page .work-filters{--filter-width:clamp(120px,15vw,136px)}
-  body .work-page .work-filters button{padding-inline:clamp(5px,1vw,9px)}
-}
-@media (max-width:840px){
-  body .work-page .work-filters button[aria-pressed="true"]:not(:hover):not(:focus-visible):not(:disabled){background-color:var(--category-color);background-image:var(--category-gradient,none);color:var(--category-ink)}
-}
-
   .work-trail{display:none}
   .work-page .work-list>a .page-photo{transform:none}
   .work-page .work-list>a .page-photo img{scale:1;translate:none}
@@ -410,8 +401,3 @@ html:lang(ko) .contact-callout h2{font-size:clamp(24px,8vw,55px);line-height:1.1
 .home-page .floating-actions{
   bottom:max(calc(clamp(24px,4vh,54px) + env(safe-area-inset-bottom)), var(--footer-clearance,0px));
 }
-
-
-/* Give Work filters comfortable text clearance on desktop. */
-@media(min-width:841px){.work-page .work-filters{--filter-width:clamp(116px,10vw,156px)}.work-page .work-filters button{padding-inline:10px;font-size:clamp(.75rem,3.65vw,.8125rem)}}
-
