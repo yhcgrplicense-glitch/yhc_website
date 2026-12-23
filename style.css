@@ -413,3 +413,10 @@ html:lang(ko) .contact-callout h2{letter-spacing:.02em}
 .contact-callout p{line-height:1.69;letter-spacing:.01em}
 .contact-intro h1{letter-spacing:-.04em}
 html:lang(ko) .contact-intro h1{--title-line:calc(var(--title-size) * .88);line-height:var(--title-line)}
+
+
+/* Restore Korean-specific heading rhythm and tighten the Korean CTA. */
+.contact-callout h2{letter-spacing:-.04em}
+html:lang(ko) .contact-callout h2{line-height:1.14;letter-spacing:-.02em}
+.contact-intro h1{letter-spacing:-.055em}
+html:lang(ko) .contact-intro h1{--title-line:calc(var(--title-size) * 1.14);font-size:var(--title-size);letter-spacing:.01em;line-height:var(--title-line);min-height:calc(2 * var(--title-line))}
