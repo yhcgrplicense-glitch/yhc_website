@@ -424,3 +424,7 @@ html:lang(ko) .contact-intro h1{--title-line:calc(var(--title-size) * 1.14);font
 
 /* Add more breathing room between the inquiry title and subtitle. */
 .contact-callout h2{margin-bottom:28px}
+
+
+/* Slightly open the Korean inquiry CTA lettering. */
+html:lang(ko) .contact-callout h2{letter-spacing:.01em}
