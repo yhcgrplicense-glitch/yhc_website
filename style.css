@@ -122,6 +122,7 @@ html:lang(ko) .about-statement{grid-template-columns:minmax(0,630px) minmax(0,1f
 html:lang(ko) .about-statement p{font-size:clamp(1.3rem,2.78vw,2.5rem);line-height:1.25}
 .about-line{display:block;white-space:nowrap}
 .about-statement ul{list-style:none;margin:0;padding:0;font-size:clamp(.75rem,1.4vw,1.5rem);line-height:1.32}
+.about-statement li{white-space:nowrap}
 .floating-actions{position:fixed;z-index:6;right:calc(clamp(18px,4.24vw,64px) + env(safe-area-inset-right));bottom:calc(clamp(24px,4vh,54px) + env(safe-area-inset-bottom));display:flex;align-items:flex-end;flex-direction:column;gap:clamp(16px,2.2vw,32px)}
 .floating-actions .floating-top{padding:0;width:40px;height:40px;background:transparent}
 .floating-actions .floating-top:hover{background:transparent}
@@ -192,6 +193,10 @@ html:lang(ko) .about-statement p{font-size:clamp(1.3rem,2.78vw,2.5rem);line-heig
 .work-list{width:min(88%,882px);margin:auto;display:grid;gap:30px}
 .work-list a{position:relative}
 .work-page .contact-callout{padding-top:clamp(90px,14vw,205px)}
+@media (min-width:741px) and (max-width:960px){
+  html:lang(ko) .about-statement{grid-template-columns:minmax(0,1fr);gap:24px}
+  .about-statement ul{display:flex;flex-wrap:wrap;gap:10px 18px;font-size:clamp(.875rem,1.5vw,1rem);line-height:1.35}
+}
 @media(max-width:740px){
   .home-page .gallery-column{transform:none}
   .about-content{width:90%}
