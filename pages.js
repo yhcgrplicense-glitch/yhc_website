@@ -7,6 +7,10 @@ function photo(file, height, crop = [], eager = false) {
   return `<figure class="page-photo" style="--photo-height:${height}"><img src="./assets/${file}" alt="" decoding="async"${eager ? '' : ' loading="lazy"'}${style}></figure>`;
 }
 
+function fullBleedPhoto(file, height, crop = [], eager = false) {
+  return photo(file, height, crop, eager).replace('class="page-photo"', 'class="page-photo page-photo-fullbleed"');
+}
+
 function backLink(href, label) {
   return `<a class="page-back" href="${href}" aria-label="${label}"><span aria-hidden="true"></span></a>`;
 }
@@ -24,18 +28,31 @@ export function renderAbout(content, korean) {
       <p>${korean ? '<span class="about-line"><strong>예술과 기술이 융합된 콘텐츠</strong>를 자체 개발,</span><span class="about-line">연구하고 있으며, <strong>공간에 특화된 콘텐츠</strong>를</span><span class="about-line">기획하고 제작하고 있습니다.</span>' : 'YHC GROUP designs <strong>cultural experiences</strong> and <strong>media content</strong> grounded in a <strong>unique sense of space.</strong>'}</p>
       <ul aria-label="Disciplines"><li>Media art</li><li>Production</li><li>Contribution</li><li>Spatial design</li><li>Visual</li><li>Motion</li><li>Architecture</li></ul>
     </div>
-    ${photo('f0c863c501c17583.png', 867)}
+    ${fullBleedPhoto('f0c863c501c17583.png', 738, [], true)}
     <div class="about-fields">
       <section><h2>Clients</h2><p>${korean ? '<span class="about-field-line">브랜드의 가치와 이야기를 새로운 전시와 공간, </span><span class="about-field-line">콘텐츠 경험으로 확장합니다.</span>' : 'We collaborate with brands, cultural institutions, and public organizations to create experiences shaped for each space.'}</p></section>
       <section><h2>Industries</h2><p>${korean ? '<span class="about-field-line">문화, 공공 공간, 전시, 공연, 브랜드, </span><span class="about-field-line">테크놀로지 등 다양한 영역을 넘나들며 작업합니다.</span>' : 'We work across culture, art, technology, public space, and brand experiences.'}</p></section>
     </div>
-    <div class="about-clients" role="img" aria-label="YHC Group client logos">${logos}</div>
-    ${photo('640034ae7abebf86.png', 874, [100, 134.36, 0, -26.84])}
+    <div class="about-client-frame"><div class="about-clients" role="img" aria-label="YHC Group client logos">${logos}</div></div>
+    <div class="about-image-rotator about-image-rotator-fullbleed" role="img" aria-label="YHC Group project installation images" style="--photo-height:987">
+      <img class="about-rotator-image is-active" src="./assets/640034ae7abebf86.png" alt="" decoding="async" fetchpriority="high" style="width:100%;height:118.97%;left:0;top:-12.32%;right:auto;bottom:auto;object-fit:fill">
+      <img class="about-rotator-image" src="./assets/figma-image-91-export.png" alt="" decoding="async">
+    </div>
     <section class="about-method" lang="${korean ? 'ko' : 'en'}"><h2>How we do it</h2>
       <p>${korean ? '<span class="about-method-line"><strong>예술과 기술, 공간의 접점</strong>을 탐구하며 <strong>새로운 경험</strong>을 만듭니다. </span><span class="about-method-line">건축, 공연, 영상, AI 등 다양한 분야의 전문성을 바탕으로 </span><span class="about-method-line"><strong>공간에 특화된 콘텐츠</strong>를 기획하고 제작합니다.</span>' : 'We Explore The Intersection Of Art, Technology, And Space To Create New Forms Of Experience. From Architecture And Performance To Video And AI, Our Multidisciplinary Team Plans And Produces Content Designed Specifically For Each Space.'}</p>
     </section>
     ${korean ? `<div class="about-pair">${photo('efb8f47267202895.png', 1440)}${photo('4549d75feab5dd40.png', 1922)}</div>` : photo('da69777b035e7b51.png', 808)}
   `;
+
+  const rotatingImages = content.querySelectorAll('.about-rotator-image');
+  if (rotatingImages.length > 1) {
+    let activeIndex = 0;
+    window.setInterval(() => {
+      rotatingImages[activeIndex].classList.remove('is-active');
+      activeIndex = (activeIndex + 1) % rotatingImages.length;
+      rotatingImages[activeIndex].classList.add('is-active');
+    }, 5000);
+  }
 }
 
 const workFrames = {
@@ -355,4 +372,5 @@ workFrames.contribution = [
   { ko: '2025 소년소년백서 (공연)', en: '2025 Sonyeon Sonyeon Baekseo (Performance)', categories: ['contribution'] },
   { ko: '2024 춤의 정원 (공연)', en: '2024 Garden of Dance (Performance)', categories: ['contribution'] }
 ];
+
 
