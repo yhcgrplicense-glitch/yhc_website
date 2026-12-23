@@ -373,6 +373,16 @@ html:lang(ko) .contact-callout h2{font-size:clamp(24px,8vw,55px);line-height:1.1
   .field input,.field textarea,.field select{font-size:16px;max-width:100%}
   .inquiry,.contact-intro{min-width:0}
   .phone{grid-template-columns:minmax(104px,25%) minmax(0,1fr);gap:12px}
+
+/* Keep selected category colors visible on touch widths and give Spatial Design room on tablets. */
+@media (min-width:461px) and (max-width:840px){
+  body .work-page .work-filters{--filter-width:clamp(120px,15vw,136px)}
+  body .work-page .work-filters button{padding-inline:clamp(5px,1vw,9px)}
+}
+@media (max-width:840px){
+  body .work-page .work-filters button[aria-pressed="true"]:not(:hover):not(:focus-visible):not(:disabled){background-color:var(--category-color);background-image:var(--category-gradient,none);color:var(--category-ink)}
+}
+
   .work-trail{display:none}
   .work-page .work-list>a .page-photo{transform:none}
   .work-page .work-list>a .page-photo img{scale:1;translate:none}
