@@ -420,3 +420,7 @@ html:lang(ko) .contact-intro h1{--title-line:calc(var(--title-size) * .88);line-
 html:lang(ko) .contact-callout h2{line-height:1.14;letter-spacing:-.02em}
 .contact-intro h1{letter-spacing:-.055em}
 html:lang(ko) .contact-intro h1{--title-line:calc(var(--title-size) * 1.14);font-size:var(--title-size);letter-spacing:.01em;line-height:var(--title-line);min-height:calc(2 * var(--title-line))}
+
+
+/* Add more breathing room between the inquiry title and subtitle. */
+.contact-callout h2{margin-bottom:28px}
