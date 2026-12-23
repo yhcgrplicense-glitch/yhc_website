@@ -6,6 +6,7 @@ const email = 'yhcgrp.contact@gmail.com';
 const page = new URL(location.href);
 const isContact = document.body.classList.contains('contact-page');
 const isAbout = document.body.classList.contains('about-page');
+const isHome = document.body.classList.contains('home-page');
 const language = document.querySelector('.language');
 const languageLabel = document.createElement('span');
 language?.append(languageLabel);
@@ -87,15 +88,16 @@ function setLanguageLinks(korean) {
     if (!isContact) {
       const target = new URL(location.href);
       if (korean) {
-        if (isAbout) target.searchParams.set('lang', 'en');
+        if (isAbout || isHome) target.searchParams.set('lang', 'en');
         else target.searchParams.delete('lang');
-      } else target.searchParams.set('lang', 'ko');
+      } else if (isHome) target.searchParams.delete('lang');
+      else target.searchParams.set('lang', 'ko');
       language.href = target.href;
     }
   }
 }
 
-const initialKorean = (isContact || isAbout)
+const initialKorean = (isContact || isAbout || isHome)
   ? page.searchParams.get('lang') !== 'en'
   : page.searchParams.get('lang') === 'ko';
 setLanguageLinks(initialKorean);
