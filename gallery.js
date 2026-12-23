@@ -9,7 +9,16 @@ export const columns = [
     [63, "83c3653b99917acc.png", 266, "Waited", "waited"],
     [71, "09aed20709f4013d.png", 276, "Digital exhibition", "the-operator"],
     [74, "eb17fdbaa22e939d.png", 404, "Asia Culture Map — Silk Road", "silk-road"],
-    [77, "e374fc0f9b3111a2.png", 192, "Sageun Archiving Documentary", "sageun-documentary"]
+    [77, "e374fc0f9b3111a2.png", 192, "Sageun Archiving Documentary", "sageun-documentary"],
+    [200, null, 245, "2026 Dasibom", "media"],
+    [201, null, 245, "2025 Guri", "media"],
+    [202, null, 245, "2024 The Operator: Notated Human — Seoul Lightium", "media"],
+    [203, null, 245, "2023 Artificial Shadow", "code-gallery-sejul"],
+    [204, null, 245, "2023 Songjeong Cherry Blossom Festival", "media"],
+    [205, null, 245, "2023 Uijeongbu Street Mapping", "media"],
+    [206, null, 245, "2022 Disorient: Ringularity", "media"],
+    [207, null, 245, "2022 Render Output", "media"],
+    [208, null, 245, "2021 Seongsu Sharing Center", "media"]
   ],
   [
     [60, "956d2cbe8bfa552f.png", 263, "Lone Digger", "lone-digger"],
@@ -19,17 +28,37 @@ export const columns = [
     [69, "1aa7672c178fd49a.png", 184, "Seongsu Silk Road", "seongsu"],
     [55, "f821101c95c1045a.png", 436, "2021 Gugak Artist Lab", "gugak-artist-lab"],
     [80, "f3d4cda65776d95a.png", 200, "Lone Digger", "lone-digger"],
-    [81, "601eb6132886ada1.png", 443, "공감 2021", "gonggam"]
+    [81, "601eb6132886ada1.png", 443, "공감 2021", "gonggam"],
+    [209, null, 245, "2024 Seoul Arts Company Autumn Concert", "production"],
+    [210, null, 245, "2024 Frilly Bebe", "production"],
+    [211, null, 245, "2023 Chang 3-dong Urban Regeneration Archive", "production"],
+    [212, null, 245, "2023 Yongsan Smart City Department Results", "production"],
+    [213, null, 245, "2023 Uijeongbu Smart City", "production"],
+    [214, null, 245, "2023 Development × Social Economy Matching Day", "production"],
+    [215, null, 245, "2023 Sinwol 3-dong Smart Living Lab", "production"],
+    [216, null, 245, "2023 Chungnam Reusable Containers", "production"],
+    [217, null, 245, "2022 Jongno Sign Connect", "production"],
+    [218, null, 245, "2021 Changbu Aega", "production"]
   ],
   [
-    [111, "46176a382b3c39f3.web.jpg", 200, "The Operator: Notated Human", "the-operator"],
+    [111, "46176a382b3c39f3.web.jpg", 200, "The Operator: Notated Human", "contribution"],
     [58, "04eab15970d052b0.png", 213, "Green tower projection", "code-platform-l"],
     [65, "756c23ee79049904.png", 249, "Green installation", "code-inherent-identity"],
     [73, "a0f8b706c22a0417.png", 222, "Disorient: Ergosphere", "ergosphere"],
     [75, "7234daec7b97c34e.png", 281, "Lost Face of a Musical 1895 Making Film", "lost-face"],
     [68, "4e4f39c0e15080de.png", 227, "Sageun Archiving Documentary", "sageun-documentary"],
     [79, "b103dceb16a81b51.png", 280, "Artist Talk (Branding)", "artist-talk"],
-    [83, "f167002c5264ea79.png", 141, "Lost Face of a Musical 1895 Making Film", "lost-face"]
+    [83, "f167002c5264ea79.png", 141, "Lost Face of a Musical 1895 Making Film", "lost-face"],
+    [219, null, 245, "2022 Space, Memory, People — Stage & Spatial Design", "spatial"],
+    [220, null, 245, "2021 Lukachiki Media Art Experience — Programming", "spatial"],
+    [221, null, 245, "2021 Content Impact — Ergo-sphere Direction & Design", "spatial"],
+    [222, null, 245, "2021 Code: Register of Identity", "spatial"],
+    [223, null, 245, "2021 Garden of Dance — Stage Visual Design", "spatial"],
+    [224, null, 245, "2021 The Principle of Cleaning — Reading Play", "spatial"],
+    [225, null, 245, "2021 The Principle of Cleaning — Theatre", "spatial"],
+    [226, null, 245, "2020 Love Messenger — Stage Direction", "spatial"],
+    [227, null, 245, "2020 Code Name — Musical Stage Design", "spatial"],
+    [228, null, 245, "2017 Hanyang University Arts Theater", "spatial"]
   ],
   [
     [62, "0875084fcd68d2e6.png", 436, "Artist Talk (Branding)", "artist-talk"],
@@ -38,6 +67,13 @@ export const columns = [
     [54, "53028dd0591f9999.png", 253, "Code: Inherent Identity", "code-inherent-identity"],
     [67, "bc1a5650a8d93d0d.png", 251, "Asia Culture Map — Silk Road", "silk-road"],
     [59, "29359f17a141fbb6.png", 341, "공감 2021", "gonggam"],
-    [84, "6bf75eae379c6fdc.png", 274, "Disorient: Ergosphere", "ergosphere"]
+    [84, "6bf75eae379c6fdc.png", 274, "Disorient: Ergosphere", "ergosphere"],
+    [229, null, 245, "2023 The Operator: Notated Human — KEPCO Art Center", "contribution"],
+    [230, null, 245, "2024 Korea Creative Content Agency", "contribution"],
+    [231, null, 245, "2024 The Operator Series 1 — Seoul Lightium", "contribution"],
+    [232, null, 245, "2024 The Operator Series 2 — Seoul Lightium", "contribution"],
+    [233, null, 245, "2026 Bangrangja — Performance", "contribution"],
+    [234, null, 245, "2025 Sonyeon Sonyeon Baekseo — Performance", "contribution"],
+    [235, null, 245, "2024 Garden of Dance — Performance", "contribution"],
   ]
 ];
