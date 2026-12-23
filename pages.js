@@ -26,13 +26,13 @@ export function renderAbout(content, korean) {
     </div>
     ${photo('f0c863c501c17583.png', 867)}
     <div class="about-fields">
-      <section><h2>Clients</h2><p>${korean ? '브랜드의 가치와 이야기를 새로운 전시와 공간, 콘텐츠 경험으로 확장합니다.' : 'We collaborate with brands, cultural institutions, and public organizations to create experiences shaped for each space.'}</p></section>
-      <section><h2>Industries</h2><p>${korean ? '전시·공연·미디어아트부터 공간·브랜딩·콘텐츠 디자인까지 다양한 경험을 만듭니다.' : 'We work across culture, art, technology, public space, and brand experiences.'}</p></section>
+      <section><h2>Clients</h2><p>${korean ? '<span class="about-field-line">브랜드의 가치와 이야기를 새로운 전시와 공간, </span><span class="about-field-line">콘텐츠 경험으로 확장합니다.</span>' : 'We collaborate with brands, cultural institutions, and public organizations to create experiences shaped for each space.'}</p></section>
+      <section><h2>Industries</h2><p>${korean ? '<span class="about-field-line">문화, 공공 공간, 전시, 공연, 브랜드, </span><span class="about-field-line">테크놀로지 등 다양한 영역을 넘나들며 작업합니다.</span>' : 'We work across culture, art, technology, public space, and brand experiences.'}</p></section>
     </div>
     <div class="about-clients" role="img" aria-label="YHC Group client logos">${logos}</div>
     ${photo('640034ae7abebf86.png', 874, [100, 134.36, 0, -26.84])}
-    <section class="about-method" lang="en"><h2>How we do it</h2>
-      <p>We Explore The Intersection Of Art, Technology, And Space To Create New Forms Of Experience. From Architecture And Performance To Video And AI, Our Multidisciplinary Team Plans And Produces Content Designed Specifically For Each Space.</p>
+    <section class="about-method" lang="${korean ? 'ko' : 'en'}"><h2>How we do it</h2>
+      <p>${korean ? '<span class="about-method-line">예술과 기술, 공간의 접점을 탐구하며 새로운 경험을 만듭니다. </span><span class="about-method-line">건축, 공연, 영상, AI 등 다양한 분야의 전문성을 바탕으로 </span><span class="about-method-line">공간에 특화된 콘텐츠를 기획하고 제작합니다.</span>' : 'We Explore The Intersection Of Art, Technology, And Space To Create New Forms Of Experience. From Architecture And Performance To Video And AI, Our Multidisciplinary Team Plans And Produces Content Designed Specifically For Each Space.'}</p>
     </section>
     ${korean ? `<div class="about-pair">${photo('efb8f47267202895.png', 1440)}${photo('4549d75feab5dd40.png', 1922)}</div>` : photo('da69777b035e7b51.png', 808)}
   `;
