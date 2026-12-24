@@ -164,7 +164,6 @@ html:lang(ko) .about-statement p{font-size:clamp(1.3rem,2.78vw,2.5rem);line-heig
 .page-photo-fullbleed{height:clamp(320px,42vw,680px);aspect-ratio:auto}
 .page-photo-fullbleed img{object-fit:cover}
 .about-image-rotator-fullbleed{height:clamp(320px,42vw,680px);aspect-ratio:auto}
-.about-page .contact-callout{padding:clamp(100px,14.8vw,235px) 0 clamp(80px,8vw,130px)}
 .project-page .header{position:fixed;inset:0 0 auto;width:100%;background:linear-gradient(#0008,transparent);pointer-events:none}
 .project-page .header a{pointer-events:auto;filter:drop-shadow(0 1px 3px #0008)}
 .project-hero,.work-toolbar{position:relative}
