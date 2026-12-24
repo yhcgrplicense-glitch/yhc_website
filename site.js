@@ -270,6 +270,26 @@ if (document.body.classList.contains('home-page')) {
   }
 
   const lanes = [...gallery.children];
+  // Two-column screens stack the four desktop lanes in pairs.
+  // Keep text-only cards together after both pairs, reusing their original links.
+  const compactGallery = matchMedia('(max-width: 840px)');
+  const textGrid = document.createElement('div');
+  textGrid.className = 'gallery-text-grid';
+  const originalCards = lanes.map(lane => [...lane.children]);
+  function arrangeGallery() {
+    if (compactGallery.matches) {
+      textGrid.append(...cards.filter(card => card.classList.contains('card-placeholder-link')));
+      gallery.append(textGrid);
+    } else {
+      lanes.forEach((lane, i) => lane.append(...originalCards[i]));
+      textGrid.remove();
+    }
+  }
+  if (compactGallery.matches) arrangeGallery();
+  compactGallery.addEventListener('change', () => {
+    arrangeGallery();
+    measure();
+  });
   const rise = [112, 73, 133, 94];
   const settleDistance = [.48, .62, .49, .69];
   const spread = [-64, -20, 20, 64];
