@@ -35,7 +35,7 @@ export function renderAbout(content, korean) {
     </div>
     <div class="about-client-frame"><div class="about-clients" role="img" aria-label="YHC Group client logos">${logos}</div></div>
     <div class="about-image-rotator about-image-rotator-fullbleed" role="img" aria-label="YHC Group project installation images">
-      <img class="about-rotator-image is-active" src="./assets/15bc10f1c9611e22.web.jpg" alt="" decoding="async" fetchpriority="high">
+      <img class="about-rotator-image is-active" src="./assets/a41b06873a6f8787.png" alt="" decoding="async" fetchpriority="high">
       <img class="about-rotator-image" src="./assets/figma-image-91-export.png" alt="" decoding="async" loading="eager">
     </div>
     <section class="about-method" lang="${korean ? 'ko' : 'en'}"><h2>How we do it</h2>
