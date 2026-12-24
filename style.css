@@ -465,7 +465,7 @@ html:lang(ko) .contact-callout h2{letter-spacing:.01em}
   .about-title{padding:20px 6% 0}
   .about-title h1{font-size:clamp(25px,7.5vw,34px);line-height:1;letter-spacing:-.03em;font-weight:500;margin:0 0 12px}
   .work-page .work-filters [data-category="spatial"]{--category-color:#e8f792}
-  .about-title p{font-size:16px;line-height:1.8;max-width:100%;color:#9c9c9c;word-break:keep-all}
+  .about-title p{font-size:clamp(12px,3.74vw,15px);line-height:1.8;max-width:min(100%,23.4em);letter-spacing:-.01em;color:#9c9c9c;word-break:keep-all}
   .about-content .about-statement,html:lang(ko) .about-content .about-statement{padding:clamp(42px,13vw,62px) 6% 52px;gap:22px}
   .about-statement p,html:lang(ko) .about-statement p{font-size:clamp(16px,4.45vw,22px);line-height:1.23}
   .about-statement p strong{font-weight:800}
