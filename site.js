@@ -1,6 +1,6 @@
 import { columns } from './gallery.js?homepage-work-cards-v3';
 import { projects } from './projects.js';
-import { renderAbout, renderWork, renderProject } from './pages.js?v=about-phone1';
+import { renderAbout, renderWork, renderProject } from './pages.js?v=about-wide2';
 
 const email = 'yhcgrp.contact@gmail.com';
 const page = new URL(location.href);

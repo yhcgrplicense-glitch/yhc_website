@@ -16,9 +16,6 @@ function backLink(href, label) {
 }
 
 export function renderAbout(content, korean) {
-  const logos = clientLogos.map(([left, top, width, height, x, y, w, h]) =>
-    `<span style="left:${left / 10.9}%;top:${top / 3.085}%;width:${width / 10.9}%;height:${height / 3.085}%"><img src="./assets/3b46631e5d006ed6.web.png" alt="" loading="lazy" style="left:${x}%;top:${y}%;width:${w}%;height:${h}%"></span>`
-  ).join('');
   const tracks = [0, 1, 2].map(row => {
     const group = clientLogos.filter((_, i) => i % 3 === row).map(([, , width, height, x, y, w, h]) =>
       `<span style="aspect-ratio:${width}/${height}"><img src="./assets/3b46631e5d006ed6.web.png" alt="" style="left:${x}%;top:${y}%;width:${w}%;height:${h}%"></span>`
@@ -29,25 +26,18 @@ export function renderAbout(content, korean) {
     <header class="about-title"><h1>Space-based startup <br class="phone-only">&amp; media art group</h1>
       <p lang="ko">YHC GROUP(와이에이치씨 그룹)은 공간감각을 기반으로 다양한 콘텐츠를 설계하고 문화를 디자인하고 있습니다.</p>
     </header>
-    <figure class="page-photo about-hero" style="--photo-height:810">
-      <img src="./assets/46176a382b3c39f3.web.jpg" alt="" fetchpriority="high">
-      <picture class="phone-only"><source media="(max-width:740px)" srcset="./about-m01.png"><img alt=""></picture>
-    </figure>
+    ${fullBleedPhoto('46176a382b3c39f3.web.jpg', 810, [], true)}
     <div class="about-statement">
       <p>${korean ? '<span class="about-line"><strong>예술과 기술이 융합된 콘텐츠</strong>를 자체 개발,</span><span class="about-line">연구하고 있으며, <strong>공간에 특화된 콘텐츠</strong>를</span><span class="about-line">기획하고 제작하고 있습니다.</span>' : 'YHC GROUP designs <strong>cultural experiences</strong> and <strong>media content</strong> grounded in a <strong>unique sense of space.</strong>'}</p>
       <ul aria-label="Disciplines"><li>Media art</li><li>Production</li><li>Contribution</li><li>Spatial design</li><li>Visual</li><li>Motion</li><li>Architecture</li></ul>
     </div>
-    <figure class="page-photo page-photo-fullbleed" style="--photo-height:738"><picture>
-      <source media="(max-width:740px)" srcset="./assets/f0c863c501c17583.png">
-      <img src="./assets/15bc10f1c9611e22.web.jpg" alt="">
-    </picture></figure>
+    ${fullBleedPhoto('15bc10f1c9611e22.web.jpg', 738, [], true)}
     <div class="about-fields">
       <section><h2>Clients</h2><p>${korean ? '<span class="about-field-line">브랜드의 가치와 이야기를 새로운 전시와 공간, </span><span class="about-field-line">콘텐츠 경험으로 확장합니다.</span>' : 'We collaborate with brands, cultural institutions, and public organizations to create experiences shaped for each space.'}</p></section>
-      <picture class="phone-only about-magenta"><source media="(max-width:740px)" srcset="./assets/efb8f47267202895.png"><img alt="" loading="lazy"></picture>
       <section><h2>Industries</h2><p>${korean ? '<span class="about-field-line">문화, 공공 공간, 전시, 공연, 브랜드, </span><span class="about-field-line">테크놀로지 등 다양한 영역을 넘나들며 작업합니다.</span>' : 'We work across culture, art, technology, public space, and brand experiences.'}</p></section>
     </div>
-    <div class="about-client-frame"><div class="about-clients" role="img" aria-label="YHC Group client logos">${logos}</div>
-      <div class="phone-only logo-rows" role="img" aria-label="YHC Group client logos">${tracks}</div>
+    <div class="about-client-frame">
+      <div class="logo-rows" role="img" aria-label="YHC Group client logos">${tracks}</div>
     </div>
     <div class="about-image-rotator about-image-rotator-fullbleed" role="img" aria-label="YHC Group project installation images">
       <img class="about-rotator-image is-active" src="./assets/a41b06873a6f8787.png" alt="" decoding="async" fetchpriority="high">
