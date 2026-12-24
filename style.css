@@ -505,3 +505,12 @@ html:lang(ko) .contact-callout h2{letter-spacing:.01em}
   0%,44%,100%{opacity:0}
   54%,94%{opacity:1}
 }
+
+@media(max-width:740px){
+  .about-title p,html:lang(ko) .about-content .about-statement p,.about-method p{font-weight:500;color:#a6a6a6;line-height:1.5}
+  .about-title p,.about-method p{line-height:1.6}
+  .about-statement p strong,.about-fields p,.about-method p strong{font-weight:700;color:white}
+  .about-fields p{line-height:1.5}
+  .about-fields h2{color:#a6a6a6}
+  .about-method-desktop{display:none}
+}

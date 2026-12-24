@@ -47,7 +47,7 @@ export function renderAbout(content, korean) {
       <img class="about-rotator-image" src="./about-light-installation.png" alt="" decoding="async" loading="eager">
     </div>
     <section class="about-method" lang="${korean ? 'ko' : 'en'}"><h2>How we do it</h2>
-      <p>${korean ? '<span class="about-method-line"><strong>공간마다 다른 이야기와 가능성</strong>을 발견합니다. </span><span class="about-method-line">건축, 공연, 영상, AI 등 다양한 분야를 넘나들며 </span><span class="about-method-line"><strong>자체 연구개발부터 기획, 디자인, 제작까지</strong> 이어갑니다.</span>' : 'We Explore The Intersection Of Art, Technology, And Space To Create New Forms Of Experience. From Architecture And Performance To Video And AI, Our Multidisciplinary Team Plans And Produces Content Designed Specifically For Each Space.'}</p>
+      <p>${korean ? '<span class="about-method-desktop"><span class="about-method-line"><strong>공간마다 다른 이야기와 가능성</strong>을 발견합니다. </span><span class="about-method-line">건축, 공연, 영상, AI 등 다양한 분야를 넘나들며 </span><span class="about-method-line"><strong>자체 연구개발부터 기획, 디자인, 제작까지</strong> 이어갑니다.</span></span><span class="phone-only"><span class="about-method-line"><strong>공간의 쓰임</strong>과 <strong>사람의 움직임</strong>을 살핍니다. </span><span class="about-method-line">건축, 공연, 영상, AI 등 다양한 분야의 전문성을 바탕으로 </span><span class="about-method-line"><strong>공간에 특화된 콘텐츠</strong>를 기획하고 제작합니다.</span></span>' : 'We Explore The Intersection Of Art, Technology, And Space To Create New Forms Of Experience. From Architecture And Performance To Video And AI, Our Multidisciplinary Team Plans And Produces Content Designed Specifically For Each Space.'}</p>
     </section>
     ${photo('568350757ee2bf38.web.jpg', 810)}
   `;
