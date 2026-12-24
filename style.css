@@ -215,7 +215,7 @@ html:lang(ko) .about-statement p{font-size:clamp(1.3rem,2.78vw,2.5rem);line-heig
   .about-statement p{font-size:clamp(1.125rem,4.5vw,1.75rem);line-height:1.15}
   html:lang(ko) .about-statement{grid-template-columns:minmax(0,1fr);gap:22px}
   html:lang(ko) .about-statement p{font-size:clamp(1.125rem,4.5vw,1.75rem);line-height:1.2}
-  .about-line{display:inline;white-space:normal}
+  .about-line{white-space:normal}
   .about-statement ul{display:flex;gap:8px 16px;flex-wrap:wrap}
   .about-fields{grid-template-columns:minmax(0,1fr);gap:18px}
   .about-field-line,.about-method-line{display:inline;white-space:normal}
@@ -469,7 +469,7 @@ html:lang(ko) .contact-callout h2{letter-spacing:.01em}
   .about-content .about-statement,html:lang(ko) .about-content .about-statement{padding:clamp(42px,13vw,62px) 6% 52px;gap:22px}
   .about-statement p,html:lang(ko) .about-statement p{font-size:clamp(16px,4.45vw,22px);line-height:1.23}
   .about-statement p strong{font-weight:800}
-  .about-line+.about-line:before{content:" "}
+  .about-method-line{display:block;text-wrap:balance;word-break:keep-all}
   .about-statement ul{max-width:320px;gap:6px;color:#fff;font-size:12px;line-height:18px}
   .about-statement li{background:#262626;border-radius:5px;padding:6px 9px}
   .about-content>.page-photo-fullbleed{width:100%;margin:0;aspect-ratio:350/211;height:auto}

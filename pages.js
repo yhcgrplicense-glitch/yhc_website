@@ -31,7 +31,7 @@ export function renderAbout(content, korean) {
       <img class="about-hero-alternate" src="./about-m01.png" alt="" decoding="async">
     </figure>
     <div class="about-statement">
-      <p>${korean ? '<span class="about-line"><strong>예술과 기술이 융합된 콘텐츠</strong>를 자체 개발,</span><span class="about-line">연구하고 있으며, <strong>공간에 특화된 콘텐츠</strong>를</span><span class="about-line">기획하고 제작하고 있습니다.</span>' : 'YHC GROUP designs <strong>cultural experiences</strong> and <strong>media content</strong> grounded in a <strong>unique sense of space.</strong>'}</p>
+      <p>${korean ? '<span class="about-line"><strong>예술과 기술을 연결하고</strong> </span><span class="about-line">공간의 가능성을 확장하는 </span><span class="about-line"><strong>새로운 문화 경험</strong>을 만듭니다.</span>' : 'YHC GROUP designs <strong>cultural experiences</strong> and <strong>media content</strong> grounded in a <strong>unique sense of space.</strong>'}</p>
       <ul aria-label="Disciplines"><li>Media art</li><li>Production</li><li>Contribution</li><li>Spatial design</li><li>Visual</li><li>Motion</li><li>Architecture</li></ul>
     </div>
     ${fullBleedPhoto('15bc10f1c9611e22.web.jpg', 738, [], true)}
@@ -47,7 +47,7 @@ export function renderAbout(content, korean) {
       <img class="about-rotator-image" src="./about-light-installation.png" alt="" decoding="async" loading="eager">
     </div>
     <section class="about-method" lang="${korean ? 'ko' : 'en'}"><h2>How we do it</h2>
-      <p>${korean ? '<span class="about-method-line"><strong>예술과 기술, 공간의 접점</strong>을 탐구하며 <strong>새로운 경험</strong>을 만듭니다. </span><span class="about-method-line">건축, 공연, 영상, AI 등 다양한 분야의 전문성을 바탕으로 </span><span class="about-method-line"><strong>공간에 특화된 콘텐츠</strong>를 기획하고 제작합니다.</span>' : 'We Explore The Intersection Of Art, Technology, And Space To Create New Forms Of Experience. From Architecture And Performance To Video And AI, Our Multidisciplinary Team Plans And Produces Content Designed Specifically For Each Space.'}</p>
+      <p>${korean ? '<span class="about-method-line"><strong>공간마다 다른 이야기와 가능성</strong>을 발견합니다. </span><span class="about-method-line">건축, 공연, 영상, AI 등 다양한 분야를 넘나들며 </span><span class="about-method-line"><strong>자체 연구개발부터 기획, 디자인, 제작까지</strong> 이어갑니다.</span>' : 'We Explore The Intersection Of Art, Technology, And Space To Create New Forms Of Experience. From Architecture And Performance To Video And AI, Our Multidisciplinary Team Plans And Produces Content Designed Specifically For Each Space.'}</p>
     </section>
     ${photo('568350757ee2bf38.web.jpg', 810)}
   `;
