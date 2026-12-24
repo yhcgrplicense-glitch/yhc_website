@@ -203,6 +203,17 @@ export function renderWork(content, korean) {
     card.style.removeProperty('--pointer-pitch');
   });
 
+  const phone = matchMedia('(max-width:740px)');
+  function syncWorkTitles() {
+    for (const card of cards) {
+      const title = card.dataset.title;
+      const label = phone.matches ? title.replace(/^20\d{2}\s+/, '') : title;
+      card.setAttribute('aria-label', label);
+      card.querySelector('.work-card-title').textContent = label;
+    }
+  }
+  phone.addEventListener('change', syncWorkTitles);
+
   function renderCategory(category) {
     const frames = workFrames[category];
     buttons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.category === category)));
@@ -222,10 +233,11 @@ export function renderWork(content, korean) {
         : '<div class="work-card-placeholder" aria-hidden="true"></div>';
       const hasProject = Boolean(id && projects[id]);
       return hasProject
-        ? `<a class="work-card" href="./project.html?${href}${query}" aria-label="${safeTitle}">${image}<span class="work-card-title">${safeTitle}</span></a>`
-        : `<div class="work-card" role="img" aria-label="${safeTitle}">${image}<span class="work-card-title">${safeTitle}</span></div>`;
+        ? `<a class="work-card" href="./project.html?${href}${query}" data-title="${safeTitle}">${image}<span class="work-card-title"></span></a>`
+        : `<div class="work-card" role="img" data-title="${safeTitle}">${image}<span class="work-card-title"></span></div>`;
     }).join('');
     cards = [...list.querySelectorAll('.work-card')];
+    syncWorkTitles();
     list.querySelectorAll('.work-card .page-photo img').forEach(image => {
       image.addEventListener('error', () => {
         const placeholder = document.createElement('div');
