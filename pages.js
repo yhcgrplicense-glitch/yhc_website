@@ -36,12 +36,12 @@ export function renderAbout(content, korean) {
     <div class="about-client-frame"><div class="about-clients" role="img" aria-label="YHC Group client logos">${logos}</div></div>
     <div class="about-image-rotator about-image-rotator-fullbleed" role="img" aria-label="YHC Group project installation images">
       <img class="about-rotator-image is-active" src="./assets/a41b06873a6f8787.png" alt="" decoding="async" fetchpriority="high">
-      <img class="about-rotator-image" src="./assets/figma-image-91-export.png" alt="" decoding="async" loading="eager">
+      <img class="about-rotator-image" src="./about-light-installation.png" alt="" decoding="async" loading="eager">
     </div>
     <section class="about-method" lang="${korean ? 'ko' : 'en'}"><h2>How we do it</h2>
       <p>${korean ? '<span class="about-method-line"><strong>예술과 기술, 공간의 접점</strong>을 탐구하며 <strong>새로운 경험</strong>을 만듭니다. </span><span class="about-method-line">건축, 공연, 영상, AI 등 다양한 분야의 전문성을 바탕으로 </span><span class="about-method-line"><strong>공간에 특화된 콘텐츠</strong>를 기획하고 제작합니다.</span>' : 'We Explore The Intersection Of Art, Technology, And Space To Create New Forms Of Experience. From Architecture And Performance To Video And AI, Our Multidisciplinary Team Plans And Produces Content Designed Specifically For Each Space.'}</p>
     </section>
-    ${korean ? `<div class="about-pair">${photo('efb8f47267202895.png', 1440)}${photo('4549d75feab5dd40.png', 1922)}</div>` : photo('da69777b035e7b51.png', 808)}
+    ${photo('568350757ee2bf38.web.jpg', 810)}
   `;
 
   const rotatingImages = content.querySelectorAll('.about-rotator-image');
