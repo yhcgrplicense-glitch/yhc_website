@@ -22,7 +22,6 @@ picker.setAttribute('aria-label', 'Language');
 picker.innerHTML = `
   <img src="./assets/6cdad7c128dbc9a9.svg" width="22" height="22" alt="">
   <button type="button" data-lang="en" aria-label="English">EN</button>
-  <img src="./74ce9fe82d772495.svg" alt="">
   <button type="button" data-lang="ko" aria-label="한국어">KR</button>`;
 function syncLocale() {
   for (const option of picker.querySelectorAll('button')) {
@@ -61,8 +60,10 @@ function syncMenu() {
 }
 syncMenu();
 mobile.addEventListener('change', syncMenu);
-toggle.addEventListener('click', () => {
+drawer.addEventListener('keydown', () => drawer.classList.remove('touch-open'));
+toggle.addEventListener('click', event => {
   syncLocale();
+  drawer.classList.toggle('touch-open', event.detail > 0);
   drawer.showModal();
   toggle.setAttribute('aria-expanded', 'true');
 });
@@ -71,3 +72,6 @@ drawer.addEventListener('click', event => {
   if (event.target.closest('a,button') || event.clientX < drawer.getBoundingClientRect().left) drawer.close();
 });
 window.addEventListener('pagehide', () => drawer.close());
+
+// Optional phone action bar
+import "./mobile-actions.js";
