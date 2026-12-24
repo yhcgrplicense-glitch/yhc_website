@@ -475,10 +475,10 @@ html:lang(ko) .contact-callout h2{letter-spacing:.01em}
   .about-fields{padding:20px 6% 0;gap:17px}
   .about-fields h2{font-size:10px;line-height:17px;color:#9c9c9c;margin-bottom:2px;letter-spacing:.03em;font-weight:800}
   .about-fields p{font-size:clamp(16px,4.48vw,22px);line-height:1.36;font-weight:800;word-break:keep-all;letter-spacing:-.005em}
-  .about-method{display:none}
+  .about-method{padding:32px 6%;word-break:keep-all}
+  .about-method h2{margin-bottom:12px}
   .about-client-frame{margin:40px 0 30px}
   .about-content .about-image-rotator{margin:0;width:100%;height:auto;aspect-ratio:16/9}
-  .about-content>.page-photo:last-child{margin-top:20px}
 }
 .logo-rows{display:grid;gap:clamp(12px,1.8vw,24px)}
 .logo-track,.logo-track>div{display:flex;width:max-content}
@@ -494,4 +494,13 @@ html:lang(ko) .contact-callout h2{letter-spacing:.01em}
 @media(prefers-reduced-motion:reduce){
   .logo-track>div+div{display:none}
   .logo-track{animation:none;width:100%;overflow:auto}
+}
+
+.about-hero-alternate{opacity:0}
+@media(prefers-reduced-motion:no-preference){
+  .about-hero-alternate{animation:about-hero-fade 10s ease-in-out infinite}
+}
+@keyframes about-hero-fade{
+  0%,44%,100%{opacity:0}
+  54%,94%{opacity:1}
 }

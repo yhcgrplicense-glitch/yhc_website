@@ -26,7 +26,10 @@ export function renderAbout(content, korean) {
     <header class="about-title"><h1>Space-based startup <br class="phone-only">&amp; media art group</h1>
       <p lang="ko">YHC GROUP(와이에이치씨 그룹)은 공간감각을 기반으로 다양한 콘텐츠를 설계하고 문화를 디자인하고 있습니다.</p>
     </header>
-    ${fullBleedPhoto('46176a382b3c39f3.web.jpg', 810, [], true)}
+    <figure class="page-photo page-photo-fullbleed about-hero" style="--photo-height:810">
+      <img src="./assets/46176a382b3c39f3.web.jpg" alt="" fetchpriority="high">
+      <img class="about-hero-alternate" src="./about-m01.png" alt="" decoding="async">
+    </figure>
     <div class="about-statement">
       <p>${korean ? '<span class="about-line"><strong>예술과 기술이 융합된 콘텐츠</strong>를 자체 개발,</span><span class="about-line">연구하고 있으며, <strong>공간에 특화된 콘텐츠</strong>를</span><span class="about-line">기획하고 제작하고 있습니다.</span>' : 'YHC GROUP designs <strong>cultural experiences</strong> and <strong>media content</strong> grounded in a <strong>unique sense of space.</strong>'}</p>
       <ul aria-label="Disciplines"><li>Media art</li><li>Production</li><li>Contribution</li><li>Spatial design</li><li>Visual</li><li>Motion</li><li>Architecture</li></ul>
