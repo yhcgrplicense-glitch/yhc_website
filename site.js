@@ -29,8 +29,10 @@ if (!isContact) {
 
   const floatingActions = document.querySelector('.floating-actions');
   function clearFooter() {
-    const visible = Math.max(0, window.innerHeight - footer.getBoundingClientRect().top);
-    floatingActions.style.setProperty('--footer-clearance', (visible + 12) + 'px');
+    const mobile = window.matchMedia("(max-width: 740px)").matches;
+    const boundary = mobile ? footer.querySelector("p") : footer;
+    const visible = Math.max(0, window.innerHeight - boundary.getBoundingClientRect().top);
+    floatingActions.style.setProperty('--footer-clearance', (visible + (mobile ? 4 : 12)) + 'px');
   }
   if (floatingActions) {
     addEventListener('resize', clearFooter);

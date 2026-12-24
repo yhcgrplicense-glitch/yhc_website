@@ -428,3 +428,13 @@ html:lang(ko) .contact-intro h1{--title-line:calc(var(--title-size) * 1.14);font
 
 /* Slightly open the Korean inquiry CTA lettering. */
 html:lang(ko) .contact-callout h2{letter-spacing:.01em}
+
+@media(max-width:740px){
+  .floating-actions{bottom:max(calc(24px + env(safe-area-inset-bottom)),var(--footer-clearance,0px));gap:4px}
+  .footer>.brand{display:flex;align-items:center;min-height:36px;justify-self:start}
+  .floating-contact,html:lang(ko) .floating-contact{font-size:13px;min-width:0;width:auto;padding-inline:16px}
+  .contact-callout h2{margin-bottom:8px}
+  .about-statement ul{font-size:13px;line-height:18px;font-weight:500}
+  .home-page .intro h1{font-size:5.65vw;line-height:1.12}
+  .home-page .intro-line{display:block;white-space:normal;text-wrap:balance}
+}
