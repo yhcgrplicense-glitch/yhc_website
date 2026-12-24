@@ -438,3 +438,7 @@ html:lang(ko) .contact-callout h2{letter-spacing:.01em}
   .home-page .intro h1{font-size:5.65vw;line-height:1.12}
   .home-page .intro-line{display:block;white-space:normal;text-wrap:balance}
 }
+
+@media(max-width:740px), (pointer:coarse) and (max-width:1440px){
+  .home-page .gallery{margin-top:calc(24px - var(--initial-rise,0px))}
+}

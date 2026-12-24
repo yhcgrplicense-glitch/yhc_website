@@ -281,6 +281,10 @@ if (document.body.classList.contains('home-page')) {
     const top = parseFloat(getComputedStyle(intro.closest('.intro')).top) + intro.offsetTop;
     const scale = Math.min(1.25, Math.max(.5, innerWidth / 1280));
     const laneOffsets = lanes.map(lane => lane.offsetTop + parseFloat(getComputedStyle(lane).paddingTop));
+    // Compensate for the first row's starting offsets without changing the scroll animation.
+    const firstRow = laneOffsets.slice(0, innerWidth <= 840 ? 2 : 4);
+    const initialRise = Math.min(...firstRow.map((offset, i) => offset + (reducedMotion.matches ? 0 : rise[i] * scale)));
+    gallery.style.setProperty('--initial-rise', `${initialRise}px`);
     geometry = { heroTop: top, heroHeight: heading.height, galleryTop: gallery.getBoundingClientRect().top + scrollY, laneOffsets, scale };
     updateTransition();
   }
