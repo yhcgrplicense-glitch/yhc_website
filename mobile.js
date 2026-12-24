@@ -74,4 +74,4 @@ drawer.addEventListener('click', event => {
 window.addEventListener('pagehide', () => drawer.close());
 
 // Optional phone action bar
-import "./mobile-actions.js";
+import "./mobile-actions.js?v=buttons46-1";
