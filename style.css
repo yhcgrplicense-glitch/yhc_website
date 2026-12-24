@@ -401,8 +401,8 @@ html:lang(ko) .contact-callout h2{font-size:clamp(24px,8vw,55px);line-height:1.1
   .project-article h1{overflow-wrap:anywhere}
 }
 
-/* Keep floating controls clear of the social links on every page. */
-.home-page .floating-actions, .floating-actions{
+/* Home: dock floating controls above the footer when it enters view. */
+.home-page .floating-actions{
   bottom:max(calc(clamp(24px,4vh,54px) + env(safe-area-inset-bottom)), var(--footer-clearance,0px));
 }
 
@@ -446,4 +446,13 @@ html:lang(ko) .contact-callout h2{letter-spacing:.01em}
 @media(max-width:840px){
   .gallery-text-grid{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:inherit;row-gap:clamp(8px,1.05vw,16px)}
   .about-title h1{font-size:min(4.55vw,1.35rem)}
+}
+
+@media(max-width:740px){
+  html:lang(ko) .contact-intro h1{
+    --title-size:2rem;
+    --title-line:2.4375rem;
+    font-weight:600;
+    letter-spacing:normal;
+  }
 }
