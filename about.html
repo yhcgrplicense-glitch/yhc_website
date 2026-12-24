@@ -8,6 +8,15 @@
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
   <link rel="stylesheet" href="./style.css?v=about-fields24">
+  <style>
+    @media (min-width:841px) and (pointer:fine){
+      /* Align to the 4% header inset and the visible 18px globe in its centered link. */
+      .about-content>.about-hero{
+        margin-left:calc(50% - 46vw);
+        width:calc(92vw - clamp(24px,3.9vw,56px) + 9px);
+      }
+    }
+  </style>
   <script type="module" src="./site.js?v=about-fields24"></script>
   <script type="module" src="./mobile.js?v=buttons46-1"></script>
 </head>
