@@ -401,8 +401,8 @@ html:lang(ko) .contact-callout h2{font-size:clamp(24px,8vw,55px);line-height:1.1
   .project-article h1{overflow-wrap:anywhere}
 }
 
-/* Home: dock floating controls above the footer when it enters view. */
-.home-page .floating-actions{
+/* Keep floating controls clear of the social links on every page. */
+.home-page .floating-actions, .floating-actions{
   bottom:max(calc(clamp(24px,4vh,54px) + env(safe-area-inset-bottom)), var(--footer-clearance,0px));
 }
 
