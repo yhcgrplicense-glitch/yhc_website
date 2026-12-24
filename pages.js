@@ -58,6 +58,25 @@ export function renderAbout(content, korean) {
   }
 }
 
+// Use portfolio sources only for Work and project views. Home and About keep their own assets.
+const portfolioPhotos = {
+  'da69777b035e7b51.png': 'work-inherent-room.jpg',
+  'affec16b48ed5441.png': 'work-inherent-console.jpg',
+  'd03efd63d8c9defb.png': 'work-inherent-light.jpg',
+  '15bc10f1c9611e22.web.jpg': 'work-platform-installation.jpg',
+  'f0c863c501c17583.png': 'work-platform-installation.jpg',
+  'cffb381b0fe145eb.web.jpg': 'work-platform-portrait.jpg',
+  'a41b06873a6f8787.png': 'work-platform-touch.jpg',
+  '4ef6b4de69dd965f.web.jpg': 'work-sejul-room.jpg',
+  '568350757ee2bf38.web.jpg': 'work-sejul-visitor.jpg',
+  '09aed20709f4013d.png': 'work-digital-exhibition.jpg',
+  '46176a382b3c39f3.web.jpg': 'work-notated-human.jpg',
+};
+
+function workPhoto(file, ...args) {
+  return photo(portfolioPhotos[file] ?? file, ...args);
+}
+
 const workFrames = {
   media: [
     ['81031c44063fb909.web.jpg', 'The Operator: #1 Prototype', 'the-operator', [128.39, 1030.05, -14.21, -291.28]],
@@ -191,7 +210,7 @@ export function renderWork(content, korean) {
       const href = id ? `id=${id}` : `still=${index}`;
       const hasImage = Array.isArray(frame) && file;
       const image = hasImage
-        ? photo(file, 810, crop, index === 0)
+        ? workPhoto(file, 810, crop, index === 0)
         : '<div class="work-card-placeholder" aria-hidden="true"></div>';
       const hasProject = Boolean(id && projects[id]);
       return hasProject
@@ -297,7 +316,7 @@ export function renderProject(content, korean, url) {
   if (!project) {
     const [, file, height, title] = artwork;
     document.title = `${title} | YHC GROUP`;
-    content.innerHTML = `<div class="project-hero">${photo(file, Math.min(960, Math.max(620, height * 3)), [], true)}${back}</div><div class="project-article"><h1>${title}</h1></div>`;
+    content.innerHTML = `<div class="project-hero">${workPhoto(file, Math.min(960, Math.max(620, height * 3)), [], true)}${back}</div><div class="project-article"><h1>${title}</h1></div>`;
     document.body.classList.add('photo-detail');
     return;
   }
@@ -306,14 +325,14 @@ export function renderProject(content, korean, url) {
   document.title = `${project.title.replaceAll('\n', ' ')} | YHC GROUP`;
   document.body.classList.toggle('production-detail', project.production);
   content.innerHTML = `
-    <div class="project-hero">${photo(file, height, crop, true)}${back}</div>
+    <div class="project-hero">${workPhoto(file, height, crop, true)}${back}</div>
     <div class="project-article" style="--article-height:${project.articleHeight}">
       <div><h1>${project.title.replaceAll('\n', '<br>')}</h1>
         <dl>${project.credits.map(([label, value]) => `<div><dt>${label}</dt><dd>${value}</dd></div>`).join('')}</dl>
       </div>
       ${project.info.length ? `<div class="project-info">${project.info.map(([label, value]) => `<section><h2>${label}</h2><p>${value}</p></section>`).join('')}</div>` : ''}
     </div>
-    ${photos.map(([image, imageHeight, ...imageCrop]) => photo(image, imageHeight, imageCrop)).join('')}`;
+    ${photos.map(([image, imageHeight, ...imageCrop]) => workPhoto(image, imageHeight, imageCrop)).join('')}`;
   const callout = document.querySelector('.contact-callout');
   callout.style.setProperty('--footer-height', project.footerHeight);
   if (project.production && korean) {
