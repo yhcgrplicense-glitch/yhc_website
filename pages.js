@@ -245,33 +245,12 @@ export function renderWork(content, korean) {
   let cardFrame;
   let cards = [];
 
-  // Adjacent cards trade focus over one card pitch, preserving their gap.
-  const currentScale = new WeakMap();
-  function focusCards(dt) {
-    let settling = false;
-    const blend = 1 - Math.exp(-dt / 65);
-    if (!cards.length) return;
-    const focus = innerHeight * .52;
-    const pitch = cards.length > 1
-      ? (cards[cards.length - 1].offsetTop - cards[0].offsetTop) / (cards.length - 1)
-      : cards[0].offsetHeight;
-    const first = cards[0].getBoundingClientRect();
-    const start = first.top + first.height / 2;
-    const peak = Math.min(1.22, innerWidth * .96 / cards[0].offsetWidth);
-    const base = .76;
-    cards.forEach((card, i) => {
-      const distance = Math.min(1, Math.abs(start + i * pitch - focus) / pitch);
-      const progress = (1 + Math.cos(Math.PI * distance)) / 2;
-      const target = base + (peak - base) * progress;
-      const previous = currentScale.get(card) ?? target;
-      const moving = !reducedMotion.matches && Math.abs(target - previous) > .0005;
-      const scale = moving ? previous + (target - previous) * blend : target;
-      settling ||= moving;
-      currentScale.set(card, scale);
-      const value = reducedMotion.matches ? '' : 'scale(' + scale.toFixed(4) + ')';
-      if (card.style.transform !== value) card.style.transform = value;
-    });
-    return settling;
+  // Translate both sections together so the first card cannot cover a filter.
+  const toolbar = content.querySelector('.work-toolbar');
+  function moveWork(y) {
+    const transform = y ? `translateY(${y}px)` : '';
+    toolbar.style.transform = transform;
+    list.style.transform = transform;
   }
 
   // Ease the entire column toward native scroll.
@@ -286,16 +265,15 @@ export function renderWork(content, korean) {
     const dt = previousTime ? Math.max(0, time - previousTime) : 16;
     previousTime = time;
     if (delta) lastInput = time;
-    const limit = innerHeight * .8;
+    const limit = Math.min(innerHeight * .35, 180);
     const distance = Math.max(-limit, Math.min(limit, offset + delta));
     // The reference travels about two thirds of a wheel step in 175 ms.
     offset = distance * Math.exp(-dt / 155);
     if (reducedMotion.matches || Math.abs(delta) > innerHeight || Math.abs(offset) < .3 || time - lastInput > 700) {
       offset = 0;
     }
-    list.style.transform = offset ? `translateY(${offset}px)` : '';
-    const settling = focusCards(dt);
-    if (offset || settling) queueCards();
+    moveWork(offset);
+    if (offset) queueCards();
     else previousTime = 0;
   }
 
@@ -320,7 +298,7 @@ export function renderWork(content, korean) {
   function renderCategory(category) {
     previousY = scrollY;
     offset = previousTime = 0;
-    list.style.transform = '';
+    moveWork(0);
     const frames = workFrames[category];
     buttons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.category === category)));
     list.dataset.category = category;

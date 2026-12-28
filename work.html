@@ -11,6 +11,7 @@
   <style>
     .work-page .work-card-placeholder + .work-card-title{opacity:1;transform:none}
     .work-page .work-card{scroll-margin-top:110px}
+    @media(min-width:1025px){.work-page .work-list{width:clamp(628px,50vw,900px)}}
     @media (min-width:741px) and (max-width:840px){body.work-page .work-filters{--filter-width:clamp(120px,15vw,136px)!important}body.work-page .work-filters button{padding-inline:clamp(5px,1vw,9px)!important}}
     @media (max-width:840px){body.work-page .work-filters button[aria-pressed="true"]{background-color:var(--category-color)!important;background-image:var(--category-gradient,none)!important;color:var(--category-ink)!important}}
     @media (max-width:740px){
@@ -44,7 +45,7 @@
       if (event.target.closest('.work-filters button')) revealCategory();
     });
   </script>
-  <script type="module" src="./site.js?v=zoom47"></script>
+  <script type="module" src="./site.js?v=scroll48"></script>
   <script type="module" src="./mobile.js?v=motion24"></script>
 </head>
 <body class="work-page">
