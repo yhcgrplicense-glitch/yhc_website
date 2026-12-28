@@ -246,7 +246,10 @@ export function renderWork(content, korean) {
   let cards = [];
 
   // Adjacent cards trade focus over one card pitch, preserving their gap.
-  function focusCards() {
+  const currentScale = new WeakMap();
+  function focusCards(dt) {
+    let settling = false;
+    const blend = 1 - Math.exp(-dt / 65);
     if (!cards.length) return;
     const focus = innerHeight * .52;
     const pitch = cards.length > 1
@@ -259,13 +262,16 @@ export function renderWork(content, korean) {
     cards.forEach((card, i) => {
       const distance = Math.min(1, Math.abs(start + i * pitch - focus) / pitch);
       const progress = (1 + Math.cos(Math.PI * distance)) / 2;
-      const scale = base + (peak - base) * progress;
+      const target = base + (peak - base) * progress;
+      const previous = currentScale.get(card) ?? target;
+      const moving = !reducedMotion.matches && Math.abs(target - previous) > .0005;
+      const scale = moving ? previous + (target - previous) * blend : target;
+      settling ||= moving;
+      currentScale.set(card, scale);
       const value = reducedMotion.matches ? '' : 'scale(' + scale.toFixed(4) + ')';
-      if (card.style.transform === value) return;
-      card.style.transform = value;
-      const photo = card.querySelector('.page-photo');
-      if (photo) photo.style.transform = reducedMotion.matches ? '' : 'scale(' + (1 + .065 * progress).toFixed(4) + ')';
+      if (card.style.transform !== value) card.style.transform = value;
     });
+    return settling;
   }
 
   // Ease the entire column toward native scroll.
@@ -288,8 +294,8 @@ export function renderWork(content, korean) {
       offset = 0;
     }
     list.style.transform = offset ? `translateY(${offset}px)` : '';
-    focusCards();
-    if (offset) queueCards();
+    const settling = focusCards(dt);
+    if (offset || settling) queueCards();
     else previousTime = 0;
   }
 
