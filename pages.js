@@ -245,71 +245,28 @@ export function renderWork(content, korean) {
   let cardFrame;
   let cards = [];
 
-  // Only warp media. Keep the title outside the filter so glyphs stay sharp.
-  // Red and green encode horizontal and vertical offsets in a shared UV map.
-  function createBendFilter() {
-    const map = document.createElement('canvas');
-    const n = map.width = map.height = 128;
-    const ctx = map.getContext('2d');
-    const pixels = ctx.createImageData(n, n);
-    for (let row = 0; row < n; row++) {
-      for (let col = 0; col < n; col++) {
-        const x = 2 * col / (n - 1) - 1;
-        const y = 2 * row / (n - 1) - 1;
-        const i = 4 * (row * n + col);
-        pixels.data[i] = 127.5 + 127.5 * x * (1 - y*y);
-        pixels.data[i + 1] = 127.5 + 99 * y * (1 - x*x);
-        pixels.data[i + 3] = 255;
-      }
-    }
-    ctx.putImageData(pixels, 0, 0);
-    content.insertAdjacentHTML('beforeend', `
-      <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-        <defs><filter id="work-bend" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB">
-          <feImage href="${map.toDataURL()}" preserveAspectRatio="none" result="offsets"/>
-          <feDisplacementMap in="SourceGraphic" in2="offsets" scale="0" xChannelSelector="R" yChannelSelector="G"/>
-        </filter></defs>
-      </svg>`);
-    return content.querySelector('#work-bend feDisplacementMap');
-  }
-
-  const displacement = createBendFilter();
+  // Keep every card rigid and ease the entire column toward native scroll.
   let previousY = scrollY;
-  let previousTime = performance.now();
-  let lag = 0;
-  let bend = 0;
-  const activeMedia = new Set();
-  const visible = new IntersectionObserver(entries => {
-    for (const { target, isIntersecting } of entries) {
-      if (isIntersecting) activeMedia.add(target);
-      else {
-        activeMedia.delete(target);
-        target.style.filter = '';
-      }
-    }
-  }, { rootMargin: '20% 0px' });
-
+  let previousTime = 0;
+  let offset = 0;
+  let lastInput = 0;
   function updateCards(time) {
     cardFrame = undefined;
-    const dt = Math.max(8, Math.min(40, time - previousTime));
     const delta = scrollY - previousY;
     previousY = scrollY;
+    const dt = previousTime ? Math.max(0, time - previousTime) : 16;
     previousTime = time;
-    // Let native scrolling lead the cards, then settle without intercepting input.
-    const limit = Math.min(innerHeight * .21, 190);
-    const remaining = Math.max(-limit, Math.min(limit, lag + delta));
-    lag = remaining * Math.exp(-dt / 92);
-    const speed = Math.abs(remaining - lag) / dt;
-    const target = Math.min(1, speed / 1.55);
-    bend += (target - bend) * (1 - Math.exp(-dt / (target > bend ? 34 : 100)));
-    if (reducedMotion.matches || Math.abs(delta) > innerHeight) lag = bend = 0;
-    if (Math.abs(lag) < .25) lag = 0;
-    if (bend < .012) bend = 0;
-    const scale = Math.round(list.clientWidth * .04 * bend);
-    list.style.transform = lag ? `translate3d(0,${lag}px,0)` : '';
-    displacement.setAttribute('scale', scale);
-    for (const media of activeMedia) media.style.filter = scale ? 'url(#work-bend)' : '';
-    if (lag || bend) queueCards();
+    if (delta) lastInput = time;
+    const limit = innerHeight * .8;
+    const distance = Math.max(-limit, Math.min(limit, offset + delta));
+    // The reference travels about two thirds of a wheel step in 175 ms.
+    offset = distance * Math.exp(-dt / 155);
+    if (reducedMotion.matches || Math.abs(delta) > innerHeight || Math.abs(offset) < .3 || time - lastInput > 700) {
+      offset = 0;
+    }
+    list.style.transform = offset ? `translateY(${offset}px)` : '';
+    if (offset) queueCards();
+    else previousTime = 0;
   }
 
   function queueCards() {
@@ -330,10 +287,9 @@ export function renderWork(content, korean) {
   phone.addEventListener('change', syncWorkTitles);
 
   function renderCategory(category) {
-    lag = bend = 0;
+    previousY = scrollY;
+    offset = previousTime = 0;
     list.style.transform = '';
-    visible.disconnect();
-    activeMedia.clear();
     const frames = workFrames[category];
     buttons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.category === category)));
     list.dataset.category = category;
@@ -357,7 +313,6 @@ export function renderWork(content, korean) {
         : `<div class="work-card" id="work-${home}" role="img" data-title="${safeTitle}">${image}<span class="work-card-title" style="opacity:1;transform:none"></span></div>`;
     }).join('');
     cards = [...list.querySelectorAll('.work-card')];
-    list.querySelectorAll('.work-card > .page-photo, .work-card > .work-card-placeholder').forEach(media => visible.observe(media));
     syncWorkTitles();
     list.querySelectorAll('.work-card .page-photo img').forEach(image => {
       image.addEventListener('error', () => {
@@ -365,10 +320,7 @@ export function renderWork(content, korean) {
         placeholder.className = 'work-card-placeholder';
         placeholder.setAttribute('aria-hidden', 'true');
         const photo = image.closest('.page-photo');
-        visible.unobserve(photo);
-        activeMedia.delete(photo);
         photo.replaceWith(placeholder);
-        visible.observe(placeholder);
       }, { once: true });
     });
     queueCards();
