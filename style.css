@@ -525,11 +525,18 @@ html:lang(ko) .about-page .contact-callout h2{
 .about-title h1{
   font-family:"Zalando Sans Expanded","Pretendard Variable",sans-serif;
   font-weight:750;
-  font-size:min(3.7vw,44px);
+  font-size:44px;
   line-height:1.04;
   letter-spacing:-.025em;
   word-break:keep-all;
 }
+.about-page .contact-callout{
+  position:relative;
+  color:#fff;
+}
+
+
+
 @media(max-width:740px){
   .about-title h1{font-size:min(6.7vw,40px);line-height:1.08}
 }
@@ -553,6 +560,61 @@ html:lang(ko) .about-page .contact-callout h2{
     line-height:18px;
     padding-block:clamp(3px,.45vw,7px);
   }
+
+  .about-title h1{
+  font-family:"Zalando Sans Expanded","Pretendard Variable",sans-serif;
+  font-weight:750;
+  font-size:44px;
+  line-height:1.04;
+  letter-spacing:-.025em;
+  word-break:keep-all;
+}
+
+.about-page .contact-callout{
+  position:relative;
+  color:#fff;
+}
+
+@media(max-width:740px){
+  .about-title h1{
+    font-size:min(6.7vw,40px);
+    line-height:1.08;
+  }
+}
+
+.about-title h1 br{
+  display:block;
+}
+
+.about-content :is(.about-fields,.about-method) h2{
+  font-family:"Zalando Sans Expanded","Space Grotesk",sans-serif;
+  font-weight:600;
+  font-size:clamp(14px,1.22vw,18px);
+  line-height:1.2;
+  letter-spacing:-.02em;
+  color:#f0f0f0;
+}
+
+@media(min-width:1025px){
+  .about-statement ul{
+    align-self:stretch;
+    display:flex;
+    flex-direction:column;
+    justify-content:space-between;
+    font-size:13px;
+    line-height:18px;
+    padding-block:clamp(3px,.45vw,7px);
+  }
+
+  .about-content .about-statement p{
+    line-height:max(40px,1.1em);
+  }
+
+  html:lang(ko) .about-content .about-statement p{
+    line-height:max(40px,1.25em);
+  }
+}
+  
 }
 @media(min-width:1025px){
   .about-content .about-statement p{line-height:max(40px,1.1em)}
