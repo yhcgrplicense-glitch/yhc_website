@@ -1,6 +1,6 @@
-import { galleryColumns } from './gallery.js?v=exhibition32';
+import { galleryColumns } from './gallery.js?v=gallery33';
 import { projects } from './projects.js?v=exhibition32';
-import { renderAbout, renderWork, renderProject, works } from './pages.js?v=exhibition32';
+import { renderAbout, renderWork, renderProject, works } from './pages.js?v=gallery33';
 
 const email = 'yhcgrp.contact@gmail.com';
 const page = new URL(location.href);
@@ -236,10 +236,11 @@ if (document.body.classList.contains('home-page')) {
     lane.className = 'gallery-column';
     lane.style.setProperty('--offset', `${offsets[columnIndex] / 14.4}vw`);
     column.forEach(([id, file, height, label, projectId, photoId, zoom], row) => {
-      const card = document.createElement('a');
+      const card = document.createElement(projectId === null ? 'div' : 'a');
       const project = projectId && projects[projectId];
       card.setAttribute('aria-label', label);
-      card.href = project
+      if (projectId === null) card.setAttribute('role', 'img');
+      else card.href = project
         ? `./project.html?id=${encodeURIComponent(projectId)}&from=home${languageQuery}`
         : file || photoId
           ? `./project.html?photo=${photoId ?? id}&from=home${languageQuery}`

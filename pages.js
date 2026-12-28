@@ -1,4 +1,4 @@
-import { columns } from './gallery.js?v=exhibition32';
+import { columns } from './gallery.js?v=gallery33';
 import { projects } from './projects.js?v=exhibition32';
 import { clientLogos } from './about-logos.js';
 

@@ -33,7 +33,7 @@ button{cursor:pointer}
 .card-placeholder{display:flex;align-items:flex-end;padding:clamp(12px,1.5vw,22px);background:linear-gradient(145deg,#252525,#3a3a3a);color:#f2f2f2;font-size:clamp(.68rem,1.05vw,.92rem);font-weight:650;line-height:1.25;overflow-wrap:anywhere;transition:background-color .25s ease}
 @media (hover:hover){.card-placeholder-link:hover .card-placeholder{background:linear-gradient(145deg,#303030,#4a4a4a)}}
 @media(max-width:840px){.card-placeholder{font-size:clamp(.72rem,2.2vw,.95rem)}}
-@media (hover:hover){.card:hover img{transform:scale(1.045)}}
+@media (hover:hover){.card[href]:hover img{transform:scale(1.045)}}
 .card.entering{animation:card-in .95s var(--ease) both;animation-delay:var(--delay)}
 @keyframes card-in{from{opacity:0;translate:var(--entry-x) 58px}to{opacity:1;translate:0 0}}
 .contact-callout{text-align:center;padding:clamp(125px,42vw,655px) 24px clamp(112px,14vw,210px)}
