@@ -1,6 +1,6 @@
 import { galleryColumns } from './gallery.js?v=gallery36';
 import { projects } from './projects.js?v=exhibition32';
-import { renderAbout, renderWork, renderProject, works } from './pages.js?v=motion38';
+import { renderAbout, renderWork, renderProject, works } from './pages.js?v=motion42';
 
 const email = 'yhcgrp.contact@gmail.com';
 const page = new URL(location.href);
