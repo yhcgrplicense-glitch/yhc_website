@@ -32,11 +32,11 @@ export function renderAbout(content, korean) {
     </figure>
     <div class="about-statement">
       <p>${korean ? '<span class="about-line"><strong>예술과 기술을 연결하고</strong> </span><span class="about-line">공간의 가능성을 확장하는 </span><span class="about-line"><strong>새로운 문화 경험</strong>을 만듭니다.</span>' : 'YHC GROUP designs <strong>cultural experiences</strong> and <strong>media content</strong> grounded in a <strong>unique sense of space.</strong>'}</p>
-      <ul aria-label="Disciplines"><li>Media art</li><li>Production</li><li>Contribution</li><li>Spatial design</li><li>Visual</li><li>Motion</li><li>Architecture</li></ul>
+      <ul aria-label="Disciplines"><li>Media art</li><li>Production</li><li>Spatial design</li><li>Visual</li><li>Motion</li><li>Architecture</li></ul>
     </div>
     ${fullBleedPhoto('15bc10f1c9611e22.web.jpg', 738, [], true)}
     <div class="about-fields">
-      <section><h2>Clients</h2><p>${korean ? '<span class="about-field-line">브랜드의 가치와 이야기를 새로운 전시와 공간, </span><span class="about-field-line">콘텐츠 경험으로 확장합니다.</span>' : 'We collaborate with brands, cultural institutions, and public organizations to create experiences shaped for each space.'}</p></section>
+      <section><h2>Approach</h2><p>${korean ? '<span class="about-field-line">브랜드의 가치와 이야기를 새로운 전시와 공간, </span><span class="about-field-line">콘텐츠 경험으로 확장합니다.</span>' : 'We collaborate with brands, cultural institutions, and public organizations to create experiences shaped for each space.'}</p></section>
       <section><h2>Industries</h2><p>${korean ? '<span class="about-field-line">문화, 공공 공간, 전시, 공연, 브랜드, </span><span class="about-field-line">테크놀로지 등 다양한 영역을 넘나들며 작업합니다.</span>' : 'We work across culture, art, technology, public space, and brand experiences.'}</p></section>
     </div>
     <div class="about-client-frame">
@@ -152,7 +152,8 @@ export function renderWork(content, korean) {
   content.innerHTML = `
     <div class="work-toolbar">${backLink(home, korean ? '홈으로' : 'Back to home')}
       <div class="work-filters" aria-label="Project categories">
-        <button type="button" data-category="media" aria-controls="work-list" aria-pressed="true">Media art</button>
+        <button type="button" data-category="all" aria-controls="work-list" aria-pressed="true">All</button>
+        <button type="button" data-category="media" aria-controls="work-list" aria-pressed="false">Media art</button>
         <button type="button" data-category="production" aria-controls="work-list" aria-pressed="false">Production</button>
         <button type="button" data-category="spatial" aria-controls="work-list" aria-pressed="false">Spatial design</button>
         <button type="button" data-category="contribution" aria-controls="work-list" aria-pressed="false">Contribution</button>
@@ -259,11 +260,11 @@ export function renderWork(content, korean) {
     queueCards();
   }
   const initial = new URL(location.href).searchParams.get('category');
-  renderCategory(Object.hasOwn(workFrames, initial) ? initial : 'media');
+  renderCategory(Object.hasOwn(workFrames, initial) ? initial : 'all');
   buttons.forEach(button => button.addEventListener('click', () => {
     const category = button.dataset.category;
     const url = new URL(location.href);
-    if (category === 'media') url.searchParams.delete('category');
+    if (category === 'all') url.searchParams.delete('category');
     else url.searchParams.set('category', category);
     history.replaceState(null, '', url);
     renderCategory(category);
@@ -415,3 +416,7 @@ workFrames.contribution = [
   { ko: '2024 춤의 정원 (공연)', en: '2024 Garden of Dance (Performance)', categories: ['contribution'] }
 ];
 
+// Build All after the final category lists have been assigned.
+const workYear = frame => Number((Array.isArray(frame) ? frame[1] : frame.en).slice(0, 4)) || 0;
+workFrames.all = [...new Set(Object.values(workFrames).flat())]
+  .sort((a, b) => workYear(b) - workYear(a));

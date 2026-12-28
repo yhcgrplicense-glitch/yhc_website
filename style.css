@@ -187,8 +187,8 @@ html:lang(ko) .about-statement p{font-size:clamp(1.3rem,2.78vw,2.5rem);line-heig
 .work-filters{
   --filter-width:clamp(116px,10vw,156px);
   --filter-gap:clamp(8px,1.04vw,15px);
-    display:grid;grid-template-columns:repeat(4,minmax(0,1fr));
-  width:min(100%,calc(4 * var(--filter-width) + 3 * var(--filter-gap)));
+    display:grid;grid-template-columns:repeat(5,minmax(0,1fr));
+  width:min(100%,calc(5 * var(--filter-width) + 4 * var(--filter-gap)));
   gap:var(--filter-gap);margin:clamp(54px,8.47vw,122px) 0 clamp(24px,3.33vw,48px);
 }
 .work-filters button{
@@ -241,7 +241,7 @@ html:lang(ko) .about-statement p{font-size:clamp(1.3rem,2.78vw,2.5rem);line-heig
 .work-page .work-filters button{width:100%;min-width:0;min-height:clamp(44px,3.82vw,55px);padding:0 6px;line-height:1;white-space:nowrap;background:#1e1e1e;color:white;transition:background-color .22s}
 .work-filters [data-category="media"]{--category-color:#8460dc;--category-gradient:radial-gradient(ellipse at center,#8460dc 40%,#9381f4 100%);--category-ink:#010101}
 .work-filters [data-category="production"]{--category-color:#39fac0;--category-ink:#010101}
-@media(max-width:550px){.work-filters{grid-template-columns:repeat(4,minmax(0,1fr));width:min(100%,calc(4 * var(--filter-width) + 3 * var(--filter-gap)))}}
+@media(max-width:550px){.work-filters{grid-template-columns:repeat(5,minmax(0,1fr));width:min(100%,calc(5 * var(--filter-width) + 4 * var(--filter-gap)))}}
 .work-filters [data-category="spatial"]{--category-color:#ffae85;--category-ink:#010101}
 .work-filters [data-category="contribution"]{--category-color:var(--contact-blue);--category-ink:#fff}
 .work-page .work-filters button[aria-pressed="true"],.work-page .work-filters button:hover,.work-page .work-filters button:focus-visible{background-color:var(--category-color);background-image:var(--category-gradient,none);color:var(--category-ink);filter:none}
@@ -300,8 +300,8 @@ html:lang(ko) .about-statement p{font-size:clamp(1.3rem,2.78vw,2.5rem);line-heig
   .project-hero .page-back{top:88px}
 }
 .work-page .work-filters button{width:100%;min-height:44px;min-inline-size:0}
-@media(max-width:580px){.work-page .work-filters{width:min(100%,calc(4 * var(--filter-width) + 3 * var(--filter-gap)));grid-template-columns:repeat(4,minmax(0,1fr))}}
-@media(max-width:270px){.work-page .work-filters{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:580px){.work-page .work-filters{width:min(100%,calc(5 * var(--filter-width) + 4 * var(--filter-gap)));grid-template-columns:repeat(5,minmax(0,1fr))}}
+@media(max-width:270px){.work-page .work-filters{grid-template-columns:repeat(5,minmax(0,1fr))}}
 
 /* Mobile header and right-hand navigation */
 .menu-toggle,.work-page .header>nav{display:none}
@@ -340,7 +340,7 @@ html:lang(ko) .contact-callout h2{font-size:clamp(24px,8vw,55px);line-height:1.1
   .home-page .card{--entry-x:0px!important}
   .work-page .work-toolbar{margin:0 3.5%;padding:32px 0 24px}
   .work-page .work-toolbar .page-back,.work-trail{display:none}
-  .work-page .work-filters{--filter-width:clamp(120px,15vw,136px);margin:0;width:min(100%,calc(4 * var(--filter-width) + 3 * var(--filter-gap)));grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(4px,2.8vw,14px)}
+  .work-page .work-filters{--filter-width:clamp(120px,15vw,136px);margin:0;width:min(100%,calc(5 * var(--filter-width) + 4 * var(--filter-gap)));grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(4px,2.8vw,14px)}
   .work-page .work-filters button{min-height:31px;height:clamp(31px,7.7vw,44px);padding:0 clamp(5px,1vw,9px);font-size:clamp(9px,2.48vw,14px);text-transform:capitalize;position:relative}
   .work-page .work-filters button::after{content:"";position:absolute;inset:-6px 0}
   .work-page .work-list{width:90%;gap:clamp(16px,5.7vw,32px)}
@@ -351,7 +351,7 @@ html:lang(ko) .contact-callout h2{font-size:clamp(24px,8vw,55px);line-height:1.1
   .work-page .work-filters{gap:4px}
   .work-page .work-filters button{font-size:9px}
 }
-@media(max-width:309px){.work-page .work-filters{grid-template-columns:repeat(4,minmax(0,1fr));row-gap:0}}
+@media(max-width:309px){.work-page .work-filters{grid-template-columns:repeat(5,minmax(0,1fr));row-gap:0}}
 
 /* Keep desktop footer items in one row; mobile moves Instagram above the logo. */
 .footer{
@@ -478,10 +478,10 @@ html:lang(ko) .contact-callout h2{letter-spacing:.01em}
   .about-statement li{background:#262626;border-radius:5px;padding:6px 9px}
   .about-content>.page-photo-fullbleed{width:100%;margin:0;aspect-ratio:350/211;height:auto}
   .about-fields{padding:20px 6% 0;gap:17px}
-  .about-fields h2{font-size:10px;line-height:17px;color:#9c9c9c;margin-bottom:2px;letter-spacing:.03em;font-weight:800}
+  .about-fields h2{font-size:10px;line-height:17px;color:#9c9c9c;margin-bottom:6px;letter-spacing:.03em;font-weight:800}
   .about-fields p{font-size:clamp(16px,4.48vw,22px);line-height:1.36;font-weight:800;word-break:keep-all;letter-spacing:-.005em}
   .about-method{padding:32px 6%;word-break:keep-all}
-  .about-method h2{margin-bottom:12px}
+  .about-method h2{margin-bottom:14px}
   .about-client-frame{margin:40px 0 30px}
   .about-content .about-image-rotator{margin:0;width:100%;height:auto;aspect-ratio:16/9}
 }
@@ -516,4 +516,21 @@ html:lang(ko) .contact-callout h2{letter-spacing:.01em}
   .about-statement p strong,.about-fields p,.about-method p strong{font-weight:700;color:white}
   .about-fields p{line-height:1.5}
   .about-fields h2{color:#a6a6a6}
+}
+
+.work-filters [data-category="all"]{--category-color:#f0f0f0;--category-ink:#010101}
+@media(min-width:841px){
+  .about-content>.page-photo-fullbleed,.about-content>.about-image-rotator-fullbleed{
+    width:100%;margin-inline:0;height:auto;aspect-ratio:1440 / var(--photo-height,810)
+  }
+}
+@media(max-width:740px){
+  .home-page .gallery{margin-top:calc(64px - var(--initial-rise,0px))}
+}
+.about-page{
+  background-image:radial-gradient(ellipse at center,rgba(18,237,240,.035),rgba(33,51,181,.045) 35%,transparent 70%);
+  background-size:185% 175%;background-attachment:fixed;background-position:50% 50%;
+}
+@media(prefers-reduced-motion:no-preference){
+  .about-page{animation:contactGradient 24s ease-in-out infinite}
 }
