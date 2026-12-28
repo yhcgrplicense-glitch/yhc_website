@@ -86,7 +86,6 @@ const omittedAdditions = new Set([
 // Reserve space before lazy images load, using the source pixel dimensions.
 const homeImageSizes = {
   "work-sejul-room.jpg": [2560, 1440],
-  "silk-road-3.jpg": [700, 392],
   "waited-3.jpg": [1313, 688],
   "884e46ad8c0e5b88.png": [877, 372],
   "artist-talk-3.jpg": [750, 421],
@@ -94,7 +93,6 @@ const homeImageSizes = {
   "ex-register-1.webp": [1054, 958],
   "lost-face-7.jpg": [752, 424],
   "ergosphere-1.jpg": [765, 408],
-  "gonggam-2.jpg": [750, 419],
   "7a246a095fa13701.png": [802, 450],
   "16315cfeac50106a.png": [1005, 565]
 };
@@ -108,11 +106,12 @@ export function galleryColumns(works) {
     const lane = lanes.reduce((a, b) => a.length <= b.length ? a : b);
     lane.push([work.home, null, 245, work.en, work.project ?? work.categories[0]]);
   }
-  return lanes.map(lane => lane.map(([id, file, height, title, target]) => {
+  // Remove the two interviews after placement so other cards keep their columns.
+  return lanes.map(lane => lane.filter(([id]) => id !== 252 && id !== 253).map(([id, file, height, title, target]) => {
     // An original photograph owns its link, independent of Work inventory IDs.
     if (file) return [id, file, height, title, target];
     const work = byHome.get(id);
-    if (work?.file) return [id, work.file, null, work.en, work.project, null, id === 252 ? 165 : work.zoom, homeImageSizes[work.file]];
+    if (work?.file) return [id, work.file, null, work.en, work.project, null, work.zoom, homeImageSizes[work.file]];
     return [id, file, height, title, work?.project ?? target, work?.photo];
   }));
 }
