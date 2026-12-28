@@ -81,8 +81,71 @@ const portfolioPhotos = {
   '46176a382b3c39f3.web.jpg': 'work-notated-human.jpg',
 };
 
-function workPhoto(file, ...args) {
-  return photo(portfolioPhotos[file] ?? file, ...args);
+// Original production deck media. Paired images include sheet width, height
+// and the visible scene rectangle in source pixels (x, y, width, height).
+const productionPhotos = {
+  'artist-talk-2.jpg': ['prod23-image24.jpg'],
+  'artist-talk-1.jpg': ['prod23-image23.jpg'],
+  'artist-talk-3.jpg': ['prod23-image25.png', 1506, 422, 756, 0, 750, 422],
+  'artist-talk-4.jpg': ['prod23-image25.png', 1506, 422, 0, 0, 756, 422],
+  'ergosphere-1.jpg': ['prod23-image20.jpg'],
+  'ergosphere-2.jpg': ['prod23-image19.jpg'],
+  'ergosphere-3.jpg': ['prod23-image21.jpg'],
+  'ergosphere-4.jpg': ['prod23-image22.jpg'],
+  'gonggam-1.jpg': ['prod23-image17.png', 750, 835, 0, 0, 750, 415],
+  'gonggam-2.jpg': ['prod23-image17.png', 750, 835, 0, 415, 750, 420],
+  'gonggam-3.jpg': ['prod23-image18.png', 754, 835, 0, 0, 754, 412],
+  'gonggam-4.jpg': ['prod23-image18.png', 754, 835, 0, 412, 754, 423],
+  '884e46ad8c0e5b88.png': ['prod23-image32.png', 1756, 373, 0, 0, 877, 373],
+  '9bc061f299c52097.png': ['prod23-image31.jpg'],
+  '5a962d2723c70f30.png': ['prod23-image33.jpg'],
+  '676e98704caac086.png': ['prod23-image32.png', 1756, 373, 877, 0, 879, 373],
+  '8baaa95bea56c5da.png': ['prod23-image30.png', 694, 775, 0, 0, 694, 389],
+  'e28cf68b1c3a59b0.png': ['prod23-image30.png', 694, 775, 0, 389, 694, 386],
+  '16315cfeac50106a.png': ['prod23-image29.jpg'],
+  '308e3b4ae0f1b863.png': ['prod23-image28.jpg'],
+  'lost-face-1.jpg': ['prod23-image10.png', 752, 845, 0, 423, 752, 422],
+  'lost-face-2.jpg': ['prod23-image5.jpg'],
+  'lost-face-3.jpg': ['prod23-image6.png', 1504, 423, 752, 0, 752, 423],
+  'lost-face-4.jpg': ['prod23-image6.png', 1504, 423, 0, 0, 752, 423],
+  'lost-face-5.jpg': ['prod23-image7.jpg'],
+  'lost-face-6.jpg': ['prod23-image8.png', 1504, 424, 0, 0, 752, 424],
+  'lost-face-7.jpg': ['prod23-image8.png', 1504, 424, 752, 0, 752, 424],
+  'lost-face-8.jpg': ['prod23-image9.png', 1506, 422, 0, 0, 753, 422],
+  'lost-face-9.jpg': ['prod23-image9.png', 1506, 422, 753, 0, 753, 422],
+  'lost-face-10.jpg': ['prod23-image10.png', 752, 845, 0, 0, 752, 423],
+  'lost-face-11.jpg': ['prod23-image11.png', 752, 843, 0, 0, 752, 421],
+  'lost-face-12.jpg': ['prod23-image11.png', 752, 843, 0, 421, 752, 422],
+  'aa234feff59983e1.png': ['prod23-image1.jpg'],
+  '37ad77ae2f4f630b.png': ['prod23-image2.jpg'],
+  '7a246a095fa13701.png': ['prod23-image4.jpg'],
+  '7af39bc34c9e036a.png': ['prod23-image3.jpg'],
+  'seongsu-1.jpg': ['prod23-image16.png', 2575, 711, 1280, 0, 1295, 711],
+  'seongsu-2.jpg': ['prod23-image16.png', 2575, 711, 0, 0, 1280, 711],
+  'silk-road-1.jpg': ['prod23-image12.jpg'],
+  'silk-road-2.jpg': ['prod23-image13.jpg'],
+  'silk-road-3.jpg': ['prod23-image14.jpg'],
+  'silk-road-4.jpg': ['prod23-image15.png', 701, 784, 0, 393, 701, 391],
+  'silk-road-5.jpg': ['prod23-image15.png', 701, 784, 0, 0, 701, 391],
+  'waited-1.jpg': ['prod23-image27.png', 695, 730, 0, 0, 695, 364],
+  'waited-2.jpg': ['prod23-image26.png', 1313, 1374, 0, 0, 1313, 685],
+  'waited-3.jpg': ['prod23-image26.png', 1313, 1374, 0, 685, 1313, 689],
+  'waited-4.jpg': ['prod23-image27.png', 695, 730, 0, 364, 695, 366],
+};
+
+function workPhoto(file, height, crop = [], eager = false) {
+  const source = productionPhotos[file];
+  if (!source) return photo(portfolioPhotos[file] ?? file, height, crop, eager);
+  const [asset, width, totalHeight, left, top, w, h] = source;
+  if (!width) return photo(asset, height, [], eager);
+
+  // Match object-fit: cover for a single scene. Inset the seam to avoid bleed.
+  const scale = Math.max(1440 / (w - 4), height / (h - 4));
+  return photo(asset, height, [
+    100 * width * scale / 1440, 100 * totalHeight * scale / height,
+    50 - 100 * (left + w / 2) * scale / 1440,
+    50 - 100 * (top + h / 2) * scale / height
+  ], eager);
 }
 
 const workFrames = {
