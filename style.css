@@ -527,24 +527,3 @@ html:lang(ko) .contact-callout h2{letter-spacing:.01em}
 @media(max-width:740px){
   .home-page .gallery{margin-top:calc(96px - var(--initial-rise,0px))}
 }
-/* Keep each glow clipped to the space outside the 1091px About canvas. */
-@media(min-width:1140px){
-  .about-page{isolation:isolate}
-  .about-page::before,.about-page::after{
-    content:"";position:fixed;inset-block:0;width:calc((100% - 1091px) / 2);
-    z-index:-1;pointer-events:none;
-    background:radial-gradient(ellipse 35% 14% at center,
-      rgba(18,237,240,.085),rgba(8,110,207,.055) 42%,rgba(33,51,181,.02) 68%,transparent 100%)
-      center / 160% 172% no-repeat;
-  }
-  .about-page::before{left:0;mask-image:linear-gradient(to right,black 80%,transparent)}
-  .about-page::after{right:0;mask-image:linear-gradient(to left,black 80%,transparent)}
-}
-@media(min-width:1140px) and (prefers-reduced-motion:no-preference){
-  .about-page::before,.about-page::after{animation:about-light 18s ease-in-out infinite}
-  .about-page::after{animation-delay:-9s}
-}
-@keyframes about-light{
-  0%,100%{background-position:100% 0%}
-  50%{background-position:0% 100%}
-}
