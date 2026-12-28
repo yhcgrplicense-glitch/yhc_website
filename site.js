@@ -1,6 +1,6 @@
-import { columns } from './gallery.js?homepage-work-cards-v3';
+import { galleryColumns } from './gallery.js?v=inventory31';
 import { projects } from './projects.js';
-import { renderAbout, renderWork, renderProject } from './pages.js?v=production23';
+import { renderAbout, renderWork, renderProject, works } from './pages.js?v=inventory31';
 
 const email = 'yhcgrp.contact@gmail.com';
 const page = new URL(location.href);
@@ -231,19 +231,19 @@ if (document.body.classList.contains('home-page')) {
   const offsets = [28.5, 55, 28.5, 83.5];
   const cards = [];
   const languageQuery = initialKorean ? '&lang=ko' : '';
-  columns.forEach((column, columnIndex) => {
+  galleryColumns(works).forEach((column, columnIndex) => {
     const lane = document.createElement('div');
     lane.className = 'gallery-column';
     lane.style.setProperty('--offset', `${offsets[columnIndex] / 14.4}vw`);
-    column.forEach(([id, file, height, label, projectId], row) => {
+    column.forEach(([id, file, height, label, projectId, photoId], row) => {
       const card = document.createElement('a');
       const project = projectId && projects[projectId];
       card.setAttribute('aria-label', label);
       card.href = project
         ? `./project.html?id=${encodeURIComponent(projectId)}&from=home${languageQuery}`
-        : file
-          ? `./project.html?photo=${id}&from=home${languageQuery}`
-          : `./work.html?category=${encodeURIComponent(projectId)}${languageQuery}`;
+        : file || photoId
+          ? `./project.html?photo=${photoId ?? id}&from=home${languageQuery}`
+          : `./work.html?category=${encodeURIComponent(projectId)}${languageQuery}#work-${id}`;
       card.className = 'card';
       if (!file) card.classList.add('card-placeholder-link');
       card.style.setProperty('--height', height);
@@ -252,7 +252,8 @@ if (document.body.classList.contains('home-page')) {
       card.dataset.id = id;
       card.innerHTML = file
         ? `<span class="card-media"><img src="./assets/${file}" alt="" decoding="async" ${row < 2 ? '' : 'loading="lazy"'}></span>`
-        : `<span class="card-media card-placeholder">${label}</span>`;
+        : `<span class="card-media card-placeholder"></span>`;
+      if (!file) card.firstElementChild.textContent = label;
       lane.append(card);
       cards.push(card);
     });

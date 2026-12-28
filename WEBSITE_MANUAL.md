@@ -24,23 +24,17 @@ HTML은 화면 컨테이너를 제공하고 `site.js`가 페이지별 콘텐츠�
 
 ## Work 카드 수정
 
-현재 카테고리별 카드 목록은 `pages.js` 하단의 `workFrames.media`, `workFrames.production`, `workFrames.spatial`, `workFrames.contribution`에 있습니다. 파일 위쪽에도 초기 목록이 있으므로 실제 목록을 수정할 때는 하단의 최종 정의를 사용합니다.
-
-이미지 카드 형식:
+`pages.js`의 `works`에 작품당 한 줄을 추가합니다. All과 각 카테고리는 이 목록에서 자동으로 만들어집니다. 여러 분야에 해당하는 작품은 `categories`에 분야를 함께 적습니다.
 
 ```js
-['image-file.jpg', 'Project title', 'project-id']
+{ home: 64, ko: '2021 SWRY — WAITED 뮤직비디오 예술감독', en: '2021 SWRY — WAITED Music Video, Art Direction', project: 'waited', file: 'waited-3.jpg', categories: ['production'] }
 ```
 
-이미지 파일은 `assets/`에 넣고 파일명만 씁니다. 세 번째 값은 `projects.js`의 키와 일치하면 상세 페이지로 연결됩니다. 이미지만 보여줄 때는 세 번째 값에 `null`을 지정합니다. 크롭이 필요하면 네 번째 값으로 `[width, height, left, top]`을 추가합니다.
-
-이미지가 없는 항목은 다음 형식이며 회색 임시 카드로 표시됩니다.
-
-```js
-{ ko: '작업명', en: 'Project title', categories: ['contribution'] }
-```
-
-데스크톱에서 마우스를 올리면 제목이 보이고, 터치 기기에서는 제목이 표시됩니다. 이미지 파일이 로드되지 않을 때도 임시 카드로 바뀝니다.
+- `home`은 홈 카드 번호입니다. 기존 카드가 있다면 그 번호를 쓰고, 새 작품은 사용하지 않은 번호를 지정합니다. 같은 작품의 기존 사진 카드는 모두 유지합니다.
+- `gallery.js`의 `galleryColumns()`가 홈에 없는 작품을 기존 카드 뒤에 회색 제목 카드로 추가합니다. 글자 없는 썸네일을 확보하면 같은 번호로 `columns`에 등록합니다.
+- `project`는 `projects.js`의 상세 페이지 키입니다. 기존 사진 단독 페이지로 연결할 때는 `photo`에 사진 카드 번호를 적습니다. 둘 다 없으면 홈에서 해당 Work 카테고리의 작품 위치로 이동합니다.
+- `file`은 Work 카드에 쓸 이미지 파일명입니다. 생략하면 제목이 있는 회색 카드가 표시됩니다. 합본은 `productionPhotos`에 정의된 장면 번호와 영역을 확인합니다.
+- `en`은 기본 제목이며 `ko`를 추가하면 한국어 화면에서 사용합니다. 연도가 확인되면 제목 첫머리에 네 자리로 적습니다.
 
 ## 상세 페이지와 홈 갤러리
 

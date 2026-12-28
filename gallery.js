@@ -77,3 +77,19 @@ export const columns = [
     [235, null, 245, "2024 Garden of Dance — Performance", "contribution"],
   ]
 ];
+
+// Preserve the designed cards and their order. Only append missing works.
+export function galleryColumns(works) {
+  const lanes = columns.map(column => column.slice());
+  const existing = new Set(columns.flat().map(([id]) => id));
+  const byHome = new Map(works.map(work => [work.home, work]));
+  for (const work of works) {
+    if (existing.has(work.home)) continue;
+    const lane = lanes.reduce((a, b) => a.length <= b.length ? a : b);
+    lane.push([work.home, null, 245, work.en, work.project ?? work.categories[0]]);
+  }
+  return lanes.map(lane => lane.map(([id, file, height, title, target]) => {
+    const work = byHome.get(id);
+    return [id, file, height, title, work?.project ?? target, work?.photo];
+  }));
+}
