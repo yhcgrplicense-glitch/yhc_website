@@ -94,6 +94,8 @@ html:lang(ko) .contact-intro h1{--title-line:calc(var(--title-size) * 1.14);font
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}.intro h1{opacity:1}}
 
 /* Preserve the artwork framing of the Figma cards whose images extend past the mask. */
+/* Keep the title overlay above the visible frame. */
+.card[data-id="111"] img{position:absolute;bottom:0;height:119%;object-position:center bottom}
 .card[data-id="77"]{--crop-width:100%;--crop-height:181.43%;--crop-left:.19%;--crop-top:.32%}
 .card[data-id="79"]{--crop-width:127.81%;--crop-height:137.07%;--crop-left:-15.12%;--crop-top:-24.58%}
 .card[data-id="83"]{--crop-width:127.81%;--crop-height:272.19%;--crop-left:-15.12%;--crop-top:-98.5%}

@@ -78,13 +78,19 @@ export const columns = [
   ]
 ];
 
-// Preserve the designed cards and their order. Only append missing works.
+// Home selection only. Keep the full inventory for Work and project pages.
+const omittedHomePhotos = new Set([
+  54, 79, // lettering on the console and map
+  60, 78, 67, 68, 80, // alternate installation views
+  202, 229, 232, // Notated Human already appears in slots 111 and 63
+  206, 208, 221, 231, 236, 249, 250, // repeat views of existing photographs
+]);
 export function galleryColumns(works) {
-  const lanes = columns.map(column => column.slice());
+  const lanes = columns.map(column => column.filter(([id]) => !omittedHomePhotos.has(id)));
   const existing = new Set(columns.flat().map(([id]) => id));
   const byHome = new Map(works.map(work => [work.home, work]));
   for (const work of works) {
-    if (existing.has(work.home)) continue;
+    if (existing.has(work.home) || omittedHomePhotos.has(work.home)) continue;
     const lane = lanes.reduce((a, b) => a.length <= b.length ? a : b);
     lane.push([work.home, null, 245, work.en, work.project ?? work.categories[0]]);
   }
@@ -92,7 +98,7 @@ export function galleryColumns(works) {
     // An original photograph owns its link, independent of Work inventory IDs.
     if (file) return [id, file, height, title, target];
     const work = byHome.get(id);
-    if (work?.file) return [id, work.file, 187, work.en, work.project, null, work.zoom];
+    if (work?.file) return [id, work.file, 187, work.en, work.project, null, id === 252 ? 165 : work.zoom];
     return [id, file, height, title, work?.project ?? target, work?.photo];
   }));
 }

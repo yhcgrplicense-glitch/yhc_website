@@ -1,4 +1,4 @@
-import { galleryColumns } from './gallery.js?v=gallery33';
+import { galleryColumns } from './gallery.js?v=gallery34';
 import { projects } from './projects.js?v=exhibition32';
 import { renderAbout, renderWork, renderProject, works } from './pages.js?v=gallery33';
 
