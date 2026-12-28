@@ -1,27 +1,90 @@
 export const projects = {
+  "notated-human": {
+    title: "THE OPERATOR #2 — NOTATED HUMAN",
+    credits: [["Date", "2023–2024"], ["Venue", "서울"], ["Service", "Media Art"]],
+    media: [["ex-notated-1.webp", 934], ["ex-notated-2.webp", 932], ["ex-notated-3.webp", 1145]],
+    info: [["WHAT WE DID", "CCTV로 포착한 관객의 움직임을 인공지능이 실시간으로 분석합니다. 관객의 행동은 데이터로 기록되고 여러 화면에 영상으로 펼쳐집니다."]],
+    articleHeight: 450,
+    footerHeight: 552,
+    production: false
+  },
+  "personal-media-art-test": {
+    title: "PERSONAL MEDIA ART TEST",
+    credits: [["Date", "2022"], ["Venue", "렌더아웃풋"], ["Service", "Media Art"]],
+    media: [["ex-personal-1.webp", 1440], ["ex-personal-2.webp", 1920]],
+    info: [["WHAT WE DID", "관객이 참여한 테스트 결과를 색과 패턴으로 바꾸어 공간에 투사하는 미디어아트 작품입니다."]],
+    articleHeight: 450,
+    footerHeight: 552,
+    production: false
+  },
+  "ringularity": {
+    title: "DISORIENT: RINGULARITY",
+    credits: [["Date", "2022"], ["Venue", "김희수아트센터"], ["Service", "Media Art"]],
+    media: [["ex-ringularity-1.webp", 1032], ["ex-ringularity-2.webp", 1364], ["ex-ringularity-4.webp", 1080]],
+    info: [["WHAT WE DID", "회전하는 블랙홀의 고리 모양 특이점을 공간으로 옮긴 설치 작품입니다. 관객이 움직이면 구조물 주변에 투사된 입자와 빛의 흐름이 달라집니다."]],
+    articleHeight: 450,
+    footerHeight: 552,
+    production: false
+  },
+  "artificial-forest": {
+    title: "ARTIFICIAL FOREST (SEOUL)",
+    credits: [["Date", "2022"], ["Venue", "렌더아웃풋"], ["Service", "Media Art"]],
+    media: [["ex-forest-3.webp", 1445], ["ex-forest-2.webp", 1920], ["ex-forest-1.webp", 1440], ["ex-forest-4.webp", 1156]],
+    info: [["WHAT WE DID", "도시의 숲을 수직으로 늘어선 LED 조명으로 표현했습니다. 소리에 반응해 빛의 색과 밝기가 바뀌면서 공간에 새로운 리듬이 생깁니다."]],
+    articleHeight: 450,
+    footerHeight: 552,
+    production: false
+  },
+  "code-register": {
+    title: "CODE: REGISTER OF IDENTITY",
+    credits: [["Date", "2021"], ["Venue", "Online"], ["Service", "Media Art"]],
+    media: [["ex-register-1.webp", 1309]],
+    info: [["WHAT WE DID", "관객의 심박 데이터를 소리와 빛의 입자로 변환합니다. 심장 박동에 따라 입자의 움직임과 소리의 리듬이 달라집니다."]],
+    articleHeight: 450,
+    footerHeight: 552,
+    production: false
+  },
+  "ss-silk-road": {
+    title: "SS SILK ROAD",
+    credits: [["Date", "2021"], ["Venue", "성수나눔공유센터"], ["Service", "Media Art"]],
+    media: [["ex-ss-silk-road-1.webp", 960], ["ex-ss-silk-road-2.webp", 2160]],
+    info: [["WHAT WE DID", "성수나눔공유센터 외벽에 영상을 투사했습니다. 건물의 창과 외벽이 하나의 화면이 되는 프로젝션 매핑 작품입니다."]],
+    articleHeight: 450,
+    footerHeight: 552,
+    production: false
+  },
+  "four-seasons": {
+    title: "4 SEASONS FOR YOU",
+    credits: [["Service", "Media Art"]],
+    media: [["ex-seasons-1.webp", 803], ["ex-seasons-2.webp", 805], ["ex-seasons-3.webp", 1788], ["ex-seasons-4.webp", 445], ["ex-seasons-5.webp", 445], ["ex-seasons-6.webp", 444], ["ex-seasons-7.webp", 447]],
+    info: [["WHAT WE DID", "병원에서 시간을 보내는 이들이 실내에서도 계절의 변화를 느낄 수 있도록 벽면을 따라 사계절의 풍경을 펼쳤습니다."]],
+    articleHeight: 450,
+    footerHeight: 552,
+    production: false
+  },
   "the-operator": {
-    title: "THE OPERATOR:\nAI PROTOTYPE",
-    credits: [["Date","2023"],["Venue","서울"],["Service","Media Art / Installation Art"]],
-    media: [["81031c44063fb909.web.jpg",811,128.39,1026.88,-14.24,-185.86],["81031c44063fb909.web.jpg",808,128.39,1030.05,-14.21,-291.28],["81031c44063fb909.web.jpg",810,128.39,1028.46,-14.15,-602.44],["2d23bf072ae177ad.web.jpg",691],["81031c44063fb909.web.jpg",810,128.39,1028.46,-14.23,-706.76],["81031c44063fb909.web.jpg",810,128.39,1028.46,-14.23,-500.24],["81031c44063fb909.web.jpg",657,128.39,1267.97,-14.19,-1150.4]],
-    info: [["WHAT WE DID","‘THE OPERATOR’ 시리즈의 첫 번째 작품 프로토타입은인간과 인공지능 간의 대화 구조를 기반으로 생성되는미디어 환경을 실험한 인터랙티브 설치 작업이다. 한 명의 관객이 대화의 주체로 참여하고, 두 개의인공지능은 주어진 주제를 바탕으로 서로 다른 관점에서대화를 전개한다."],["사용 기술","Bio Data Interaction (Fingerprint, Heart Rate), Person Detection, LED Mapping, Surround Audio System, Multi-channel Visual System"],["사용 툴","TouchDesigner, Ableton Live, MadMapper, Light Console System, Rhino 3D, Blender, Unreal Engine, Adobe After Effects"]],
+    title: "THE OPERATOR #1\nPROTOTYPE",
+    credits: [["Date","2023"],["Venue","한국콘텐츠진흥원, 서울"],["Service","Media Art / Installation Art"]],
+    media: [["81031c44063fb909.web.jpg",811,128.39,1026.88,-14.24,-185.86],["81031c44063fb909.web.jpg",808,128.39,1030.05,-14.21,-291.28],["81031c44063fb909.web.jpg",810,128.39,1028.46,-14.15,-602.44],["2d23bf072ae177ad.web.jpg",691],["81031c44063fb909.web.jpg",810,128.39,1028.46,-14.23,-706.76],["81031c44063fb909.web.jpg",810,128.39,1028.46,-14.23,-500.24],["81031c44063fb909.web.jpg",657,128.39,1267.97,-14.19,-1150.4], ["ex-prototype-1.webp", 1080], ["ex-prototype-2.webp", 1080], ["ex-prototype-3.webp", 2171]],
+    info: [["WHAT WE DID","‘THE OPERATOR’ 시리즈의 첫 번째 작품 프로토타입은 인간과 인공지능 간의 대화 구조를 기반으로 생성되는 미디어 환경을 실험한 인터랙티브 설치 작업이다. 한 명의 관객이 대화의 주체로 참여하고, 두 개의 인공지능은 주어진 주제를 바탕으로 서로 다른 관점에서 대화를 전개한다."],["사용 기술","AI Dialogue, Generative Visuals, Interactive Sound"],["사용 툴","TouchDesigner, Ableton Live, MadMapper, Light Console System, Rhino 3D, Blender, Unreal Engine, Adobe After Effects"]],
     articleHeight: 576,
     footerHeight: 588,
     production: false
   },
   "code-platform-l": {
     title: "CODE:\nEXPOSING IDENTITY",
-    credits: [["Date","2023"],["Venue","플렛폼엘, 서울"],["Service","Interactive Pavilion / Installation Art / Surround Audio"]],
-    media: [["15bc10f1c9611e22.web.jpg",813],["cffb381b0fe145eb.web.jpg",967],["a41b06873a6f8787.png",807]],
+    credits: [["Date","2023"],["Venue","플랫폼엘, 서울"],["Service","Interactive Pavilion / Installation Art / Surround Audio"]],
+    media: [["15bc10f1c9611e22.web.jpg",813],["cffb381b0fe145eb.web.jpg",967],["a41b06873a6f8787.png",807], ["ex-platform-1.webp", 1865], ["ex-platform-2.webp", 1077]],
     info: [["WHAT WE DID","‘Code’ 시리즈의 연장선으로, 개인의 내재된 정체성이 외부로 드러나는 과정을 시각화한 인터랙티브 미디어 설치 작품입니다. 지문 인식, 객체 인식, 시선 추적(Eye Tracking) 기술로 수집한 데이터를 실시간으로 분석하고, 이를 빛과 입자, 다채널 그래픽으로 변환해 공간에 투영합니다. 관객은 자신의 시선과 움직임을 통해 콘텐츠에 직접 영향을 미치며, 보이지 않던 개인의 정보가 시각적으로 드러나는 과정을 경험합니다."],["사용 기술","Bio Data Interaction (Fingerprint, Eye Tracking), Person Detection, LED Mapping, Surround Audio System, Multi-channel Visual System"],["사용 툴","TouchDesigner, Ableton Live, MadMapper, Light Console System, Rhino 3D, Blender, Unreal Engine, Adobe After Effects"]],
     articleHeight: 450,
     footerHeight: 552,
     production: false
   },
   "code-gallery-sejul": {
-    title: "CODE: EXPOSING\nIDENTITY",
+    title: "ARTIFICIAL SHADOW",
     credits: [["Date","2023"],["Venue","갤러리세줄"],["Service","Interactive art, generative art, surround audio, LED display"]],
     media: [["4ef6b4de69dd965f.web.jpg",813],["568350757ee2bf38.web.jpg",967]],
-    info: [["WHAT WE DID","인공지능 알고리즘이 생성한 새로운 시각을 통해 인간의 인지와 감각 체계를 재해석한 인터랙티브 미디어아트 작품입니다. AI가 이미지를 해석하고 재구성하는 과정에서 현실과는 다른 ‘Artificial Shadow’가 만들어집니다. 센서를 통해 관객의 위치와 움직임을 감지하고, 이에 따라 이미지와 사운드가 실시간으로 변화합니다."],["사용 기술","Bio Data Interaction (Fingerprint, Eye Tracking), Person Detection, LED Mapping, Surround Audio System, Multi-channel Visual System"],["사용 툴","TouchDesigner, Ableton Live, Stable Diffusion / AI Image Processing"]],
+    info: [["WHAT WE DID","인공지능 알고리즘이 생성한 새로운 시각을 통해 인간의 인지와 감각 체계를 재해석한 인터랙티브 미디어아트 작품입니다. AI가 이미지를 해석하고 재구성하는 과정에서 현실과는 다른 ‘Artificial Shadow’가 만들어집니다. 센서를 통해 관객의 위치와 움직임을 감지하고, 이에 따라 이미지와 사운드가 실시간으로 변화합니다."],["사용 기술","Generative AI, Person Detection, Surround Audio System, Multi-channel Visual System"],["사용 툴","TouchDesigner, Ableton Live, Stable Diffusion / AI Image Processing"]],
     articleHeight: 450,
     footerHeight: 448,
     production: false
@@ -29,7 +92,7 @@ export const projects = {
   "code-inherent-identity": {
     title: "CODE:\ninherent identity",
     credits: [["Date","2022"],["Venue","갤러리민, 서울"],["Service","Interactive Pavilion / Installation Art / Surround Audio"]],
-    media: [["da69777b035e7b51.png",808],["affec16b48ed5441.png",813],["d03efd63d8c9defb.png",807]],
+    media: [["da69777b035e7b51.png",808],["affec16b48ed5441.png",813],["d03efd63d8c9defb.png",807], ["ex-inherent-1.webp", 1075], ["ex-inherent-2.webp", 921]],
     info: [["WHAT WE DID","개인의 생체 데이터와 인식 정보를 기반으로 ‘내재된 정체성(inherent identity)’을 공간 속에 시각화한 인터랙티브 미디어 설치 작품입니다. 지문, 심박 데이터, 객체 인식 기술로 수집한 정보를 실시간으로 분석하고, 이를 빛과 사운드, 다채널 그래픽으로 변환합니다. 관객의 고유한 정보는 서로 다른 패턴과 리듬으로 공간에 반영됩니다."],["사용 기술","Bio Data Interaction (Fingerprint, Heart Rate), Person Detection, LED Mapping, Surround Audio System, Multi-channel Visual System"],["사용 툴","TouchDesigner, Ableton Live, MadMapper, Light Console System, Rhino 3D, Blender, Unreal Engine, Adobe After Effects"]],
     articleHeight: 530,
     footerHeight: 652,
@@ -110,7 +173,7 @@ export const projects = {
   "ergosphere": {
     title: "EXHIBITION ARCHIVING\nDISORIENT: ERGOSPHERE",
     credits: [["Client", "Media art team SXs"], ["Director", "YunHyuk Chang"], ["D.O.P", "Yoonho Jang"], ["Camera Assistant", "Sunguk Seo"], ["Edit", "Yoonho Jang"]],
-    media: [["ergosphere-1.jpg", 813], ["ergosphere-2.jpg", 806], ["ergosphere-3.jpg", 806], ["ergosphere-4.jpg", 806]],
+    media: [["ergosphere-1.jpg", 813], ["ergosphere-2.jpg", 806], ["ergosphere-3.jpg", 806], ["ergosphere-4.jpg", 806], ["ex-ergosphere.webp", 1368]],
     info: [],
     articleHeight: 649,
     footerHeight: 597,

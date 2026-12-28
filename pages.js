@@ -1,5 +1,5 @@
-import { columns } from './gallery.js?v=inventory31';
-import { projects } from './projects.js';
+import { columns } from './gallery.js?v=exhibition32';
+import { projects } from './projects.js?v=exhibition32';
 import { clientLogos } from './about-logos.js';
 
 function photo(file, height, crop = [], eager = false) {
@@ -153,17 +153,17 @@ function workPhoto(file, height, crop = [], eager = false) {
 export const works = [
   { home: 200, ko: '2026 다시봄', en: '2026 Dasibom', categories: ['media'] },
   { home: 201, ko: '2025 구리시', en: '2025 Guri', categories: ['media'] },
-  { home: 202, ko: '2024 서울라이티움 — The Operator: Notated Human', en: '2024 Seoul Lightium — The Operator: Notated Human', photo: 111, file: '46176a382b3c39f3.web.jpg', categories: ['media'] },
-  { home: 236, en: '2023 The Operator: prototype', project: 'the-operator', file: '81031c44063fb909.web.jpg', crop: [128.39, 1030.05, -14.21, -291.28], categories: ['media'] },
+  { home: 202, ko: '2024 서울라이티움 — The Operator: Notated Human', en: '2024 Seoul Lightium — The Operator: Notated Human', project: 'notated-human', file: 'ex-notated-1.webp', categories: ['media'] },
+  { home: 236, en: '2023 The Operator: prototype', project: 'the-operator', file: 'ex-prototype-1.webp', categories: ['media'] },
   { home: 58, en: '2023 Code: Exposing Identity', project: 'code-platform-l', file: 'f0c863c501c17583.png', categories: ['media'] },
-  { home: 203, en: '2023 Artificial Shadow', project: 'code-gallery-sejul', file: '4ef6b4de69dd965f.web.jpg', categories: ['media'] },
+  { home: 203, en: '2023 Artificial Shadow', project: 'code-gallery-sejul', file: 'work-sejul-room.jpg', categories: ['media'] },
   { home: 204, ko: '2023 송정벚꽃축제', en: '2023 Songjeong Cherry Blossom Festival', categories: ['media'] },
   { home: 205, ko: '2023 의정부 길거리 맵핑', en: '2023 Uijeongbu Street Mapping', categories: ['media'] },
-  { home: 206, ko: '2022 Disorient: Ringularity', en: '2022 Disorient: Ringularity', categories: ['media'] },
+  { home: 206, ko: '2022 Disorient: Ringularity', en: '2022 Disorient: Ringularity', project: 'ringularity', file: 'ex-ringularity-1.webp', categories: ['media'] },
   { home: 54, en: '2022 Code: inherent identity', project: 'code-inherent-identity', file: 'da69777b035e7b51.png', categories: ['media'] },
   { home: 207, ko: '2022 렌더아웃풋', en: '2022 Render Output', categories: ['media'] },
-  { home: 208, ko: '2021 성수나눔공유센터', en: '2021 Seongsu Sharing Center', categories: ['media'] },
-  { home: 73, en: '2021 Disorient: Ergo-Sphere', project: 'ergosphere', file: 'ergosphere-1.jpg', categories: ['media', 'production'] },
+  { home: 208, ko: '2021 SS Silk Road — 성수나눔공유센터', en: '2021 SS Silk Road — Seongsu Sharing Center', project: 'ss-silk-road', file: 'ex-ss-silk-road-1.webp', categories: ['media'] },
+  { home: 261, en: '2021 Disorient: Ergo-Sphere', project: 'ergosphere', file: 'ergosphere-1.jpg', categories: ['media', 'production'] },
   { home: 209, ko: '2024 서울시예술단 가을음악회', en: '2024 Seoul Arts Company Autumn Concert', categories: ['production'] },
   { home: 210, ko: '2024 프릴리베베', en: '2024 Frilly Bebe', categories: ['production'] },
   { home: 211, ko: '2023 창3동 도시재생아카이빙', en: '2023 Chang 3-dong Urban Regeneration Archive', categories: ['production'] },
@@ -174,24 +174,24 @@ export const works = [
   { home: 216, ko: '2023 충남 다회용기', en: '2023 Chungnam Reusable Containers', categories: ['production'] },
   { home: 217, ko: '2022 종로구 수어통역 사인커넥트', en: '2022 Jongno Sign Language Interpretation Sign Connect', categories: ['production'] },
   { home: 218, ko: '2021 창부애가', en: '2021 Changbu Aega', categories: ['production'] },
-  { home: 81, en: '2021 정책주간지 공감', project: 'gonggam', file: 'gonggam-1.jpg', categories: ['production'] },
-  { home: 56, en: '2021 광주 혜초의 길', project: 'silk-road', file: 'silk-road-4.jpg', categories: ['production'] },
-  { home: 77, en: '2021 사근동 아카이빙', project: 'sageun-documentary', file: 'aa234feff59983e1.png', categories: ['production'] },
+  { home: 252, en: '2021 정책주간지 공감', project: 'gonggam', file: 'gonggam-2.jpg', zoom: 145, categories: ['production'] },
+  { home: 253, en: '2021 광주 혜초의 길', project: 'silk-road', file: 'silk-road-3.jpg', zoom: 145, categories: ['production'] },
+  { home: 254, en: '2021 사근동 아카이빙', project: 'sageun-documentary', file: '7a246a095fa13701.png', zoom: 145, categories: ['production'] },
   { home: 237, ko: '2022 <렌더아웃풋 #1>', en: '2022 <Render Output #1>', categories: ['spatial', 'media'] },
   { home: 219, ko: '2022 <공간, 기억, 사람> 무대·공간 디자인', en: '2022 <Space, Memory, People> — Stage & Spatial Design', categories: ['spatial'] },
   { home: 220, ko: '2021 미디어아트 체험관 <루카치키> 프로그래밍', en: '2021 <Lukachiki> Media Art Experience — Programming', categories: ['spatial', 'media'] },
-  { home: 221, ko: '2021 <콘텐츠임팩트> Ergo-sphere 연출·디자인', en: '2021 <Content Impact> — Ergo-sphere Direction & Design', categories: ['spatial', 'media'] },
-  { home: 222, ko: '2021 <Code: Register of Identity> 총괄', en: '2021 <Code: Register of Identity> — Direction', categories: ['spatial', 'media'] },
+  { home: 221, ko: '2021 <콘텐츠임팩트> Ergo-sphere 연출·디자인', en: '2021 <Content Impact> — Ergo-sphere Direction & Design', project: 'ergosphere', file: 'ex-ergosphere.webp', categories: ['spatial', 'media'] },
+  { home: 222, ko: '2021 <Code: Register of Identity> 총괄', en: '2021 <Code: Register of Identity> — Direction', project: 'code-register', file: 'ex-register-1.webp', categories: ['spatial', 'media'] },
   { home: 223, ko: '2021 무용극 <춤의 정원> 무대영상디자인', en: '2021 <Garden of Dance> — Stage Visual Design', categories: ['spatial', 'production'] },
   { home: 224, ko: '2021 낭독극 <청소의 원리> 공간디자인', en: '2021 <The Principle of Cleaning> — Spatial Design', categories: ['spatial'] },
   { home: 225, ko: '2021 연극 <청소의 원리> 무대·무대영상디자인', en: '2021 <The Principle of Cleaning> — Stage & Visual Design', categories: ['spatial', 'production'] },
   { home: 226, ko: '2020 연극 <연애차사> 무대연출', en: '2020 <Love Messenger> — Stage Direction', categories: ['spatial'] },
   { home: 227, ko: '2020 뮤지컬 <코드네임> 무대디자인', en: '2020 Musical <Code Name> — Stage Design', categories: ['spatial'] },
   { home: 228, ko: '2017 한양대학교 예술극장 리모델링 디자인 총괄', en: '2017 Hanyang University Arts Theater — Renovation Design', categories: ['spatial'] },
-  { home: 229, ko: '2023 The Operator: Notated Human — 한전아트센터', en: '2023 The Operator: Notated Human — KEPCO Art Center', photo: 111, categories: ['contribution'] },
+  { home: 229, ko: '2023 The Operator: Notated Human — 한전아트센터', en: '2023 The Operator: Notated Human — KEPCO Art Center', project: 'notated-human', file: 'ex-notated-2.webp', categories: ['contribution'] },
   { home: 230, ko: '2024 한국콘텐츠진흥원', en: '2024 Korea Creative Content Agency', categories: ['contribution'] },
-  { home: 231, ko: '2024 The Operator 시리즈 1 — 서울라이티움', en: '2024 The Operator Series 1 — Seoul Lightium', categories: ['contribution'] },
-  { home: 232, ko: '2024 The Operator 시리즈 2 — 서울라이티움', en: '2024 The Operator Series 2 — Seoul Lightium', categories: ['contribution'] },
+  { home: 231, ko: '2024 The Operator 시리즈 1 — 서울라이티움', en: '2024 The Operator Series 1 — Seoul Lightium', project: 'the-operator', file: 'ex-prototype-2.webp', categories: ['contribution'] },
+  { home: 232, ko: '2024 The Operator 시리즈 2 — 서울라이티움', en: '2024 The Operator Series 2 — Seoul Lightium', project: 'notated-human', file: 'ex-notated-3.webp', categories: ['contribution'] },
   { home: 233, ko: '2026 방랑자 (공연)', en: '2026 Bangrangja (Performance)', categories: ['contribution'] },
   { home: 234, ko: '2025 소년소년백서 (공연)', en: '2025 Sonyeon Sonyeon Baekseo (Performance)', categories: ['contribution'] },
   { home: 235, ko: '2024 춤의 정원 (공연)', en: '2024 Garden of Dance (Performance)', categories: ['contribution'] },
@@ -206,16 +206,15 @@ export const works = [
   { home: 246, ko: '2021 서울대학교병원 멀티-시네마월', en: '2021 Seoul National University Hospital Multi-Cinema Wall', categories: ['media', 'production'] },
   { home: 247, ko: '2020 다원예술 <굿, 트랜스 그리고 신명> 공간디자인', en: '2020 <Gut, Trance and Shinmyeong> — Spatial Design', categories: ['contribution'] },
   { home: 248, ko: '2019 대구연경지구 통합학교 설계공모 당선', en: '2019 Daegu Yeongyeong Integrated School — Competition Winner', categories: ['contribution'] },
-  { home: 64, ko: '2021 SWRY — WAITED 뮤직비디오 예술감독', en: '2021 SWRY — WAITED Music Video, Art Direction', project: 'waited', file: 'waited-3.jpg', categories: ['production'] },
-  { home: 66, en: 'Artist Talk (Branding)', project: 'artist-talk', file: 'artist-talk-1.jpg', categories: ['production'] },
-  { home: 75, ko: '뮤지컬 잃어버린 얼굴 1895 메이킹 필름', en: 'Lost Face of a Musical 1895 Making Film', project: 'lost-face', file: 'lost-face-2.jpg', categories: ['production'] },
-  { home: 76, en: 'Lone Digger', project: 'lone-digger', file: '16315cfeac50106a.png', categories: ['production'] },
-  { home: 82, ko: '2021 국악 아티스트 랩', en: '2021 Gugak Artist Lab', project: 'gugak-artist-lab', file: '884e46ad8c0e5b88.png', categories: ['production'] },
-  { home: 70, ko: '2021 성수 실크로드', en: '2021 Seongsu Silk Road', project: 'seongsu', file: 'seongsu-1.jpg', categories: ['media', 'production'] },
-  { home: 71, en: 'Digital exhibition', photo: 71, file: '09aed20709f4013d.png', categories: ['media'] },
-  { home: 249, en: '4 SEASONS FOR YOU', categories: ['media'] },
-  { home: 250, en: 'ARTIFICIAL FOREST (SEOUL)', categories: ['media'] },
-  { home: 251, en: 'PERSONAL MEDIA ART TEST', categories: ['media'] },
+  { home: 255, ko: '2021 SWRY — WAITED 뮤직비디오 예술감독', en: '2021 SWRY — WAITED Music Video, Art Direction', project: 'waited', file: 'waited-3.jpg', categories: ['production'] },
+  { home: 256, en: 'Artist Talk (Branding)', project: 'artist-talk', file: 'artist-talk-3.jpg', categories: ['production'] },
+  { home: 257, ko: '뮤지컬 잃어버린 얼굴 1895 메이킹 필름', en: 'Lost Face of a Musical 1895 Making Film', project: 'lost-face', file: 'lost-face-7.jpg', zoom: 145, categories: ['production'] },
+  { home: 258, en: 'Lone Digger', project: 'lone-digger', file: '16315cfeac50106a.png', categories: ['production'] },
+  { home: 259, ko: '2021 국악 아티스트 랩', en: '2021 Gugak Artist Lab', project: 'gugak-artist-lab', file: '884e46ad8c0e5b88.png', categories: ['production'] },
+  { home: 260, ko: '2021 성수 실크로드', en: '2021 Seongsu Silk Road', project: 'seongsu', file: 'seongsu-2.jpg', categories: ['media', 'production'] },
+  { home: 249, en: '4 SEASONS FOR YOU', project: 'four-seasons', file: 'ex-seasons-2.webp', categories: ['media'] },
+  { home: 250, en: 'ARTIFICIAL FOREST (SEOUL)', project: 'artificial-forest', file: 'ex-forest-1.webp', categories: ['media'] },
+  { home: 251, en: 'PERSONAL MEDIA ART TEST', project: 'personal-media-art-test', file: 'ex-personal-2.webp', categories: ['media'] },
 ];
 
 const year = work => Number(work.en.match(/^20\d{2}\b/)?.[0]) || 0;
@@ -303,16 +302,18 @@ export function renderWork(content, korean) {
       return;
     }
     list.innerHTML = frames.map((frame, index) => {
-      const { file, project, photo, crop = [], home } = frame;
+      const { file, project, photo: photoId, crop = [], home } = frame;
       const title = korean && frame.ko ? frame.ko : frame.en;
       const safeTitle = title.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
-      const href = projects[project] ? `id=${project}` : photo ? `photo=${photo}` : null;
-      const image = file
+      const href = projects[project] ? `id=${project}` : photoId ? `photo=${photoId}` : null;
+      const image = frame.zoom
+        ? photo(file, 810, [frame.zoom, frame.zoom, (100 - frame.zoom) / 2, 0], index === 0)
+        : file
         ? workPhoto(file, 810, crop, index === 0)
         : '<div class="work-card-placeholder" aria-hidden="true"></div>';
       return href
         ? `<a class="work-card" id="work-${home}" href="./project.html?${href}${query}" data-title="${safeTitle}">${image}<span class="work-card-title"></span></a>`
-        : `<div class="work-card" id="work-${home}" role="img" data-title="${safeTitle}">${image}<span class="work-card-title"></span></div>`;
+        : `<div class="work-card" id="work-${home}" role="img" data-title="${safeTitle}">${image}<span class="work-card-title" style="opacity:1;transform:none"></span></div>`;
     }).join('');
     cards = [...list.querySelectorAll('.work-card')];
     syncWorkTitles();
@@ -384,8 +385,8 @@ export function renderWork(content, korean) {
 export function renderProject(content, korean, url) {
   const id = url.searchParams.get('id');
   const legacyId = ['lone-digger', 'lost-face', 'lone-digger', 'waited', 'gonggam'][url.searchParams.get('still')];
-  const project = Object.hasOwn(projects, id) ? projects[id] : projects[legacyId];
   const artwork = columns.flat().find(([number, file]) => file && String(number) === url.searchParams.get('photo'));
+  const project = Object.hasOwn(projects, id) ? projects[id] : projects[legacyId] ?? projects[artwork?.[4]];
   const query = korean ? '?lang=ko' : '';
   const fromHome = url.searchParams.get('from') === 'home';
   const category = project?.production ? `${query ? '&' : '?'}category=production` : '';

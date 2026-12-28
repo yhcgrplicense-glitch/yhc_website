@@ -1,6 +1,6 @@
-import { galleryColumns } from './gallery.js?v=inventory31';
-import { projects } from './projects.js';
-import { renderAbout, renderWork, renderProject, works } from './pages.js?v=inventory31';
+import { galleryColumns } from './gallery.js?v=exhibition32';
+import { projects } from './projects.js?v=exhibition32';
+import { renderAbout, renderWork, renderProject, works } from './pages.js?v=exhibition32';
 
 const email = 'yhcgrp.contact@gmail.com';
 const page = new URL(location.href);
@@ -235,7 +235,7 @@ if (document.body.classList.contains('home-page')) {
     const lane = document.createElement('div');
     lane.className = 'gallery-column';
     lane.style.setProperty('--offset', `${offsets[columnIndex] / 14.4}vw`);
-    column.forEach(([id, file, height, label, projectId, photoId], row) => {
+    column.forEach(([id, file, height, label, projectId, photoId, zoom], row) => {
       const card = document.createElement('a');
       const project = projectId && projects[projectId];
       card.setAttribute('aria-label', label);
@@ -251,7 +251,7 @@ if (document.body.classList.contains('home-page')) {
       card.style.setProperty('--delay', `${columnIndex * 45}ms`);
       card.dataset.id = id;
       card.innerHTML = file
-        ? `<span class="card-media"><img src="./assets/${file}" alt="" decoding="async" ${row < 2 ? '' : 'loading="lazy"'}></span>`
+        ? `<span class="card-media"><img src="./assets/${file}" alt="" ${zoom ? `style="width:${zoom}%;height:${zoom}%;margin-left:${(100-zoom)/2}%;object-position:top"` : ''} decoding="async" ${row < 2 ? '' : 'loading="lazy"'}></span>`
         : `<span class="card-media card-placeholder"></span>`;
       if (!file) card.firstElementChild.textContent = label;
       lane.append(card);
@@ -272,14 +272,14 @@ if (document.body.classList.contains('home-page')) {
 
   const lanes = [...gallery.children];
   // Two-column screens stack the four desktop lanes in pairs.
-  // Keep text-only cards together after both pairs, reusing their original links.
+  // Keep added Work cards together after both pairs, reusing their original links.
   const compactGallery = matchMedia('(max-width: 840px)');
   const textGrid = document.createElement('div');
   textGrid.className = 'gallery-text-grid';
   const originalCards = lanes.map(lane => [...lane.children]);
   function arrangeGallery() {
     if (compactGallery.matches) {
-      textGrid.append(...cards.filter(card => card.classList.contains('card-placeholder-link')));
+      textGrid.append(...cards.filter(card => Number(card.dataset.id) >= 200));
       gallery.append(textGrid);
     } else {
       lanes.forEach((lane, i) => lane.append(...originalCards[i]));
