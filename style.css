@@ -27,7 +27,7 @@ button{cursor:pointer}
 .intro .wordmark{display:inline-block;width:6.16em;height:.686em;vertical-align:-.015em;overflow:hidden;white-space:nowrap;background:url('./assets/e3988999db5d2acb.web.png') center/contain no-repeat;color:transparent}
 .gallery{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.5vw;margin:clamp(68px,9.6vw,152px) 2.35% 0;scroll-margin-top:112px}
 .gallery-column{display:flex;min-width:0;flex-direction:column;gap:clamp(8px,1.05vw,16px);padding-top:var(--offset,0)}
-.card{position:relative;display:block;width:100%;padding:0;border:0;background:transparent;text-align:left;aspect-ratio:333 / var(--height);isolation:isolate}
+.card{position:relative;display:block;width:100%;padding:0;border:0;background:transparent;text-align:left;aspect-ratio:333 / var(--height, 245);isolation:isolate}
 .card-media{position:absolute;inset:0;overflow:hidden;border-radius:0;background:#101010;transform-origin:top}
 .card img{width:100%;height:100%;display:block;object-fit:cover;object-position:var(--position,center);transition:transform .65s var(--ease)}
 .card-placeholder{display:flex;align-items:flex-end;padding:clamp(12px,1.5vw,22px);background:linear-gradient(145deg,#252525,#3a3a3a);color:#f2f2f2;font-size:clamp(.68rem,1.05vw,.92rem);font-weight:650;line-height:1.25;overflow-wrap:anywhere;transition:background-color .25s ease}
@@ -94,8 +94,6 @@ html:lang(ko) .contact-intro h1{--title-line:calc(var(--title-size) * 1.14);font
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}.intro h1{opacity:1}}
 
 /* Preserve the artwork framing of the Figma cards whose images extend past the mask. */
-/* Keep the title overlay above the visible frame. */
-.card[data-id="111"] img{position:absolute;bottom:0;height:119%;object-position:center bottom}
 .card[data-id="77"]{--crop-width:100%;--crop-height:181.43%;--crop-left:.19%;--crop-top:.32%}
 .card[data-id="79"]{--crop-width:127.81%;--crop-height:137.07%;--crop-left:-15.12%;--crop-top:-24.58%}
 .card[data-id="83"]{--crop-width:127.81%;--crop-height:272.19%;--crop-left:-15.12%;--crop-top:-98.5%}

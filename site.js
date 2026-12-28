@@ -1,4 +1,4 @@
-import { galleryColumns } from './gallery.js?v=gallery34';
+import { galleryColumns } from './gallery.js?v=gallery35';
 import { projects } from './projects.js?v=exhibition32';
 import { renderAbout, renderWork, renderProject, works } from './pages.js?v=gallery33';
 
@@ -235,7 +235,7 @@ if (document.body.classList.contains('home-page')) {
     const lane = document.createElement('div');
     lane.className = 'gallery-column';
     lane.style.setProperty('--offset', `${offsets[columnIndex] / 14.4}vw`);
-    column.forEach(([id, file, height, label, projectId, photoId, zoom], row) => {
+    column.forEach(([id, file, height, label, projectId, photoId, zoom, size], row) => {
       const card = document.createElement(projectId === null ? 'div' : 'a');
       const project = projectId && projects[projectId];
       card.setAttribute('aria-label', label);
@@ -247,7 +247,8 @@ if (document.body.classList.contains('home-page')) {
           : `./work.html?category=${encodeURIComponent(projectId)}${languageQuery}#work-${id}`;
       card.className = 'card';
       if (!file) card.classList.add('card-placeholder-link');
-      card.style.setProperty('--height', height);
+      if (size) card.style.aspectRatio = size.join(' / ');
+      else if (height != null) card.style.setProperty('--height', height);
       card.style.setProperty('--entry-x', `${(columnIndex - 1.5) * 38}px`);
       card.style.setProperty('--delay', `${columnIndex * 45}ms`);
       card.dataset.id = id;
@@ -255,6 +256,15 @@ if (document.body.classList.contains('home-page')) {
         ? `<span class="card-media"><img src="./assets/${file}" alt="" ${zoom ? `style="width:${zoom}%;height:${zoom}%;margin-left:${(100-zoom)/2}%;object-position:top"` : ''} decoding="async" ${row < 2 ? '' : 'loading="lazy"'}></span>`
         : `<span class="card-media card-placeholder"></span>`;
       if (!file) card.firstElementChild.textContent = label;
+      if (file && !size && height == null) {
+        // Reserve the original image ratio even when a caption is cropped inside it.
+        const image = card.querySelector('img');
+        const sizeCard = () => {
+          if (image.naturalWidth) card.style.aspectRatio = image.naturalWidth + ' / ' + image.naturalHeight;
+        };
+        image.addEventListener('load', sizeCard, { once: true });
+        if (image.complete) sizeCard();
+      }
       lane.append(card);
       cards.push(card);
     });

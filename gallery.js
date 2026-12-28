@@ -78,19 +78,33 @@ export const columns = [
   ]
 ];
 
-// Home selection only. Keep the full inventory for Work and project pages.
-const omittedHomePhotos = new Set([
-  54, 79, // lettering on the console and map
-  60, 78, 67, 68, 80, // alternate installation views
-  202, 229, 232, // Notated Human already appears in slots 111 and 63
-  206, 208, 221, 231, 236, 249, 250, // repeat views of existing photographs
+// Only trim added Work cards. Original photos retain their Figma order and crops.
+const omittedAdditions = new Set([
+  202, 229, 232, // Notated Human is already shown twice
+  206, 208, 221, 231, 236, 249, 250, 251,
 ]);
+// Reserve space before lazy images load, using the source pixel dimensions.
+const homeImageSizes = {
+  "work-sejul-room.jpg": [2560, 1440],
+  "silk-road-3.jpg": [700, 392],
+  "waited-3.jpg": [1313, 688],
+  "884e46ad8c0e5b88.png": [877, 372],
+  "artist-talk-3.jpg": [750, 421],
+  "seongsu-2.jpg": [878, 489],
+  "ex-register-1.webp": [1054, 958],
+  "lost-face-7.jpg": [752, 424],
+  "ergosphere-1.jpg": [765, 408],
+  "gonggam-2.jpg": [750, 419],
+  "7a246a095fa13701.png": [802, 450],
+  "16315cfeac50106a.png": [1005, 565]
+};
+
 export function galleryColumns(works) {
-  const lanes = columns.map(column => column.filter(([id]) => !omittedHomePhotos.has(id)));
+  const lanes = columns.map(column => column.filter(([id, file]) => file || !omittedAdditions.has(id)));
   const existing = new Set(columns.flat().map(([id]) => id));
   const byHome = new Map(works.map(work => [work.home, work]));
   for (const work of works) {
-    if (existing.has(work.home) || omittedHomePhotos.has(work.home)) continue;
+    if (existing.has(work.home) || omittedAdditions.has(work.home)) continue;
     const lane = lanes.reduce((a, b) => a.length <= b.length ? a : b);
     lane.push([work.home, null, 245, work.en, work.project ?? work.categories[0]]);
   }
@@ -98,7 +112,7 @@ export function galleryColumns(works) {
     // An original photograph owns its link, independent of Work inventory IDs.
     if (file) return [id, file, height, title, target];
     const work = byHome.get(id);
-    if (work?.file) return [id, work.file, 187, work.en, work.project, null, id === 252 ? 165 : work.zoom];
+    if (work?.file) return [id, work.file, null, work.en, work.project, null, id === 252 ? 165 : work.zoom, homeImageSizes[work.file]];
     return [id, file, height, title, work?.project ?? target, work?.photo];
   }));
 }
