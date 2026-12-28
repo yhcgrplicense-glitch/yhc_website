@@ -245,21 +245,26 @@ export function renderWork(content, korean) {
   let cardFrame;
   let cards = [];
 
-  // Scale each card as one plane. Read centers before writing transforms.
+  // Adjacent cards trade focus over one card pitch, preserving their gap.
   function focusCards() {
+    if (!cards.length) return;
     const focus = innerHeight * .52;
-    const peak = innerWidth <= 840 ? 1.06 : 1.09;
-    const scales = cards.map(card => {
-      if (reducedMotion.matches) return '';
-      const rect = card.getBoundingClientRect();
-      const distance = Math.abs(rect.top + rect.height / 2 - focus);
-      const radius = Math.min(innerHeight * .64, card.offsetHeight * 1.32);
-      const t = Math.min(1, distance / radius);
-      const scale = .88 + (peak - .88) * (1 + Math.cos(Math.PI * t)) / 2;
-      return 'scale(' + scale.toFixed(4) + ')';
-    });
+    const pitch = cards.length > 1
+      ? (cards[cards.length - 1].offsetTop - cards[0].offsetTop) / (cards.length - 1)
+      : cards[0].offsetHeight;
+    const first = cards[0].getBoundingClientRect();
+    const start = first.top + first.height / 2;
+    const peak = Math.min(1.22, innerWidth * .96 / cards[0].offsetWidth);
+    const base = .76;
     cards.forEach((card, i) => {
-      if (card.style.transform !== scales[i]) card.style.transform = scales[i];
+      const distance = Math.min(1, Math.abs(start + i * pitch - focus) / pitch);
+      const progress = (1 + Math.cos(Math.PI * distance)) / 2;
+      const scale = base + (peak - base) * progress;
+      const value = reducedMotion.matches ? '' : 'scale(' + scale.toFixed(4) + ')';
+      if (card.style.transform === value) return;
+      card.style.transform = value;
+      const photo = card.querySelector('.page-photo');
+      if (photo) photo.style.transform = reducedMotion.matches ? '' : 'scale(' + (1 + .065 * progress).toFixed(4) + ')';
     });
   }
 
