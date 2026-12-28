@@ -245,7 +245,7 @@ export function renderWork(content, korean) {
   let cardFrame;
   let cards = [];
 
-  // Displace the entire rendered card, including type, around its center.
+  // Only warp media. Keep the title outside the filter so glyphs stay sharp.
   // Red and green encode horizontal and vertical offsets in a shared UV map.
   function createBendFilter() {
     const map = document.createElement('canvas');
@@ -278,12 +278,12 @@ export function renderWork(content, korean) {
   let previousTime = performance.now();
   let lag = 0;
   let bend = 0;
-  const activeCards = new Set();
+  const activeMedia = new Set();
   const visible = new IntersectionObserver(entries => {
     for (const { target, isIntersecting } of entries) {
-      if (isIntersecting) activeCards.add(target);
+      if (isIntersecting) activeMedia.add(target);
       else {
-        activeCards.delete(target);
+        activeMedia.delete(target);
         target.style.filter = '';
       }
     }
@@ -308,7 +308,7 @@ export function renderWork(content, korean) {
     const scale = Math.round(list.clientWidth * .04 * bend);
     list.style.transform = lag ? `translate3d(0,${lag}px,0)` : '';
     displacement.setAttribute('scale', scale);
-    for (const card of activeCards) card.style.filter = scale ? 'url(#work-bend)' : '';
+    for (const media of activeMedia) media.style.filter = scale ? 'url(#work-bend)' : '';
     if (lag || bend) queueCards();
   }
 
@@ -333,7 +333,7 @@ export function renderWork(content, korean) {
     lag = bend = 0;
     list.style.transform = '';
     visible.disconnect();
-    activeCards.clear();
+    activeMedia.clear();
     const frames = workFrames[category];
     buttons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.category === category)));
     list.dataset.category = category;
@@ -357,14 +357,18 @@ export function renderWork(content, korean) {
         : `<div class="work-card" id="work-${home}" role="img" data-title="${safeTitle}">${image}<span class="work-card-title" style="opacity:1;transform:none"></span></div>`;
     }).join('');
     cards = [...list.querySelectorAll('.work-card')];
-    cards.forEach(card => visible.observe(card));
+    list.querySelectorAll('.work-card > .page-photo, .work-card > .work-card-placeholder').forEach(media => visible.observe(media));
     syncWorkTitles();
     list.querySelectorAll('.work-card .page-photo img').forEach(image => {
       image.addEventListener('error', () => {
         const placeholder = document.createElement('div');
         placeholder.className = 'work-card-placeholder';
         placeholder.setAttribute('aria-hidden', 'true');
-        image.closest('.page-photo').replaceWith(placeholder);
+        const photo = image.closest('.page-photo');
+        visible.unobserve(photo);
+        activeMedia.delete(photo);
+        photo.replaceWith(placeholder);
+        visible.observe(placeholder);
       }, { once: true });
     });
     queueCards();
