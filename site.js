@@ -282,19 +282,35 @@ if (document.body.classList.contains('home-page')) {
   }
 
   const lanes = [...gallery.children];
-  // Two-column screens stack the four desktop lanes in pairs.
-  // Keep added Work cards together after both pairs, reusing their original links.
   const compactGallery = matchMedia('(max-width: 840px)');
-  const textGrid = document.createElement('div');
-  textGrid.className = 'gallery-text-grid';
   const originalCards = lanes.map(lane => [...lane.children]);
   function arrangeGallery() {
-    if (compactGallery.matches) {
-      textGrid.append(...cards.filter(card => Number(card.dataset.id) >= 200));
-      gallery.append(textGrid);
-    } else {
+    const compact = compactGallery.matches;
+    lanes.slice(2).forEach(lane => { lane.hidden = compact; });
+    if (!compact) {
       lanes.forEach((lane, i) => lane.append(...originalCards[i]));
-      textGrid.remove();
+      return;
+    }
+
+    // Continue each photo column independently, without a shared row boundary.
+    lanes.slice(0, 2).forEach((lane, i) => {
+      const photos = [...originalCards[i], ...originalCards[i + 2]];
+      lane.replaceChildren(...photos.filter(card => Number(card.dataset.id) < 200));
+    });
+    const heights = lanes.slice(0, 2).map(lane => {
+      const last = lane.lastElementChild;
+      return last.offsetTop + last.offsetHeight;
+    });
+    const width = lanes[0].clientWidth;
+    const gap = parseFloat(getComputedStyle(lanes[0]).rowGap);
+    for (const card of cards) {
+      if (Number(card.dataset.id) < 200) continue;
+      const i = heights[0] <= heights[1] ? 0 : 1;
+      lanes[i].append(card);
+      const [w, h] = card.style.aspectRatio
+        ? card.style.aspectRatio.split('/').map(Number)
+        : [333, Number(card.style.getPropertyValue('--height'))];
+      heights[i] += width * h / w + gap;
     }
   }
   if (compactGallery.matches) arrangeGallery();
@@ -328,6 +344,7 @@ if (document.body.classList.contains('home-page')) {
     const motion = !reducedMotion.matches;
     let leadingCard = Infinity;
     lanes.forEach((lane, index) => {
+      if (lane.hidden) return;
       const distance = Math.max(250, innerHeight * settleDistance[index]);
       const remaining = motion ? Math.max(0, 1 - scroll / distance) ** 2 : 0;
       const x = remaining * spread[index] * scale;

@@ -441,7 +441,7 @@ html:lang(ko) .contact-callout h2{letter-spacing:.01em}
 }
 
 @media(max-width:840px){
-  .gallery-text-grid{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:inherit;row-gap:clamp(8px,1.05vw,16px)}
+  .gallery-column[hidden]{display:none}
   .about-title h1{font-size:min(4.55vw,1.35rem)}
 }
 
