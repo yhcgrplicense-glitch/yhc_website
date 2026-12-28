@@ -513,6 +513,15 @@ html:lang(ko) .contact-callout h2{letter-spacing:.01em}
   .home-page .gallery{margin-top:calc(96px - var(--initial-rise,0px))}
 }
 
+.about-page{
+  font-family:"Space Grotesk","Pretendard Variable",Pretendard,sans-serif;
+}
+/* Keep Korean copy and punctuation together in the same face. */
+.about-page p[lang="ko"],
+html:lang(ko) .about-page :is(.about-statement,.about-fields,.about-method,.contact-callout) p,
+html:lang(ko) .about-page .contact-callout h2{
+  font-family:"Pretendard Variable",Pretendard,"Apple SD Gothic Neo",sans-serif;
+}
 .about-title h1{
   font-family:"Zalando Sans Expanded","Pretendard Variable",sans-serif;
   font-weight:750;
