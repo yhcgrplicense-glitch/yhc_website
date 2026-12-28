@@ -525,12 +525,18 @@ html:lang(ko) .contact-callout h2{letter-spacing:.01em}
   }
 }
 @media(max-width:740px){
-  .home-page .gallery{margin-top:calc(64px - var(--initial-rise,0px))}
+  .home-page .gallery{margin-top:calc(96px - var(--initial-rise,0px))}
 }
-.about-page{
-  background-image:radial-gradient(ellipse at center,rgba(18,237,240,.035),rgba(33,51,181,.045) 35%,transparent 70%);
-  background-size:185% 175%;background-attachment:fixed;background-position:50% 50%;
+.about-page{isolation:isolate}
+.about-page::before{
+  content:"";position:fixed;inset:-25%;z-index:-1;pointer-events:none;
+  background:radial-gradient(ellipse 24% 16% at 45% 50%,
+    rgba(18,237,240,.065),rgba(8,110,207,.045) 42%,rgba(33,51,181,.02) 68%,transparent 100%);
 }
 @media(prefers-reduced-motion:no-preference){
-  .about-page{animation:contactGradient 24s ease-in-out infinite}
+  .about-page::before{animation:about-light 12s ease-in-out infinite}
+}
+@keyframes about-light{
+  0%,100%{transform:translate(-12%,8%)}
+  50%{transform:translate(16%,-5%)}
 }
