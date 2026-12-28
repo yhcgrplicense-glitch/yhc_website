@@ -255,18 +255,8 @@ html:lang(ko) .about-statement p{font-size:clamp(1.3rem,2.78vw,2.5rem);line-heig
 .work-page .work-card .page-photo{margin:0}
 .work-card-placeholder{aspect-ratio:1440 / 810;background:#303030}
 @media(max-width:840px){.work-page .work-card-title{opacity:1;transform:none;padding:40px 12px 12px;font-size:clamp(.85rem,3vw,1.15rem)}}
-.work-page .work-list > a{perspective:1100px}
-.work-page .work-list > a .page-photo{
-  transform:translateY(var(--card-y,0px)) rotateX(calc(var(--card-pitch,0deg) + var(--pointer-pitch,0deg))) rotateY(var(--pointer-yaw,0deg)) scale(var(--card-scale,1));
-  transform-origin:center center;
-  transition:filter .28s,transform .32s cubic-bezier(.2,.7,.3,1);
-}
-.work-page .work-list > a:is(:hover,:focus-visible) .page-photo{filter:brightness(1.08)}
-.work-page .work-list > a .page-photo img{
-  scale:var(--image-scale,1);
-  translate:0 var(--image-shift,0px);
-  transition:scale .3s,translate .32s cubic-bezier(.2,.7,.3,1);
-}
+.work-page .work-card .page-photo{transition:filter .28s}
+.work-page .work-card:is(:hover,:focus-visible) .page-photo{filter:brightness(1.08)}
 .work-empty{margin:0;padding:56px 0;color:#bbb;font-size:.95rem}
 @media(prefers-reduced-motion:reduce){
   .work-page .work-list > a .page-photo,.work-page .work-list > a .page-photo img{transform:none;scale:1;translate:none}
@@ -276,11 +266,6 @@ html:lang(ko) .about-statement p{font-size:clamp(1.3rem,2.78vw,2.5rem);line-heig
 .work-more a{text-decoration:underline;text-underline-offset:4px}
 @media(max-width:740px){.work-page .work-list{width:90%}}
 @media(prefers-reduced-motion:reduce){.home-page .gallery-column{transform:none}}
-
-/* Keep Work photos flat and remove the gray backing from image cards. */
-.work-page .work-list > a{perspective:none}
-.work-page .work-list > a .page-photo,
-.work-page .work-list > a .page-photo img{transform:none!important;scale:1!important;translate:none!important}
 
 .header nav>*{white-space:nowrap;flex-shrink:0}
 @media(max-width:900px){
@@ -526,4 +511,16 @@ html:lang(ko) .contact-callout h2{letter-spacing:.01em}
 }
 @media(max-width:740px){
   .home-page .gallery{margin-top:calc(96px - var(--initial-rise,0px))}
+}
+
+.about-title h1{
+  font-family:"Zalando Sans Expanded","Pretendard Variable",sans-serif;
+  font-weight:750;
+  font-size:min(3.7vw,44px);
+  line-height:1.04;
+  letter-spacing:-.025em;
+  word-break:keep-all;
+}
+@media(max-width:740px){
+  .about-title h1{font-size:min(6.7vw,40px);line-height:1.08}
 }

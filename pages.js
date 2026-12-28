@@ -245,41 +245,54 @@ export function renderWork(content, korean) {
   let cardFrame;
   let cards = [];
 
-  function updateCards() {
-    cardFrame = undefined;
-    for (const card of cards) {
-      const { top, height } = card.getBoundingClientRect();
-      const distance = (top + height * .5 - innerHeight * .52) / (innerHeight * .7);
-      const tilt = reducedMotion.matches ? 0 : Math.max(-1, Math.min(1, distance));
-      const edge = Math.abs(tilt);
-      card.style.setProperty('--card-pitch', `${tilt * -8}deg`);
-      card.style.setProperty('--card-y', `${tilt * 14}px`);
-      card.style.setProperty('--card-scale', 1 - edge * .027);
-      card.style.setProperty('--image-scale', 1 + edge * .055);
-      card.style.setProperty('--image-shift', `${tilt * 9}px`);
+  // Bow all four edges during fast movement and flatten them as scrolling settles.
+  let previousY = scrollY;
+  let previousTime = performance.now();
+  let bend = 0;
+  const activeCards = new Set();
+  const visible = new IntersectionObserver(entries => {
+    for (const { target, isIntersecting } of entries) {
+      if (isIntersecting) activeCards.add(target);
+      else {
+        activeCards.delete(target);
+        target.style.clipPath = '';
+      }
     }
+  }, { rootMargin: '50% 0px' });
+
+  function curvedFrame(amount) {
+    const points = [];
+    for (let edge = 0; edge < 4; edge++) {
+      for (let i = 0; i < 16; i++) {
+        const t = i / 16;
+        const inset = 4 * t * (1 - t) * amount;
+        const x = [100*t, 100-inset, 100*(1-t), inset][edge];
+        const y = [inset*1.55, 100*t, 100-inset*1.55, 100*(1-t)][edge];
+        points.push(x.toFixed(3) + '% ' + y.toFixed(3) + '%');
+      }
+    }
+    return 'polygon(' + points.join(',') + ')';
+  }
+
+  function updateCards(time) {
+    cardFrame = undefined;
+    const dt = Math.max(8, Math.min(32, time - previousTime));
+    const speed = Math.abs(scrollY - previousY) / dt;
+    previousY = scrollY;
+    previousTime = time;
+    const target = Math.min(1, speed / 3.8);
+    bend += (target - bend) * (1 - Math.exp(-dt / (target > bend ? 38 : 115)));
+    if (reducedMotion.matches || bend < .006) bend = 0;
+    const frame = bend ? curvedFrame(1.45 * bend) : '';
+    for (const card of activeCards) card.style.clipPath = frame;
+    if (bend) queueCards();
   }
 
   function queueCards() {
     cardFrame ??= requestAnimationFrame(updateCards);
   }
-
   addEventListener('scroll', queueCards, { passive: true });
-  addEventListener('resize', queueCards);
   reducedMotion.addEventListener('change', queueCards);
-  list.addEventListener('pointermove', event => {
-    const card = event.target.closest('.work-card');
-    if (!card || event.pointerType !== 'mouse' || reducedMotion.matches) return;
-    const { left, top, width, height } = card.getBoundingClientRect();
-    card.style.setProperty('--pointer-yaw', `${((event.clientX - left) / width - .5) * 5}deg`);
-    card.style.setProperty('--pointer-pitch', `${((event.clientY - top) / height - .5) * -4}deg`);
-  });
-  list.addEventListener('pointerout', event => {
-    const card = event.target.closest('.work-card');
-    if (!card || card.contains(event.relatedTarget)) return;
-    card.style.removeProperty('--pointer-yaw');
-    card.style.removeProperty('--pointer-pitch');
-  });
 
   const phone = matchMedia('(max-width:740px)');
   function syncWorkTitles() {
@@ -293,6 +306,8 @@ export function renderWork(content, korean) {
   phone.addEventListener('change', syncWorkTitles);
 
   function renderCategory(category) {
+    visible.disconnect();
+    activeCards.clear();
     const frames = workFrames[category];
     buttons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.category === category)));
     list.dataset.category = category;
@@ -316,6 +331,7 @@ export function renderWork(content, korean) {
         : `<div class="work-card" id="work-${home}" role="img" data-title="${safeTitle}">${image}<span class="work-card-title" style="opacity:1;transform:none"></span></div>`;
     }).join('');
     cards = [...list.querySelectorAll('.work-card')];
+    cards.forEach(card => visible.observe(card));
     syncWorkTitles();
     list.querySelectorAll('.work-card .page-photo img').forEach(image => {
       image.addEventListener('error', () => {
