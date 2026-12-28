@@ -245,7 +245,25 @@ export function renderWork(content, korean) {
   let cardFrame;
   let cards = [];
 
-  // Keep every card rigid and ease the entire column toward native scroll.
+  // Scale each card as one plane. Read centers before writing transforms.
+  function focusCards() {
+    const focus = innerHeight * .52;
+    const peak = innerWidth <= 840 ? 1.06 : 1.09;
+    const scales = cards.map(card => {
+      if (reducedMotion.matches) return '';
+      const rect = card.getBoundingClientRect();
+      const distance = Math.abs(rect.top + rect.height / 2 - focus);
+      const radius = Math.min(innerHeight * .64, card.offsetHeight * 1.32);
+      const t = Math.min(1, distance / radius);
+      const scale = .88 + (peak - .88) * (1 + Math.cos(Math.PI * t)) / 2;
+      return 'scale(' + scale.toFixed(4) + ')';
+    });
+    cards.forEach((card, i) => {
+      if (card.style.transform !== scales[i]) card.style.transform = scales[i];
+    });
+  }
+
+  // Ease the entire column toward native scroll.
   let previousY = scrollY;
   let previousTime = 0;
   let offset = 0;
@@ -265,6 +283,7 @@ export function renderWork(content, korean) {
       offset = 0;
     }
     list.style.transform = offset ? `translateY(${offset}px)` : '';
+    focusCards();
     if (offset) queueCards();
     else previousTime = 0;
   }
@@ -272,6 +291,7 @@ export function renderWork(content, korean) {
   function queueCards() {
     cardFrame ??= requestAnimationFrame(updateCards);
   }
+  addEventListener('resize', queueCards);
   addEventListener('scroll', queueCards, { passive: true });
   reducedMotion.addEventListener('change', queueCards);
 
