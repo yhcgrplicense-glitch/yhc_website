@@ -1,4 +1,27 @@
 export const projects = {
+
+
+
+    "project-name": {
+    title: "Seoul Metropolitan Arts Troupes Autumn Concert",
+    credits: [
+      ["Date", "2020"],
+      ["Venue", "공연 장소"],
+      ["Client", "클라이언트명"],
+      ["Service", "Stage Design"]
+    ],
+    media: [
+      ["서울시예술단 가을음악회 (2024)무대 조감도 1.jpeg", 810],
+      ["서울시예술단 가을음악회 (2024)무대 조감도 3.jpeg", 810],
+    ],
+    info: [
+      ["WHAT WE DID", "작품 설명을 여기에 작성"]
+    ],
+    articleHeight: 450,
+    footerHeight: 552,
+    production: false
+  },
+  
   "songjeong-2023": {
     title: "SONGJEONG CHERRY BLOSSOM FESTIVAL",
     credits: [["Date", "2023"], ["Service", "Media Art"]],
