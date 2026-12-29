@@ -581,7 +581,9 @@ html:lang(ko) .about-page .contact-callout h2{
   .about-page .header{padding-inline:var(--about-gutter)}
   .about-page .about-title{
     position:relative;
-    padding:clamp(44px,11vh,100px) 0 calc(clamp(24px,4vh,56px) + 64px);
+    min-height:calc(100vh - var(--header-height,108px) - 32px);
+    min-height:calc(100dvh - var(--header-height,108px) - 32px);
+    padding:clamp(44px,11vh,100px) 0 calc(clamp(24px,4vh,56px) + 32px);
     justify-content:space-between;
     gap:64px;
   }
@@ -596,4 +598,12 @@ html:lang(ko) .about-page .contact-callout h2{
   .about-page .floating-top span{transition:transform .35s ease-in-out}
   .about-page .floating-top.is-down span{transform:rotate(-90deg)}
   .about-hero{scroll-margin-top:var(--header-height,108px)}
+}
+
+@keyframes about-button-float{
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(-6px)}
+}
+@media(min-width:1025px) and (prefers-reduced-motion:no-preference){
+  .about-page .floating-top.is-down{animation:about-button-float 1.9s ease-in-out infinite}
 }
