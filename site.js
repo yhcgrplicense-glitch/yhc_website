@@ -1,4 +1,4 @@
-import { galleryColumns, cardTitle, mosaic } from './gallery.js?v=work83';
+import { galleryColumns, cardTitle, mosaic, photoLanes } from './gallery.js?v=work84';
 import { projects } from './projects.js?v=work83';
 import { renderAbout, renderWork, renderProject, works } from './pages.js?v=work83';
 
@@ -261,6 +261,8 @@ if (document.body.classList.contains('home-page')) {
   const remaining = [];
   galleryColumns(works.filter(work => ![316, 318, 322].includes(work.home))).forEach((column, columnIndex) => {
     const lane = document.createElement('div');
+    const [right, boxes] = photoLanes[columnIndex];
+    lane.style.setProperty('--edge', right);
     lane.className = 'gallery-column';
     lane.style.setProperty('--offset', `${offsets[columnIndex] / 14.4}vw`);
     column.forEach(([id, file, height, rawLabel, projectId, photoId, zoom, size], row) => {
@@ -294,7 +296,11 @@ if (document.body.classList.contains('home-page')) {
         image.addEventListener('load', sizeCard, { once: true });
         if (image.complete) sizeCard();
       }
-      if (id < 200) lane.append(card);
+      if (id < 200) {
+        const [y, w, h] = boxes[lane.childElementCount];
+        card.style.cssText += `--fy:${y};--fw:${w};--fh:${h}`;
+        lane.append(card);
+      }
       else if (!featured.has(projectId)) remaining.push(card);
       else return;
       cards.push(card);
@@ -315,6 +321,8 @@ if (document.body.classList.contains('home-page')) {
     card.href = './project.html?id=' + projectId + '&from=home' + languageQuery;
     card.setAttribute('aria-label', cardTitle((initialKorean && project.titleKo || project.title).replaceAll('\n', ' ')));
     card.style.cssText = `--x:${x/1388*100}%;--y:${y/2308*100}%;--w:${w/1388*100}%;--h:${h/2308*100}%;aspect-ratio:${w}/${h}`;
+    card.dataset.photo = number;
+    card.style.zIndex = number + 1;
     const media = document.createElement('span');
     media.className = 'card-media';
     const img = new Image();
@@ -356,6 +364,8 @@ if (document.body.classList.contains('home-page')) {
   function arrangeGallery() {
     const compact = compactGallery.matches;
     distributeTail(compact);
+    // Slot 24 is completely covered by 25 on desktop. The same work links from 2.
+    composition.querySelector('[data-photo="24"]').hidden = !compact;
     lanes.slice(2).forEach(lane => { lane.hidden = compact; });
     if (!compact) {
       lanes.forEach((lane, i) => lane.append(...originalCards[i]));
@@ -379,6 +389,11 @@ if (document.body.classList.contains('home-page')) {
   let geometry;
 
   function measure() {
+    if (!compactGallery.matches) {
+      const current = gallery.getBoundingClientRect().top + scrollY;
+      const base = current - parseFloat(getComputedStyle(gallery).marginTop);
+      gallery.style.marginTop = (gallery.clientWidth * 465 / 1440 - base) + 'px';
+    } else gallery.style.removeProperty('margin-top');
     const heading = intro.getBoundingClientRect();
     const top = parseFloat(getComputedStyle(intro.closest('.intro')).top) + intro.offsetTop;
     const scale = Math.min(1.25, Math.max(.5, innerWidth / 1280));
@@ -418,5 +433,6 @@ if (document.body.classList.contains('home-page')) {
   }, { passive: true });
   addEventListener('resize', measure);
   reducedMotion.addEventListener('change', measure);
+  document.fonts.ready.then(measure);
   measure();
 }
