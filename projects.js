@@ -11,7 +11,7 @@ export const projects = {
   "shinmyeong-gwangju": {
     title: "SHINMYEONG — GWANGJU DESIGN BIENNALE",
     credits: [["Date", "2021"], ["Service", "Spatial Design"]],
-    media: [["yhc-shinmyeong-gwangju-01.jpg", 1080], ["yhc-shinmyeong-gwangju-02.jpg", 845]],
+    media: [["yhc-shinmyeong-gwangju-02.jpg", 845], ["yhc-shinmyeong-gwangju-01.jpg", 1080]],
     info: [["PROJECT DESCRIPTION", "내용 추가 예정"]],
     articleHeight: 450,
     footerHeight: 552,
@@ -20,7 +20,7 @@ export const projects = {
   "shinmyeong-mugamseoda": {
     title: "SHINMYEONG: MUGAMSEODA",
     credits: [["Date", "2021"], ["Service", "Spatial & Pavilion Design"]],
-    media: [["yhc-mugamseoda-01.jpg", 1080], ["yhc-mugamseoda-02.jpg", 810], ["yhc-mugamseoda-03.jpg", 959], ["yhc-mugamseoda-04.jpg", 810], ["yhc-mugamseoda-05.jpg", 810]],
+    media: [["yhc-mugamseoda-02.jpg", 810], ["yhc-mugamseoda-01.jpg", 1080], ["yhc-mugamseoda-03.jpg", 959], ["yhc-mugamseoda-04.jpg", 810], ["yhc-mugamseoda-05.jpg", 810]],
     info: [["PROJECT DESCRIPTION", "내용 추가 예정"]],
     articleHeight: 450,
     footerHeight: 552,
@@ -29,12 +29,10 @@ export const projects = {
 
 
 
-    "project-name": {
+  "seoul-autumn-concert": {
     title: "Seoul Metropolitan Arts Troupes Autumn Concert",
     credits: [
-      ["Date", "2020"],
-      ["Venue", "공연 장소"],
-      ["Client", "클라이언트명"],
+      ["Date", "2024"],
       ["Service", "Stage Design"]
     ],
     media: [
@@ -42,7 +40,7 @@ export const projects = {
       ["서울시예술단 가을음악회 (2024)무대 조감도 3.jpeg", 810],
     ],
     info: [
-      ["WHAT WE DID", "작품 설명을 여기에 작성"]
+      ["PROJECT DESCRIPTION", "내용 추가 예정"]
     ],
     articleHeight: 450,
     footerHeight: 552,
@@ -117,15 +115,6 @@ export const projects = {
     credits: [["Date", "2021"], ["Venue", "Online"], ["Service", "Media Art"]],
     media: [["yhc-register-01.jpg", 756], ["yhc-register-02.jpg", 756], ["yhc-register-03.jpg", 756], ["yhc-register-04.jpg", 756], ["yhc-register-05.jpg", 810], ["yhc-register-06.jpg", 873], ["ex-register-1.webp", 1309]],
     info: [["PROJECT DESCRIPTION", "관객의 심박 데이터를 소리와 빛의 입자로 변환합니다. 심장 박동에 따라 입자의 움직임과 소리의 리듬이 달라집니다."]],
-    articleHeight: 450,
-    footerHeight: 552,
-    production: false
-  },
-  "ss-silk-road": {
-    title: "SS SILK ROAD",
-    credits: [["Date", "2021"], ["Venue", "성수나눔공유센터"], ["Service", "Media Art"]],
-    media: [["ex-ss-silk-road-1.webp", 960], ["ex-ss-silk-road-2.webp", 2160]],
-    info: [["PROJECT DESCRIPTION", "성수나눔공유센터 외벽에 영상을 투사했습니다. 건물의 창과 외벽이 하나의 화면이 되는 프로젝션 매핑 작품입니다."]],
     articleHeight: 450,
     footerHeight: 552,
     production: false
@@ -253,7 +242,7 @@ export const projects = {
   "silk-road": {
     title: "ASIA CULTURE MAP\nSILK ROAD – THE ROAD OF HAECHO",
     credits: [["Client", "GIST (Gwangju Institute of Science and Technology)"], ["Director", "YunHyuk Chang"], ["D.O.P", "Yoonho Jang"], ["Camera Assistant", "Sam Hong"], ["Title/VFX", "YunHyuk Chang"], ["Edit", "Yoonho Jang"]],
-    media: [["silk-road-1.jpg", 813], ["silk-road-2.jpg", 806], ["silk-road-3.jpg", 806], ["silk-road-4.jpg", 806], ["silk-road-5.jpg", 806]],
+    media: [["silk-road-1.jpg", 813], ["haecho-hd-02.jpg", 805], ["silk-road-3.jpg", 806], ["haecho-hd-01.jpg", 801], ["silk-road-5.jpg", 806]],
     info: [],
     articleHeight: 649,
     footerHeight: 597,
@@ -261,9 +250,10 @@ export const projects = {
   },
   "seongsu": {
     title: "SEONGSU URBAN REGENERATION\nMEDIA ART FESTIVAL\n〈SEONGSU SILK ROAD〉",
-    credits: [["Client", "Seongdong-gu Office, Seongsu Urban Regeneration Support Center, Seongsusien co-operative"], ["Director", "YunHyuk Chang"], ["D.O.P", "Yoonho Jang"], ["Camera Assistant", "Hong Sam, Yongtaek Shin"], ["Edit", "Yoonho Jang"], ["Color Grading", "Sooyeon Jo"]],
-    media: [["seongsu-1.jpg", 813], ["seongsu-2.jpg", 806]],
-    info: [],
+    titleKo: "성수 도시재생 미디어아트 페스티벌\n〈성수 실크로드〉",
+    credits: [["Date", "2021"], ["Venue", "성수나눔공유센터"], ["Service", "Media Art"], ["Client", "Seongdong-gu Office, Seongsu Urban Regeneration Support Center, Seongsusien co-operative"], ["Director", "YunHyuk Chang"], ["D.O.P", "Yoonho Jang"], ["Camera Assistant", "Hong Sam, Yongtaek Shin"], ["Edit", "Yoonho Jang"], ["Color Grading", "Sooyeon Jo"]],
+    media: [["seongsu-facade-01.jpg", 960], ["seongsu-facade-02.jpg", 960], ["seongsu-facade-03.jpg", 791], ["seongsu-site-01.jpg", 1920], ["seongsu-site-02.jpg", 2560], ["seongsu-site-03.jpg", 1920], ["seongsu-site-04.jpg", 1920], ["seongsu-site-05.jpg", 2160], ["seongsu-facade-04.jpg", 810], ["seongsu-facade-05.jpg", 810], ["seongsu-2.jpg", 800], ["ex-ss-silk-road-2.webp", 2160]],
+    info: [["PROJECT DESCRIPTION", "성수나눔공유센터 외벽에 영상을 투사했습니다. 건물의 창과 외벽이 하나의 화면이 되는 프로젝션 매핑 작품입니다."]],
     articleHeight: 715,
     footerHeight: 597,
     production: true
