@@ -85,6 +85,11 @@ const omittedAdditions = new Set([
 ]);
 // Reserve space before lazy images load, using the source pixel dimensions.
 const homeImageSizes = {
+  "yhc-ergo-05.jpg": [1895, 977],
+  "yhc-register-01.jpg": [1920, 1008],
+  "yhc-gungchon-02.png": [1021, 668],
+  "yhc-shinmyeong-gwangju-01.jpg": [668, 501],
+  "yhc-mugamseoda-01.jpg": [4032, 3024],
   "songjeong-2023-06.jpg": [1280, 720],
   "garden-of-dance-2021-02.jpg": [1920, 1200],
   "sonyeon-sonyeo-baekseo-02.jpg": [5210, 1080],

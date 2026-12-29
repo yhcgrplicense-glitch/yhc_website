@@ -1,4 +1,31 @@
 export const projects = {
+  "gungchon-bridge": {
+    title: "GUNGCHON BRIDGE MEDIA ART",
+    credits: [["Date", "2023"], ["Service", "Media Art"]],
+    media: [["yhc-gungchon-02.png", 942], ["yhc-gungchon-01.png", 942]],
+    info: [["PROJECT DESCRIPTION", "내용 추가 예정"]],
+    articleHeight: 450,
+    footerHeight: 552,
+    production: false
+  },
+  "shinmyeong-gwangju": {
+    title: "SHINMYEONG — GWANGJU DESIGN BIENNALE",
+    credits: [["Date", "2021"], ["Service", "Spatial Design"]],
+    media: [["yhc-shinmyeong-gwangju-01.jpg", 1080], ["yhc-shinmyeong-gwangju-02.jpg", 845]],
+    info: [["PROJECT DESCRIPTION", "내용 추가 예정"]],
+    articleHeight: 450,
+    footerHeight: 552,
+    production: false
+  },
+  "shinmyeong-mugamseoda": {
+    title: "SHINMYEONG: MUGAMSEODA",
+    credits: [["Date", "2021"], ["Service", "Spatial & Pavilion Design"]],
+    media: [["yhc-mugamseoda-01.jpg", 1080], ["yhc-mugamseoda-02.jpg", 810], ["yhc-mugamseoda-03.jpg", 959], ["yhc-mugamseoda-04.jpg", 810], ["yhc-mugamseoda-05.jpg", 810]],
+    info: [["PROJECT DESCRIPTION", "내용 추가 예정"]],
+    articleHeight: 450,
+    footerHeight: 552,
+    production: false
+  },
 
 
 
@@ -52,7 +79,7 @@ export const projects = {
   "notated-human": {
     title: "THE OPERATOR #2 — NOTATED HUMAN",
     credits: [["Date", "2023–2024"], ["Venue", "서울"], ["Service", "Media Art"]],
-    media: [["ex-notated-1.webp", 934], ["ex-notated-2.webp", 932], ["ex-notated-3.webp", 1145]],
+    media: [["yhc-notated-kepco-01.jpg", 960], ["yhc-notated-kepco-02.jpg", 960], ["yhc-notated-kepco-03.jpg", 960], ["yhc-notated-kepco-04.jpg", 960], ["yhc-notated-kepco-05.jpg", 960], ["ex-notated-3.webp", 1145]],
     info: [["PROJECT DESCRIPTION", "CCTV로 포착한 관객의 움직임을 인공지능이 실시간으로 분석합니다. 관객의 행동은 데이터로 기록되고 여러 화면에 영상으로 펼쳐집니다."]],
     articleHeight: 450,
     footerHeight: 552,
@@ -70,7 +97,7 @@ export const projects = {
   "ringularity": {
     title: "DISORIENT: RINGULARITY",
     credits: [["Date", "2022"], ["Venue", "김희수아트센터"], ["Service", "Media Art"]],
-    media: [["ex-ringularity-1.webp", 1032], ["ex-ringularity-2.webp", 1364], ["ex-ringularity-4.webp", 1080]],
+    media: [["yhc-ringularity-01.jpg", 1032], ["ex-ringularity-2.webp", 1364], ["yhc-ringularity-02.jpg", 1080]],
     info: [["PROJECT DESCRIPTION", "회전하는 블랙홀의 고리 모양 특이점을 공간으로 옮긴 설치 작품입니다. 관객이 움직이면 구조물 주변에 투사된 입자와 빛의 흐름이 달라집니다."]],
     articleHeight: 450,
     footerHeight: 552,
@@ -88,7 +115,7 @@ export const projects = {
   "code-register": {
     title: "CODE: REGISTER OF IDENTITY",
     credits: [["Date", "2021"], ["Venue", "Online"], ["Service", "Media Art"]],
-    media: [["ex-register-1.webp", 1309]],
+    media: [["yhc-register-01.jpg", 756], ["yhc-register-02.jpg", 756], ["yhc-register-03.jpg", 756], ["yhc-register-04.jpg", 756], ["yhc-register-05.jpg", 810], ["yhc-register-06.jpg", 873], ["ex-register-1.webp", 1309]],
     info: [["PROJECT DESCRIPTION", "관객의 심박 데이터를 소리와 빛의 입자로 변환합니다. 심장 박동에 따라 입자의 움직임과 소리의 리듬이 달라집니다."]],
     articleHeight: 450,
     footerHeight: 552,
@@ -244,7 +271,7 @@ export const projects = {
   "ergosphere": {
     title: "EXHIBITION ARCHIVING\nDISORIENT: ERGOSPHERE",
     credits: [["Client", "Media art team SXs"], ["Director", "YunHyuk Chang"], ["D.O.P", "Yoonho Jang"], ["Camera Assistant", "Sunguk Seo"], ["Edit", "Yoonho Jang"]],
-    media: [["ergosphere-1.jpg", 813], ["ergosphere-2.jpg", 806], ["ergosphere-3.jpg", 806], ["ergosphere-4.jpg", 806], ["ex-ergosphere.webp", 1368]],
+    media: [["yhc-ergo-05.jpg", 742], ["yhc-ergo-06.jpg", 744], ["yhc-ergo-01.jpg", 810], ["yhc-ergo-02.jpg", 810], ["yhc-ergo-03.jpg", 810], ["yhc-ergo-04.jpg", 810], ["yhc-ergo-07.jpg", 700], ["ergosphere-3.jpg", 806], ["ergosphere-4.jpg", 806], ["ex-ergosphere.webp", 1368]],
     info: [],
     articleHeight: 649,
     footerHeight: 597,
