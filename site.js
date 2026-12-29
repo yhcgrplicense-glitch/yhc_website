@@ -1,6 +1,6 @@
-import { galleryColumns } from './gallery.js?v=work72';
-import { projects } from './projects.js?v=work72';
-import { renderAbout, renderWork, renderProject, works } from './pages.js?v=work72';
+import { galleryColumns } from './gallery.js?v=work73';
+import { projects } from './projects.js?v=work73';
+import { renderAbout, renderWork, renderProject, works } from './pages.js?v=work73';
 
 const email = 'yhcgrp.contact@gmail.com';
 const page = new URL(location.href);

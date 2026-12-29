@@ -1,4 +1,24 @@
 export const projects = {
+  "art-tomorrow": {
+    title: "ART OF TOMORROW — SHINMYEONG",
+    titleKo: "내일의 예술展 〈신명〉",
+    credits: [["Date", "2021"], ["Service", "Spatial Design"]],
+    media: [["art-tomorrow-06.jpg", 810], ["art-tomorrow-01.jpg", 810], ["art-tomorrow-02.jpg", 809], ["art-tomorrow-03.jpg", 811], ["art-tomorrow-04.jpg", 799], ["art-tomorrow-05.jpg", 997], ["art-tomorrow-07.jpg", 810]],
+    info: [["PROJECT DESCRIPTION", "내용 추가 예정"]],
+    articleHeight: 450,
+    footerHeight: 552,
+    production: false
+  },
+  "acc-focus": {
+    title: "ACC DESIGN FOCUS — SHINMYEONG: MUGAMSEODA",
+    titleKo: "ACC 디자인 포커스 〈신명: 무감서다〉",
+    credits: [["Date", "2021"], ["Service", "Spatial Design"]],
+    media: [["acc-focus-06.jpg", 810], ["acc-focus-01.jpg", 927], ["acc-focus-02.jpg", 1079], ["acc-focus-03.jpg", 900], ["acc-focus-04.jpg", 810], ["acc-focus-05.jpg", 810]],
+    info: [["PROJECT DESCRIPTION", "내용 추가 예정"]],
+    articleHeight: 450,
+    footerHeight: 552,
+    production: false
+  },
   "gungchon-bridge": {
     title: "UIJEONGBU GUNGCHON BRIDGE MEDIA ART",
     credits: [["Date", "2023"], ["Service", "Media Art"]],
@@ -58,6 +78,7 @@ export const projects = {
   },
   "garden-of-dance-2021": {
     title: "GARDEN OF DANCE",
+    titleKo: "춤의 정원",
     credits: [["Date", "2021"], ["Service", "Stage Visual Design"]],
     media: [["garden-of-dance-2021-02.jpg", 900], ["garden-of-dance-2021-01.jpg", 900], ["garden-of-dance-2021-03.jpg", 900], ["garden-of-dance-2021-04.jpg", 916], ["garden-of-dance-2021-05.jpg", 900]],
     info: [["PROJECT DESCRIPTION", "내용 추가 예정"]],

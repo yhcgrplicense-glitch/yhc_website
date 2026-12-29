@@ -1,5 +1,5 @@
-import { columns } from './gallery.js?v=work72';
-import { projects } from './projects.js?v=work72';
+import { columns } from './gallery.js?v=work73';
+import { projects } from './projects.js?v=work73';
 import { clientLogos } from './about-logos.js';
 
 function photo(file, height, crop = [], eager = false) {
@@ -188,7 +188,7 @@ export const works = [
   { home: 220, ko: '2021 미디어아트 체험관 <루카치키> 프로그래밍', en: '2021 <Lukachiki> Media Art Experience — Programming', categories: ['spatial', 'media'] },
   { home: 221, ko: '2021 <콘텐츠임팩트> Ergo-sphere 연출·디자인', en: '2021 <Content Impact> — Ergo-sphere Direction & Design', project: 'ergosphere', file: 'yhc-ergo-06.jpg', categories: ['spatial', 'media'] },
   { home: 222, ko: '2021 <Code: Register of Identity> 총괄', en: '2021 <Code: Register of Identity> — Direction', project: 'code-register', file: 'yhc-register-01.jpg', categories: ['spatial', 'media'] },
-  { home: 223, ko: '2021 무용극 <춤의 정원> 무대영상디자인', en: '2021 <Garden of Dance> — Stage Visual Design', project: 'garden-of-dance-2021', file: 'garden-of-dance-2021-02.jpg', categories: ['spatial', 'production'] },
+  { home: 223, ko: '2021 무용극 <춤의 정원> 무대영상디자인', en: '2021 <Garden of Dance> — Stage Visual Design', project: 'garden-of-dance-2021', file: 'garden-of-dance-2021-02.jpg', categories: ['spatial', 'production', 'contribution'] },
   { home: 224, ko: '2021 낭독극 <청소의 원리> 공간디자인', en: '2021 <The Principle of Cleaning> — Spatial Design', categories: ['spatial'] },
   { home: 225, ko: '2021 연극 <청소의 원리> 무대·무대영상디자인', en: '2021 <The Principle of Cleaning> — Stage & Visual Design', categories: ['spatial', 'production'] },
   { home: 226, ko: '2020 연극 <연애차사> 무대연출', en: '2020 <Love Messenger> — Stage Direction', categories: ['spatial'] },
@@ -200,13 +200,12 @@ export const works = [
   { home: 232, ko: '2024 The Operator 시리즈 2 — 서울라이티움', en: '2024 The Operator Series 2 — Seoul Lightium', project: 'notated-human', file: 'ex-notated-3.webp', categories: ['contribution'] },
   { home: 233, ko: '2026 방랑자 (공연)', en: '2026 Bangrangja (Performance)', categories: ['contribution'] },
   { home: 234, ko: '2025 소년소녀백서 (공연)', en: '2025 Sonyeon Sonyeo Baekseo (Performance)', project: 'sonyeon-sonyeo-baekseo', file: 'sonyeon-sonyeo-baekseo-02.jpg', categories: ['contribution'] },
-  { home: 235, ko: '2024 춤의 정원 (공연)', en: '2024 Garden of Dance (Performance)', categories: ['contribution'] },
   { home: 238, ko: '2022 A-maze-ing', en: '2022 A-maze-ing', categories: ['contribution'] },
   { home: 239, ko: '2022 뮤지컬 <유진과 유진> 무대디자인', en: '2022 Musical <Eugene & Eugene> — Stage Design', categories: ['contribution'] },
   { home: 240, ko: '2021 <신명: 무감서다> 공간·파빌리온 디자인', en: '2021 <Shinmyeong: Mugamseoda> — Spatial & Pavilion Design', project: 'shinmyeong-mugamseoda', file: 'yhc-mugamseoda-02.jpg', categories: ['contribution'] },
   { home: 241, ko: '2021 광주 디자인 비엔날레 신명 공간기획·디자인', en: '2021 Gwangju Design Biennale — Shinmyeong Spatial Design', project: 'shinmyeong-gwangju', file: 'yhc-shinmyeong-gwangju-02.jpg', categories: ['contribution'] },
-  { home: 242, ko: '2021 ACC 디자인 포커스 공간 디자인', en: '2021 ACC Design Focus — Spatial Design', categories: ['contribution'] },
-  { home: 243, ko: '2021 <내일의예술로> 신명 공간기획·디자인', en: '2021 <Art of Tomorrow> — Shinmyeong Spatial Design', categories: ['contribution'] },
+  { home: 242, ko: '2021 ACC 디자인 포커스 〈신명: 무감서다〉 공간 디자인', en: '2021 ACC Design Focus — Shinmyeong: Mugamseoda — Spatial Design', project: 'acc-focus', file: 'acc-focus-06.jpg', categories: ['contribution'] },
+  { home: 243, ko: '2021 내일의 예술展 〈신명〉 공간 디자인', en: '2021 Art of Tomorrow — Shinmyeong — Spatial Design', project: 'art-tomorrow', file: 'art-tomorrow-06.jpg', categories: ['contribution'] },
   { home: 244, ko: '2021 뮤지컬 <유진과 유진> 무대디자인', en: '2021 Musical <Eugene & Eugene> — Stage Design', categories: ['contribution'] },
   { home: 245, ko: '2021 뮤지컬 <술루우수우> 무대디자인', en: '2021 Musical <Sulluusu> — Stage Design', categories: ['contribution'] },
   { home: 246, ko: '2021 서울대학교병원 멀티-시네마월', en: '2021 Seoul National University Hospital Multi-Cinema Wall', categories: ['media', 'production'] },

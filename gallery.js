@@ -74,7 +74,6 @@ export const columns = [
     [232, null, 245, "2024 The Operator Series 2 — Seoul Lightium", "contribution"],
     [233, null, 245, "2026 Bangrangja — Performance", "contribution"],
     [234, null, 245, "2025 Sonyeon Sonyeo Baekseo — Performance", "contribution"],
-    [235, null, 245, "2024 Garden of Dance — Performance", "contribution"],
   ]
 ];
 
@@ -85,6 +84,8 @@ const omittedAdditions = new Set([
 ]);
 // Reserve space before lazy images load, using the source pixel dimensions.
 const homeImageSizes = {
+  "art-tomorrow-06.jpg": [1920, 1080],
+  "acc-focus-06.jpg": [1280, 720],
   "서울시예술단 가을음악회 (2024)무대 조감도 1.jpeg": [3000, 1687],
   "yhc-ergo-05.jpg": [1895, 977],
   "yhc-register-01.jpg": [1920, 1008],
