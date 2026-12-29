@@ -449,7 +449,8 @@ html:lang(ko) .contact-callout h2{letter-spacing:.01em}
   .phone-only{display:block}
   .about-page .header{height:64px;min-height:64px;padding-inline:20px}
   .about-page .brand img{max-width:113px}
-  .about-content{display:flex;flex-direction:column;width:100%;padding-top:0}
+  .about-content{display:flex;flex-direction:column;width:100%;padding-top:clamp(12px,9vw,46px)}
+  .about-content>.about-hero{order:-1}
   .about-title{padding:20px 6% 0}
   .about-title h1{font-size:clamp(25px,7.5vw,34px);line-height:1;letter-spacing:-.03em;font-weight:500;margin:0 0 12px}
   .work-page .work-filters [data-category="spatial"]{--category-color:#e8f792}
@@ -516,16 +517,15 @@ html:lang(ko) .contact-callout h2{letter-spacing:.01em}
 .about-page .about-title p:lang(en){
   font-family:"Space Grotesk","Pretendard Variable",sans-serif;
 }
-.about-page .about-title{
-  min-height:calc(100vh - var(--header-height, 108px));
-  min-height:calc(100dvh - var(--header-height, 108px));
-  display:flex;
-  flex-direction:column;
-  justify-content:flex-end;
-  padding-block:clamp(24px,5vh,60px) max(12svh,80px);
-}
-@media(max-width:740px){
-  .about-page .about-title{padding-bottom:max(16svh,112px)}
+@media(min-width:741px){
+  .about-page .about-title{
+    min-height:calc(100vh - var(--header-height, 108px));
+    min-height:calc(100dvh - var(--header-height, 108px));
+    display:flex;
+    flex-direction:column;
+    justify-content:flex-end;
+    padding-block:clamp(24px,5vh,60px) max(12svh,80px);
+  }
 }
 /* Keep Korean copy and punctuation together in the same face. */
 .about-page p[lang="ko"],
