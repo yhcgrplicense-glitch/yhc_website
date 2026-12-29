@@ -222,7 +222,27 @@ export const works = [
 ];
 
 const year = work => Number(work.en.match(/^20\d{2}\b/)?.[0]) || 0;
-const workFrames = { all: [...works].sort((a, b) => year(b) - year(a)) };
+// Work only. Set enabled to false to restore a group's individual cards.
+// Keep original entries intact for the homepage and independent rollback.
+const workGroups = {
+  'four-seasons': { enabled: true, primary: 249, en: '2021 4 Seasons for You — Seoul National University Hospital', ko: '2021 4 Seasons for You — 서울대학교병원 멀티시네마월' },
+  'render-output': { enabled: true, primary: 207 },
+  'notated-human': { enabled: true, primary: 232, en: '2024 The Operator Series 2 — Notated Human', ko: '2024 The Operator 시리즈 2 — Notated Human' },
+  'ergosphere': { enabled: true, primary: 261, en: '2021 Disorient: Ergo-Sphere — Content Impact', ko: '2021 콘텐츠임팩트 — Disorient: Ergo-Sphere' },
+};
+const workAliases = new Map();
+const listing = works.filter(work => {
+  const group = workGroups[work.project];
+  if (!group?.enabled || group.primary === work.home) return true;
+  workAliases.set('work-' + work.home, 'work-' + group.primary);
+  return false;
+}).map(work => {
+  const group = workGroups[work.project];
+  if (!group?.enabled) return work;
+  const categories = works.filter(item => item.project === work.project).flatMap(item => item.categories);
+  return { ...work, en: group.en ?? work.en, ko: group.ko ?? work.ko, categories: [...new Set(categories)] };
+});
+const workFrames = { all: listing.sort((a, b) => year(b) - year(a)) };
 for (const work of workFrames.all) {
   for (const category of work.categories) (workFrames[category] ??= []).push(work);
 }
@@ -328,7 +348,8 @@ export function renderWork(content, korean) {
   const initial = new URL(location.href).searchParams.get('category');
   renderCategory(Object.hasOwn(workFrames, initial) ? initial : 'all');
   if (/^#work-\d+$/.test(location.hash)) {
-    document.getElementById(location.hash.slice(1))?.scrollIntoView({ block: 'center', behavior: 'instant' });
+    const anchor = location.hash.slice(1);
+    document.getElementById(workAliases.get(anchor) ?? anchor)?.scrollIntoView({ block: 'center', behavior: 'instant' });
   }
   buttons.forEach(button => button.addEventListener('click', () => {
     const category = button.dataset.category;
