@@ -570,16 +570,6 @@ html:lang(ko) .about-page .contact-callout h2{
   html:lang(ko) .about-content .about-statement p{line-height:max(40px,1.25em)}
 }
 
-/* Native scrolling: only the card crossing the center line grows to full size. */
-@keyframes work-focus {
-  0%,100% { transform: scale(.97) }
-  50% { transform: scale(1) }
-}
-@supports (animation-timeline: view()) {
-  @media(prefers-reduced-motion:no-preference) {
-    .work-page .work-card {
-      animation:work-focus 1s ease-in-out both;
-      animation-timeline:view(block 50% 50%);
-    }
-  }
+@media(prefers-reduced-motion:no-preference){
+  .work-page .work-card{transform:scale(var(--work-scale,1))}
 }

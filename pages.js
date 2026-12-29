@@ -246,6 +246,49 @@ export function renderWork(content, korean) {
   const filters = content.querySelector('.work-filters');
   const buttons = [...filters.querySelectorAll('[data-category]')];
   const list = content.querySelector('.work-list');
+  const toolbar = content.querySelector('.work-toolbar');
+  const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  let frameId, lastTime, lastY = scrollY, lag = 0, shrink = 0;
+
+  function resetMotion() {
+    cancelAnimationFrame(frameId);
+    frameId = lastTime = undefined;
+    lastY = scrollY;
+    lag = shrink = 0;
+    toolbar.style.transform = list.style.transform = '';
+    list.style.removeProperty('--work-scale');
+  }
+
+  function animateWork(time) {
+    frameId = undefined;
+    const delta = scrollY - lastY;
+    lastY = scrollY;
+    if (reduceMotion.matches || Math.abs(delta) > innerHeight * .9) return resetMotion();
+    const dt = lastTime == null ? 16 : Math.max(1, time - lastTime);
+    lastTime = time;
+    // Follow the native scroll position. Small steps need less smoothing.
+    const limit = Math.min(440, innerHeight * .68);
+    const step = delta * Math.min(1, Math.abs(delta) / 85);
+    const pending = Math.max(-limit, Math.min(limit, lag + step));
+    const decay = 65 + 90 * Math.min(1, Math.abs(pending) / 60);
+    lag = pending * Math.exp(-dt / decay);
+    const speed = Math.abs(delta - step + pending - lag) / dt;
+    const target = Math.min(1, speed / 1.55);
+    shrink += (target - shrink) * (1 - Math.exp(-dt / (target > shrink ? 52 : 78)));
+    if (Math.abs(lag) < .25 && shrink < .003) return resetMotion();
+
+    // Filters travel with the list. No card exceeds its layout box.
+    toolbar.style.transform = list.style.transform = 'translateY(' + lag.toFixed(2) + 'px)';
+    list.style.setProperty('--work-scale', (1 - .04 * shrink).toFixed(5));
+    frameId = requestAnimationFrame(animateWork);
+  }
+  addEventListener('scroll', () => {
+    if (!reduceMotion.matches) frameId ??= requestAnimationFrame(animateWork);
+  }, { passive: true });
+  reduceMotion.addEventListener('change', resetMotion);
+  addEventListener('resize', resetMotion);
+  list.addEventListener('focusin', resetMotion);
+
   let cards = [];
   const phone = matchMedia('(max-width:740px)');
   function syncWorkTitles() {
@@ -259,6 +302,7 @@ export function renderWork(content, korean) {
   phone.addEventListener('change', syncWorkTitles);
 
   function renderCategory(category) {
+    resetMotion();
     const frames = workFrames[category];
     buttons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.category === category)));
     list.dataset.category = category;
