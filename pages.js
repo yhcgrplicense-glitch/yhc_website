@@ -1,5 +1,5 @@
 import { columns, cardTitle } from './gallery.js?v=work79';
-import { projects } from './projects.js?v=work79';
+import { projects } from './projects.js?v=work81';
 import { clientLogos } from './about-logos.js';
 
 function photo(file, height, crop = [], eager = false) {

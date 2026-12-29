@@ -64,7 +64,7 @@ export const projects = {
     titleKo: "청소의 원리",
     credits: [["Date", "2021"], ["Service", "Stage & Visual Design"]],
     media: [["cleaning-stage-03.jpg", 810], ["cleaning-stage-01.jpg", 831], ["cleaning-stage-02.jpg", 810], ["cleaning-stage-04.jpg", 810]],
-    info: [["PROJECT DESCRIPTION", "내용 추가 예정"]],
+    info: [["PROJECT DESCRIPTION", "2021년 12월 18일부터 19일까지 연희예술극장에서 공연한 연극 〈청소의 원리〉의 무대와 무대 영상을 장윤혁이 디자인했습니다."]],
     articleHeight: 450,
     footerHeight: 552,
     production: false
@@ -74,7 +74,7 @@ export const projects = {
     titleKo: "유진과 유진",
     credits: [["Date", "2021, 2022"], ["Service", "Stage Design"]],
     media: [["eugene-stage-02.jpg", 960], ["eugene-stage-03.jpg", 960], ["eugene-stage-04.jpg", 960], ["eugene-stage-05.jpg", 814]],
-    info: [["PROJECT DESCRIPTION", "내용 추가 예정"]],
+    info: [["PROJECT DESCRIPTION", "모범생으로 조용히 지내 온 작은유진과 공부에는 관심이 없지만 털털하고 구김살 없는 큰유진이 중학교 2학년 때 같은 반에서 만납니다. 두 유진의 이야기를 담은 뮤지컬로, 2021년 대학로 드림아트센터 3관과 2022년 대학로 자유극장 공연의 무대와 영상을 디자인했습니다."]],
     articleHeight: 450,
     footerHeight: 552,
     production: false
@@ -84,7 +84,7 @@ export const projects = {
     titleKo: "술루우수우",
     credits: [["Date", "2021"], ["Service", "Stage Design"]],
     media: [["sulluusu-stage-03.jpg", 955], ["sulluusu-stage-02.jpg", 761], ["sulluusu-stage-04.jpg", 1079], ["sulluusu-stage-01.png", 1035]],
-    info: [["PROJECT DESCRIPTION", "내용 추가 예정"]],
+    info: [["PROJECT DESCRIPTION", "2021년 7월 23일부터 25일까지 국립아시아문화전당 예술극장 극장2에서 선보인 〈술루우수우〉의 무대와 영상을 디자인했습니다."]],
     articleHeight: 450,
     footerHeight: 552,
     production: false
@@ -94,7 +94,7 @@ export const projects = {
     titleKo: "굿, 트랜스 그리고 신명",
     credits: [["Date", "2020"], ["Service", "Spatial Design"]],
     media: [["gut-trance-stage-02.jpg", 870], ["gut-trance-stage-01.jpg", 730], ["gut-trance-stage-03.jpg", 802], ["gut-trance-stage-04.jpg", 817]],
-    info: [["PROJECT DESCRIPTION", "내용 추가 예정"]],
+    info: [["PROJECT DESCRIPTION", "전통 연희인 굿의 주요 요소를 현대적으로 재해석한 공연입니다. 장윤혁이 공간 디자인을 맡았으며, 2019년 융복합무대기술 매칭지원작으로 선정돼 2020년 1월 23일 연희예술극장에서 공연했습니다."]],
     articleHeight: 450,
     footerHeight: 552,
     production: false
@@ -104,7 +104,7 @@ export const projects = {
     titleKo: "내일의 예술展 〈신명〉",
     credits: [["Date", "2021"], ["Service", "Spatial Design"]],
     media: [["art-tomorrow-06.jpg", 810], ["art-tomorrow-01.jpg", 810], ["art-tomorrow-02.jpg", 809], ["art-tomorrow-03.jpg", 811], ["art-tomorrow-04.jpg", 799], ["art-tomorrow-05.jpg", 997], ["art-tomorrow-07.jpg", 810]],
-    info: [["PROJECT DESCRIPTION", "내용 추가 예정"]],
+    info: [["PROJECT DESCRIPTION", "예술의전당 한가람디자인미술관에서 열린 내일의 예술展에서 최우수상을 받은 〈신명: 풀림과 맺음〉입니다. 전시 공간과 파빌리온을 디자인하고 LED 기술감독을 맡았습니다."]],
     articleHeight: 450,
     footerHeight: 552,
     production: false
@@ -114,7 +114,7 @@ export const projects = {
     titleKo: "ACC 디자인 포커스 〈신명: 무감서다〉",
     credits: [["Date", "2021"], ["Service", "Spatial Design"]],
     media: [["acc-focus-06.jpg", 810], ["acc-focus-01.jpg", 927], ["acc-focus-02.jpg", 1079], ["acc-focus-03.jpg", 900], ["acc-focus-04.jpg", 810], ["acc-focus-05.jpg", 810]],
-    info: [["PROJECT DESCRIPTION", "내용 추가 예정"]],
+    info: [["PROJECT DESCRIPTION", "국립아시아문화전당 문화창조원에서 선보인 〈신명: 무감서다〉의 파빌리온 디자인과 LED 기술감독을 맡았습니다."]],
     articleHeight: 450,
     footerHeight: 552,
     production: false
@@ -132,7 +132,7 @@ export const projects = {
     title: "SHINMYEONG — GWANGJU DESIGN BIENNALE",
     credits: [["Date", "2021"], ["Service", "Spatial Design"]],
     media: [["yhc-shinmyeong-gwangju-02.jpg", 845], ["yhc-shinmyeong-gwangju-01.jpg", 1080]],
-    info: [["PROJECT DESCRIPTION", "내용 추가 예정"]],
+    info: [["PROJECT DESCRIPTION", "제9회 광주디자인비엔날레 초청작 〈신명: 풀림과 맺음〉의 파빌리온 디자인과 LED 기술감독을 맡았습니다. 2021년 9월 1일부터 10월 31일까지 광주비엔날레 전시관에서 선보였습니다."]],
     articleHeight: 450,
     footerHeight: 552,
     production: false
@@ -141,7 +141,7 @@ export const projects = {
     title: "SHINMYEONG: MUGAMSEODA",
     credits: [["Date", "2021"], ["Service", "Spatial & Pavilion Design"]],
     media: [["yhc-mugamseoda-02.jpg", 810], ["yhc-mugamseoda-01.jpg", 1080], ["yhc-mugamseoda-03.jpg", 959], ["yhc-mugamseoda-04.jpg", 810], ["yhc-mugamseoda-05.jpg", 810]],
-    info: [["PROJECT DESCRIPTION", "내용 추가 예정"]],
+    info: [["PROJECT DESCRIPTION", "2021년 ARKO 예술과 기술 융합지원 선정작으로, 10월 1일부터 10일까지 뿐또블루 지하에서 선보였습니다. 전시 공간과 파빌리온을 디자인하고 LED 기술감독을 맡았습니다."]],
     articleHeight: 450,
     footerHeight: 552,
     production: false
@@ -235,7 +235,7 @@ export const projects = {
     title: "CODE: REGISTER OF IDENTITY",
     credits: [["Date", "2021"], ["Venue", "Online"], ["Service", "Media Art"]],
     media: [["yhc-register-01.jpg", 756], ["yhc-register-02.jpg", 756], ["yhc-register-03.jpg", 756], ["yhc-register-04.jpg", 756], ["yhc-register-05.jpg", 810], ["yhc-register-06.jpg", 873], ["ex-register-1.webp", 1309]],
-    info: [["PROJECT DESCRIPTION", "관객의 심박 데이터를 소리와 빛의 입자로 변환합니다. 심장 박동에 따라 입자의 움직임과 소리의 리듬이 달라집니다."]],
+    info: [["PROJECT DESCRIPTION", "관객의 심박과 QR 코드가 음악과 조명을 바꾸는 미디어아트 파빌리온입니다. 관객이 손끝에 착용한 측정기에서 맥박을 읽어 음악의 템포를 조절하고, 전자출입명부에 등록한 QR 코드의 패턴에 따라 LED 조명이 반응합니다."]],
     articleHeight: 450,
     footerHeight: 552,
     production: false
@@ -244,7 +244,7 @@ export const projects = {
     title: "4 SEASONS FOR YOU",
     credits: [["Date", "2021"], ["Venue", "서울대학교병원"], ["Service", "Media Art"]],
     media: [["ex-seasons-1.webp", 803], ["ex-seasons-2.webp", 805], ["ex-seasons-3.webp", 1788], ["ex-seasons-4.webp", 445], ["ex-seasons-5.webp", 445], ["ex-seasons-6.webp", 444], ["ex-seasons-7.webp", 447]],
-    info: [["PROJECT DESCRIPTION", "병원에서 시간을 보내는 이들이 실내에서도 계절의 변화를 느낄 수 있도록 벽면을 따라 사계절의 풍경을 펼쳤습니다."]],
+    info: [["PROJECT DESCRIPTION", "서울대학교병원 대한외래의 멀티시네마월에 사계절의 풍경을 펼쳤습니다. 병원에 오래 머무는 사람들이 잠시 쉬어 갈 수 있도록 계절마다 풍경 속에 동행을 상징하는 오브제를 배치해 위로와 희망을 담았습니다."]],
     articleHeight: 450,
     footerHeight: 552,
     production: false
@@ -262,7 +262,7 @@ export const projects = {
       ["코드네임_01_작음.jpg", 930],
       ["코드네임_02_작음.jpg", 939]
     ],
-    info: [["PROJECT DESCRIPTION", "내용 추가 예정"]],
+    info: [["PROJECT DESCRIPTION", "2020년 11월 9일 소월아트홀에서 공연한 뮤지컬 〈코드네임〉의 무대 디자인을 맡았습니다. 공연은 유튜브를 통해 중계됐습니다."]],
     articleHeight: 450,
     footerHeight: 552,
     production: false
@@ -374,7 +374,7 @@ export const projects = {
     titleKo: "성수 도시재생 미디어아트 페스티벌\n〈성수 실크로드〉",
     credits: [["Date", "2021"], ["Venue", "성수나눔공유센터"], ["Service", "Media Art"], ["Client", "Seongdong-gu Office, Seongsu Urban Regeneration Support Center, Seongsusien co-operative"], ["Director", "YunHyuk Chang"], ["D.O.P", "Yoonho Jang"], ["Camera Assistant", "Hong Sam, Yongtaek Shin"], ["Edit", "Yoonho Jang"], ["Color Grading", "Sooyeon Jo"]],
     media: [["seongsu-facade-01.jpg", 960], ["seongsu-facade-02.jpg", 960], ["seongsu-facade-03.jpg", 791], ["seongsu-site-01.jpg", 1920], ["seongsu-site-02.jpg", 2560], ["seongsu-site-03.jpg", 1920], ["seongsu-site-04.jpg", 1920], ["seongsu-site-05.jpg", 2160], ["seongsu-facade-04.jpg", 810], ["seongsu-facade-05.jpg", 810], ["seongsu-2.jpg", 800], ["ex-ss-silk-road-2.webp", 2160]],
-    info: [["PROJECT DESCRIPTION", "성수나눔공유센터 외벽에 영상을 투사했습니다. 건물의 창과 외벽이 하나의 화면이 되는 프로젝션 매핑 작품입니다."]],
+    info: [["PROJECT DESCRIPTION", "성수의 거리와 건물 외벽을 무대로, 소리에 반응하는 미디어아트와 지역의 이야기를 전하는 미디어파사드를 선보였습니다. 성수나눔공유센터의 직각으로 꺾인 외벽을 따라 장면이 이어지도록 영상을 구성했습니다."]],
     articleHeight: 715,
     footerHeight: 597,
     production: true
@@ -383,7 +383,7 @@ export const projects = {
     title: "EXHIBITION ARCHIVING\nDISORIENT: ERGOSPHERE",
     credits: [["Date", "2021"], ["Client", "Media art team SXs"], ["Director", "YunHyuk Chang"], ["D.O.P", "Yoonho Jang"], ["Camera Assistant", "Sunguk Seo"], ["Edit", "Yoonho Jang"]],
     media: [["yhc-ergo-05.jpg", 742], ["yhc-ergo-06.jpg", 744], ["yhc-ergo-01.jpg", 810], ["yhc-ergo-02.jpg", 810], ["yhc-ergo-03.jpg", 810], ["yhc-ergo-04.jpg", 810], ["yhc-ergo-07.jpg", 700], ["ergosphere-3.jpg", 806], ["ergosphere-4.jpg", 806], ["ex-ergosphere.webp", 1368]],
-    info: [],
+    info: [["PROJECT DESCRIPTION", "블랙홀 주변에 형성되는 에르고 영역을 데이터로 표현한 인터랙티브 설치 작품입니다. 관객의 위치 데이터를 파빌리온에 적용해 관객의 움직임에 따라 작품이 반응하도록 설계했습니다."]],
     articleHeight: 649,
     footerHeight: 597,
     production: true
