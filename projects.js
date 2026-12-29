@@ -1,4 +1,22 @@
 export const projects = {
+  "shallow-sea": {
+    title: "얕은 바다",
+    credits: [["Date", "2022"], ["Service", "Spatial Design"]],
+    media: [["home83-22.jpg", 960]],
+    info: [], articleHeight: 320, footerHeight: 450, production: false
+  },
+  "seongsu-bald": {
+    title: "대머리였던가 성수",
+    credits: [["Date", "2026"], ["Service", "Spatial Design"]],
+    media: [["home83-18.jpg", 870]],
+    info: [], articleHeight: 320, footerHeight: 450, production: false
+  },
+  "just-going": {
+    title: "아니 그냥 죽으려고 그래",
+    credits: [["Date", "2019"], ["Service", "Spatial Design"]],
+    media: [["home83-16.jpg", 829]],
+    info: [], articleHeight: 320, footerHeight: 450, production: false
+  },
   "render-output": {
     title: "RENDER OUTPUT",
     titleKo: "렌더아웃풋",

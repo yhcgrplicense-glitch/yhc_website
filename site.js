@@ -1,6 +1,6 @@
-import { galleryColumns, cardTitle } from './gallery.js?v=work79';
-import { projects } from './projects.js?v=work82';
-import { renderAbout, renderWork, renderProject, works } from './pages.js?v=work82';
+import { galleryColumns, cardTitle, mosaic } from './gallery.js?v=work83';
+import { projects } from './projects.js?v=work83';
+import { renderAbout, renderWork, renderProject, works } from './pages.js?v=work83';
 
 const email = 'yhcgrp.contact@gmail.com';
 const page = new URL(location.href);
@@ -257,7 +257,9 @@ if (document.body.classList.contains('home-page')) {
   const offsets = [28.5, 55, 28.5, 83.5];
   const cards = [];
   const languageQuery = initialKorean ? '&lang=ko' : '';
-  galleryColumns(works).forEach((column, columnIndex) => {
+  const featured = new Set(mosaic.map(item => item[1]));
+  const remaining = [];
+  galleryColumns(works.filter(work => ![316, 318, 322].includes(work.home))).forEach((column, columnIndex) => {
     const lane = document.createElement('div');
     lane.className = 'gallery-column';
     lane.style.setProperty('--offset', `${offsets[columnIndex] / 14.4}vw`);
@@ -292,11 +294,52 @@ if (document.body.classList.contains('home-page')) {
         image.addEventListener('load', sizeCard, { once: true });
         if (image.complete) sizeCard();
       }
-      lane.append(card);
+      if (id < 200) lane.append(card);
+      else if (!featured.has(projectId)) remaining.push(card);
+      else return;
       cards.push(card);
     });
     gallery.append(lane);
   });
+
+  const lanes = [...gallery.children];
+  const composition = document.createElement('div');
+  composition.className = 'home-mosaic';
+  const tail = document.createElement('div');
+  tail.className = 'home-tail';
+  gallery.append(composition, tail);
+  for (const [number, projectId, x, y, w, h, crop] of mosaic) {
+    const project = projects[projectId];
+    const card = document.createElement('a');
+    card.className = 'card';
+    card.href = './project.html?id=' + projectId + '&from=home' + languageQuery;
+    card.setAttribute('aria-label', cardTitle((initialKorean && project.titleKo || project.title).replaceAll('\n', ' ')));
+    card.style.cssText = `--x:${x/1388*100}%;--y:${y/2308*100}%;--w:${w/1388*100}%;--h:${h/2308*100}%;aspect-ratio:${w}/${h}`;
+    const media = document.createElement('span');
+    media.className = 'card-media';
+    const img = new Image();
+    img.alt = '';
+    img.loading = 'lazy';
+    img.decoding = 'async';
+    img.src = './assets/home83-' + String(number).padStart(2,'0') + '.jpg';
+    if (crop) {
+      const [width,height,left,top] = crop;
+      img.style.cssText = `position:absolute;width:${width}%;height:${height}%;left:${left}%;top:${top}%`;
+    }
+    media.append(img);
+    card.append(media);
+    composition.append(card);
+  }
+  const tailLanes = Array.from({length:4}, () => tail.appendChild(document.createElement('div')));
+  function distributeTail(compact) {
+    const heights = Array(compact ? 2 : 4).fill(0);
+    for (const card of remaining) {
+      const lane = heights.indexOf(Math.min(...heights));
+      tailLanes[lane].append(card);
+      const [w,h] = card.style.aspectRatio.split('/').map(Number);
+      heights[lane] += (h / w || 245/333) + .04;
+    }
+  }
 
   if ('IntersectionObserver' in window && !reducedMotion.matches) {
     const reveal = new IntersectionObserver(entries => {
@@ -308,11 +351,11 @@ if (document.body.classList.contains('home-page')) {
     cards.filter((_, index) => index % 8 > 0).forEach(card => reveal.observe(card));
   }
 
-  const lanes = [...gallery.children];
   const compactGallery = matchMedia('(max-width: 840px)');
   const originalCards = lanes.map(lane => [...lane.children]);
   function arrangeGallery() {
     const compact = compactGallery.matches;
+    distributeTail(compact);
     lanes.slice(2).forEach(lane => { lane.hidden = compact; });
     if (!compact) {
       lanes.forEach((lane, i) => lane.append(...originalCards[i]));
@@ -324,23 +367,7 @@ if (document.body.classList.contains('home-page')) {
       const photos = [...originalCards[i], ...originalCards[i + 2]];
       lane.replaceChildren(...photos.filter(card => Number(card.dataset.id) < 200));
     });
-    const heights = lanes.slice(0, 2).map(lane => {
-      const last = lane.lastElementChild;
-      return last.offsetTop + last.offsetHeight;
-    });
-    const width = lanes[0].clientWidth;
-    const gap = parseFloat(getComputedStyle(lanes[0]).rowGap);
-    for (const card of cards) {
-      if (Number(card.dataset.id) < 200) continue;
-      const i = heights[0] <= heights[1] ? 0 : 1;
-      lanes[i].append(card);
-      const [w, h] = card.style.aspectRatio
-        ? card.style.aspectRatio.split('/').map(Number)
-        : [333, Number(card.style.getPropertyValue('--height'))];
-      heights[i] += width * h / w + gap;
-    }
   }
-  if (compactGallery.matches) arrangeGallery();
   compactGallery.addEventListener('change', () => {
     arrangeGallery();
     measure();

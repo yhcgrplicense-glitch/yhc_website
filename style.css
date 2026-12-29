@@ -669,3 +669,20 @@ html:lang(ko) .about-page .contact-callout h2{
 .page-photo:has(img[src$="acc-focus-01.jpg"]) { --source-width: 766px; }
 .page-photo:has(img[src$="acc-focus-02.jpg"]) { --source-width: 563px; }
 .page-photo:has(img[src$="acc-focus-03.jpg"]) { --source-width: 746px; }
+
+/* Figma gallery composition and continuing archive */
+.home-mosaic,.home-tail{grid-column:1/-1;min-width:0}
+.home-mosaic{position:relative;aspect-ratio:1388/2308}
+.home-mosaic .card{position:absolute;left:var(--x);top:var(--y);width:var(--w);height:var(--h)}
+.home-tail{display:grid;grid-template-columns:repeat(4,1fr);gap:.5vw}
+.home-tail>div{display:flex;flex-direction:column;gap:1vw;min-width:0}
+@media(min-width:841px){
+ .home-page .gallery-column:nth-child(n+3){margin-bottom:-15vw}
+ .home-page .gallery-column>.card:nth-last-child(-n+3){flex-grow:1}
+}
+@media(max-width:840px){
+ .home-mosaic{aspect-ratio:auto;columns:2;column-gap:1.4vw}
+ .home-mosaic .card{position:relative;inset:auto;width:100%;height:auto;break-inside:avoid;margin-bottom:1.4vw}
+ .home-tail{grid-template-columns:repeat(2,1fr);gap:1.4vw}
+ .home-tail>div:empty{display:none}
+}
