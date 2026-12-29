@@ -25,9 +25,6 @@ export function renderAbout(content, korean) {
   content.innerHTML = `
     <header class="about-title"><h1>Space-based startup <br class="phone-only">&amp; media art group</h1>
       <p lang="${korean ? 'ko' : 'en'}">${korean ? 'YHC GROUP(와이에이치씨 그룹)은 공간감각을 기반으로 다양한 콘텐츠를 설계하고 문화를 디자인하고 있습니다.' : 'At YHC GROUP, our sense of space shapes the content we create and the cultural experiences we design.'}</p>
-      <a class="about-scroll" href="#about-gallery" aria-label="${korean ? '아래 사진으로 이동' : 'Scroll to the first image'}">
-        <svg width="24" height="28" viewBox="0 0 24 28" fill="none" aria-hidden="true"><path d="M12 2v23M3 16l9 9 9-9" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      </a>
     </header>
     <figure id="about-gallery" class="page-photo page-photo-fullbleed about-hero" style="--photo-height:810">
       <img src="./assets/46176a382b3c39f3.web.jpg" alt="" fetchpriority="high">

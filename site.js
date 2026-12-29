@@ -1,6 +1,6 @@
 import { galleryColumns } from './gallery.js?v=gallery36';
 import { projects } from './projects.js?v=exhibition32';
-import { renderAbout, renderWork, renderProject, works } from './pages.js?v=about53';
+import { renderAbout, renderWork, renderProject, works } from './pages.js?v=about55';
 
 const email = 'yhcgrp.contact@gmail.com';
 const page = new URL(location.href);
@@ -17,6 +17,13 @@ footer.innerHTML = `
   <a class="brand" href="./" aria-label="YHC Group home"><img src="./assets/e3988999db5d2acb.web.png" alt="YHC Group"></a>
   <p><span lang="ko">서울특별시 성동구 성수일로12길 20</span><br><a href="mailto:${email}">${email}</a> · © 2026 YHC GROUP. All rights reserved.</p>
 `;
+
+function updateArrowLabel(button, korean) {
+  const down = button.classList.contains('is-down');
+  button.setAttribute('aria-label', down
+    ? (korean ? '아래 사진으로 이동' : 'Scroll to the first image')
+    : (korean ? '맨 위로' : 'Back to top'));
+}
 
 if (!isContact) {
   footer.insertAdjacentHTML('afterend', `
@@ -44,15 +51,26 @@ if (!isContact) {
     clearFooter();
   }
 
+  const desktop = matchMedia('(min-width: 1025px)');
   function syncTopButton() {
-    topButton.hidden = scrollY <= 0;
+    const down = isAbout && desktop.matches && scrollY <= 0;
+    topButton.hidden = !down && scrollY <= 0;
+    if (down !== topButton.classList.contains('is-down')) {
+      topButton.classList.toggle('is-down', down);
+      updateArrowLabel(topButton, document.documentElement.lang === 'ko');
+    }
   }
 
   topButton.addEventListener('click', () => {
     const behavior = matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth';
+    if (topButton.classList.contains('is-down')) {
+      document.getElementById('about-gallery')?.scrollIntoView({ behavior });
+      return;
+    }
     window.scrollTo({ top: 0, behavior });
   });
   addEventListener('scroll', syncTopButton, { passive: true });
+  desktop.addEventListener('change', syncTopButton);
   addEventListener('pageshow', syncTopButton);
   syncTopButton();
 }
@@ -83,11 +101,19 @@ function setLanguageLinks(korean) {
     else url.searchParams.delete('lang');
     link.href = url;
   });
-  document.querySelector('.floating-top')?.setAttribute('aria-label', korean ? '맨 위로' : 'Back to top');
+  const arrow = document.querySelector('.floating-top');
+  if (arrow) updateArrowLabel(arrow, korean);
   if (language) {
     languageLabel.textContent = korean ? 'EN' : 'KR';
     language.setAttribute('aria-label', korean ? 'Switch to English' : '한국어로 전환');
-    if (!isContact) {
+    function updateArrowLabel(button, korean) {
+  const down = button.classList.contains('is-down');
+  button.setAttribute('aria-label', down
+    ? (korean ? '아래 사진으로 이동' : 'Scroll to the first image')
+    : (korean ? '맨 위로' : 'Back to top'));
+}
+
+if (!isContact) {
       const target = new URL(location.href);
       if (korean) {
         if (isAbout || isHome) target.searchParams.set('lang', 'en');

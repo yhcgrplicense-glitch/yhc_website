@@ -576,7 +576,6 @@ html:lang(ko) .about-page .contact-callout h2{
   .work-page .work-card{transform:scale(var(--work-scale,1))}
 }
 
-.about-scroll{display:none}
 @media(min-width:1025px){
   .about-page{--about-gutter:4vw}
   .about-page .header{padding-inline:var(--about-gutter)}
@@ -594,18 +593,7 @@ html:lang(ko) .about-page .contact-callout h2{
     text-wrap:balance;
     word-break:keep-all;
   }
-  .about-scroll{
-    position:absolute;left:50%;bottom:clamp(24px,4vh,56px);
-    transform:translateX(-50%);
-    display:grid;place-items:center;width:48px;height:48px;
-  }
+  .about-page .floating-top span{transition:transform .35s ease-in-out}
+  .about-page .floating-top.is-down span{transform:rotate(-90deg)}
   .about-hero{scroll-margin-top:var(--header-height,108px)}
-}
-
-@keyframes about-arrow-float{
-  0%,100%{transform:translateY(-4px)}
-  50%{transform:translateY(5px)}
-}
-@media(min-width:1025px) and (prefers-reduced-motion:no-preference){
-  .about-scroll svg{animation:about-arrow-float 1.9s ease-in-out infinite}
 }
