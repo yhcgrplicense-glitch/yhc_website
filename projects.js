@@ -1,4 +1,31 @@
 export const projects = {
+  "songjeong-2023": {
+    title: "SONGJEONG CHERRY BLOSSOM FESTIVAL",
+    credits: [["Date", "2023"], ["Service", "Media Art"]],
+    media: [["songjeong-2023-06.jpg", 810], ["songjeong-2023-01.jpg", 962], ["songjeong-2023-04.jpg", 1920], ["songjeong-2023-02.jpg", 2156], ["songjeong-2023-03.jpg", 2156], ["songjeong-2023-05.jpg", 810], ["songjeong-2023-07.jpg", 810]],
+    info: [["PROJECT DESCRIPTION", "내용 추가 예정"]],
+    articleHeight: 450,
+    footerHeight: 552,
+    production: false
+  },
+  "garden-of-dance-2021": {
+    title: "GARDEN OF DANCE",
+    credits: [["Date", "2021"], ["Service", "Stage Visual Design"]],
+    media: [["garden-of-dance-2021-02.jpg", 900], ["garden-of-dance-2021-01.jpg", 900], ["garden-of-dance-2021-03.jpg", 900], ["garden-of-dance-2021-04.jpg", 916], ["garden-of-dance-2021-05.jpg", 900]],
+    info: [["PROJECT DESCRIPTION", "내용 추가 예정"]],
+    articleHeight: 450,
+    footerHeight: 552,
+    production: false
+  },
+  "sonyeon-sonyeo-baekseo": {
+    title: "SONYEON SONYEO BAEKSEO",
+    credits: [["Date", "2025"], ["Service", "Stage Visual Design"]],
+    media: [["sonyeon-sonyeo-baekseo-02.jpg", 299], ["sonyeon-sonyeo-baekseo-01.jpg", 299]],
+    info: [["PROJECT DESCRIPTION", "내용 추가 예정"]],
+    articleHeight: 450,
+    footerHeight: 552,
+    production: false
+  },
   "notated-human": {
     title: "THE OPERATOR #2 — NOTATED HUMAN",
     credits: [["Date", "2023–2024"], ["Venue", "서울"], ["Service", "Media Art"]],

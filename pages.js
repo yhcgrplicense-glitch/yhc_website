@@ -1,5 +1,5 @@
-import { columns } from './gallery.js?v=code64';
-import { projects } from './projects.js?v=code64';
+import { columns } from './gallery.js?v=work69';
+import { projects } from './projects.js?v=work69';
 import { clientLogos } from './about-logos.js';
 
 function photo(file, height, crop = [], eager = false) {
@@ -164,7 +164,7 @@ export const works = [
   { home: 236, en: '2023 The Operator: prototype', project: 'the-operator', file: 'ex-prototype-1.webp', categories: ['media'] },
   { home: 58, en: '2023 Code: Exposing Identity', project: 'code-platform-l', file: 'f0c863c501c17583.png', categories: ['media'] },
   { home: 203, en: '2023 Artificial Shadow', project: 'code-gallery-sejul', file: 'work-sejul-room.jpg', categories: ['media'] },
-  { home: 204, ko: '2023 송정벚꽃축제', en: '2023 Songjeong Cherry Blossom Festival', categories: ['media'] },
+  { home: 204, ko: '2023 송정벚꽃축제', en: '2023 Songjeong Cherry Blossom Festival', project: 'songjeong-2023', file: 'songjeong-2023-06.jpg', categories: ['media'] },
   { home: 205, ko: '2023 의정부 길거리 맵핑', en: '2023 Uijeongbu Street Mapping', categories: ['media'] },
   { home: 206, ko: '2022 Disorient: Ringularity', en: '2022 Disorient: Ringularity', project: 'ringularity', file: 'ex-ringularity-1.webp', categories: ['media'] },
   { home: 54, en: '2022 Code: inherent identity', project: 'code-inherent-identity', file: 'da69777b035e7b51.png', categories: ['media'] },
@@ -189,7 +189,7 @@ export const works = [
   { home: 220, ko: '2021 미디어아트 체험관 <루카치키> 프로그래밍', en: '2021 <Lukachiki> Media Art Experience — Programming', categories: ['spatial', 'media'] },
   { home: 221, ko: '2021 <콘텐츠임팩트> Ergo-sphere 연출·디자인', en: '2021 <Content Impact> — Ergo-sphere Direction & Design', project: 'ergosphere', file: 'ex-ergosphere.webp', categories: ['spatial', 'media'] },
   { home: 222, ko: '2021 <Code: Register of Identity> 총괄', en: '2021 <Code: Register of Identity> — Direction', project: 'code-register', file: 'ex-register-1.webp', categories: ['spatial', 'media'] },
-  { home: 223, ko: '2021 무용극 <춤의 정원> 무대영상디자인', en: '2021 <Garden of Dance> — Stage Visual Design', categories: ['spatial', 'production'] },
+  { home: 223, ko: '2021 무용극 <춤의 정원> 무대영상디자인', en: '2021 <Garden of Dance> — Stage Visual Design', project: 'garden-of-dance-2021', file: 'garden-of-dance-2021-02.jpg', categories: ['spatial', 'production'] },
   { home: 224, ko: '2021 낭독극 <청소의 원리> 공간디자인', en: '2021 <The Principle of Cleaning> — Spatial Design', categories: ['spatial'] },
   { home: 225, ko: '2021 연극 <청소의 원리> 무대·무대영상디자인', en: '2021 <The Principle of Cleaning> — Stage & Visual Design', categories: ['spatial', 'production'] },
   { home: 226, ko: '2020 연극 <연애차사> 무대연출', en: '2020 <Love Messenger> — Stage Direction', categories: ['spatial'] },
@@ -200,7 +200,7 @@ export const works = [
   { home: 231, ko: '2024 The Operator 시리즈 1 — 서울라이티움', en: '2024 The Operator Series 1 — Seoul Lightium', project: 'the-operator', file: 'ex-prototype-2.webp', categories: ['contribution'] },
   { home: 232, ko: '2024 The Operator 시리즈 2 — 서울라이티움', en: '2024 The Operator Series 2 — Seoul Lightium', project: 'notated-human', file: 'ex-notated-3.webp', categories: ['contribution'] },
   { home: 233, ko: '2026 방랑자 (공연)', en: '2026 Bangrangja (Performance)', categories: ['contribution'] },
-  { home: 234, ko: '2025 소년소년백서 (공연)', en: '2025 Sonyeon Sonyeon Baekseo (Performance)', categories: ['contribution'] },
+  { home: 234, ko: '2025 소년소녀백서 (공연)', en: '2025 Sonyeon Sonyeo Baekseo (Performance)', project: 'sonyeon-sonyeo-baekseo', file: 'sonyeon-sonyeo-baekseo-02.jpg', categories: ['contribution'] },
   { home: 235, ko: '2024 춤의 정원 (공연)', en: '2024 Garden of Dance (Performance)', categories: ['contribution'] },
   { home: 238, ko: '2022 A-maze-ing', en: '2022 A-maze-ing', categories: ['contribution'] },
   { home: 239, ko: '2022 뮤지컬 <유진과 유진> 무대디자인', en: '2022 Musical <Eugene & Eugene> — Stage Design', categories: ['contribution'] },
