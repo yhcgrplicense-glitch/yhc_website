@@ -581,9 +581,9 @@ html:lang(ko) .about-page .contact-callout h2{
   .about-page .header{padding-inline:var(--about-gutter)}
   .about-page .about-title{
     position:relative;
-    min-height:calc(100vh - var(--header-height,108px) - 32px);
-    min-height:calc(100dvh - var(--header-height,108px) - 32px);
-    padding:clamp(44px,11vh,100px) 0 calc(clamp(24px,4vh,56px) + 32px);
+    min-height:calc(100vh - var(--header-height,108px) - 48px);
+    min-height:calc(100dvh - var(--header-height,108px) - 48px);
+    padding:clamp(44px,11vh,100px) 0 calc(clamp(24px,4vh,56px) + 16px);
     justify-content:space-between;
     gap:64px;
   }
@@ -595,7 +595,14 @@ html:lang(ko) .about-page .contact-callout h2{
     text-wrap:balance;
     word-break:keep-all;
   }
-  .about-page .floating-top span{transition:transform .35s ease-in-out}
+  .about-page .about-title p:lang(en){font-weight:600}
+  .about-page :is(.about-statement,.about-fields,.about-method,.contact-callout) p:lang(en){font-weight:500}
+  .about-page .floating-top{border-width:2px}
+  .about-page .floating-top span{
+    height:10px;
+    clip-path:polygon(0 50%,40% 0,40% 40%,100% 40%,100% 60%,40% 60%,40% 100%);
+    transition:transform .35s ease-in-out;
+  }
   .about-page .floating-top.is-down span{transform:rotate(-90deg)}
   .about-hero{scroll-margin-top:var(--header-height,108px)}
 }
