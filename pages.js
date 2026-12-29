@@ -1,5 +1,5 @@
-import { columns } from './gallery.js?v=work76';
-import { projects } from './projects.js?v=work76';
+import { columns } from './gallery.js?v=work77';
+import { projects } from './projects.js?v=work77';
 import { clientLogos } from './about-logos.js';
 
 function photo(file, height, crop = [], eager = false) {
@@ -171,18 +171,18 @@ export const works = [
   { home: 207, ko: '2022 렌더아웃풋', en: '2022 Render Output', categories: ['media'] },
   { home: 261, en: '2021 Disorient: Ergo-Sphere', project: 'ergosphere', file: 'yhc-ergo-05.jpg', categories: ['media', 'production'] },
   { home: 209, ko: '2024 서울시예술단 가을음악회', en: '2024 Seoul Metropolitan Arts Troupes Autumn Concert', project: 'seoul-autumn-concert', file: '서울시예술단 가을음악회 (2024)무대 조감도 1.jpeg', categories: ['production'] },
-  { home: 210, ko: '2024 프릴리베베', en: '2024 Frilly Bebe', categories: ['production'] },
+  { home: 210, ko: '2024 프릴리베베', en: '2024 Frilly Bebe', project: 'frilly-bebe', file: 'frilly-bebe-01.jpg', categories: ['production'] },
   { home: 211, ko: '2023 창3동 도시재생아카이빙', en: '2023 Chang 3-dong Urban Regeneration Archive', categories: ['production'] },
   { home: 212, ko: '2023 용산구 스마트도시 부서별 성과', en: '2023 Yongsan Smart City Department Results', categories: ['production'] },
   { home: 213, ko: '2023 의정부 스마트도시', en: '2023 Uijeongbu Smart City', categories: ['production'] },
   { home: 214, ko: '2023 개발X사경 매칭데이', en: '2023 Development × Social Economy Matching Day', categories: ['production'] },
-  { home: 215, ko: '2023 양청구 신월3동 스마트리빙랩', en: '2023 Yangcheong-gu Sinwol 3-dong Smart Living Lab', categories: ['production'] },
+  { home: 215, ko: '2023 양천구 신월3동 스마트리빙랩', en: '2023 Yangcheon-gu Sinwol 3-dong Smart Living Lab', project: 'sinwol-lab', file: 'sinwol-lab-02.jpg', categories: ['production'] },
   { home: 216, ko: '2023 충남 다회용기', en: '2023 Chungnam Reusable Containers', categories: ['production'] },
   { home: 217, ko: '2022 종로구 수어통역 사인커넥트', en: '2022 Jongno Sign Language Interpretation Sign Connect', categories: ['production'] },
   { home: 218, ko: '2021 창부애가', en: '2021 Changbu Aega', categories: ['production'] },
   { home: 252, en: '2021 정책주간지 공감', project: 'gonggam', file: 'gonggam-notext.png', zoom: 145, categories: ['production'] },
-  { home: 253, en: '2021 광주 혜초의 길', project: 'silk-road', file: 'haecho-hd-01.jpg', zoom: 118, categories: ['production'] },
-  { home: 254, en: '2021 사근동 아카이빙', project: 'sageun-documentary', file: '7a246a095fa13701.png', zoom: 145, categories: ['production'] },
+  { home: 253, ko: '2021 광주 아시아문화지도 실크로드, 혜초의 길', en: '2021 Gwangju — Silk Road: The Road of Haecho', project: 'silk-road', file: 'haecho-hd-01.jpg', zoom: 118, categories: ['production'] },
+  { home: 254, ko: '2021 사근동 도시재생 아카이빙', en: '2021 Sageun Urban Regeneration Archive', project: 'sageun-documentary', file: 'sageun-archive-03.png', categories: ['production'] },
   { home: 237, ko: '2022 <렌더아웃풋 #1>', en: '2022 <Render Output #1>', categories: ['spatial', 'media'] },
   { home: 219, ko: '2022 <공간, 기억, 사람> 무대·공간 디자인', en: '2022 <Space, Memory, People> — Stage & Spatial Design', categories: ['spatial'] },
   { home: 220, ko: '2021 미디어아트 체험관 <루카치키> 프로그래밍', en: '2021 <Lukachiki> Media Art Experience — Programming', categories: ['spatial', 'media'] },
