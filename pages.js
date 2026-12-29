@@ -1,5 +1,5 @@
 import { columns, cardTitle } from './gallery.js?v=work79';
-import { projects } from './projects.js?v=work81';
+import { projects } from './projects.js?v=work82';
 import { clientLogos } from './about-logos.js';
 
 function photo(file, height, crop = [], eager = false) {
@@ -165,7 +165,7 @@ export const works = [
   { home: 58, en: '2023 Code: Exposing Identity', project: 'code-platform-l', file: 'f0c863c501c17583.png', categories: ['media'] },
   { home: 203, en: '2023 Artificial Shadow', project: 'code-gallery-sejul', file: 'work-sejul-room.jpg', categories: ['media'] },
   { home: 204, ko: '2023 송정벚꽃축제', en: '2023 Songjeong Cherry Blossom Festival', project: 'songjeong-2023', file: 'songjeong-2023-06.jpg', categories: ['media'] },
-  { home: 205, ko: '2023 의정부 궁촌교 미디어아트', en: '2023 Uijeongbu Gungchon Bridge Media Art', project: 'gungchon-bridge', file: 'yhc-gungchon-02.png', categories: ['media'] },
+  { home: 205, ko: '2023 의정부 궁촌교 미디어아트', en: '2023 Uijeongbu Gungchon Bridge Media Art', project: 'gungchon-bridge', file: 'yhc-gungchon-02.png', cover: 'gungchon-cool.jpg', categories: ['media'] },
   { home: 206, ko: '2022 Disorient: Ringularity', en: '2022 Disorient: Ringularity', project: 'ringularity', file: 'yhc-ringularity-01.jpg', categories: ['media'] },
   { home: 54, en: '2022 Code: inherent identity', project: 'code-inherent-identity', file: 'da69777b035e7b51.png', categories: ['media'] },
   { home: 207, ko: '2022 렌더아웃풋', en: '2022 Render Output', project: 'render-output', file: 'ex79-forest-02.jpg', categories: ['media'] },

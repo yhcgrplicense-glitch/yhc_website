@@ -122,8 +122,8 @@ export const projects = {
   "gungchon-bridge": {
     title: "UIJEONGBU GUNGCHON BRIDGE MEDIA ART",
     credits: [["Date", "2023"], ["Service", "Media Art"]],
-    media: [["yhc-gungchon-02.png", 942], ["yhc-gungchon-01.png", 942]],
-    info: [["PROJECT DESCRIPTION", "내용 추가 예정"]],
+    media: [["gungchon-cool.jpg", 941], ["gungchon-warm.jpg", 941]],
+    info: [["VISUALIZATION", "기존 작품 이미지를 바탕으로 AI로 재구성한 시안입니다."]],
     articleHeight: 450,
     footerHeight: 552,
     production: false
