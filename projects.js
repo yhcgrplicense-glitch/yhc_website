@@ -62,6 +62,29 @@ export const projects = {
     footerHeight: 552,
     production: false
   },
+
+  "code-name": {
+  title: "CODE NAME",
+  credits: [
+    ["Date", "2020"],
+    ["Service", "Stage Design"]
+  ],
+  media: [
+    ["코드네임_무대사진_02.jpg", 962],
+    ["코드네임_무대사진_03.jpg", 962],
+    ["코드네임_무대사진_01.jpg", 962],
+    ["코드네임_무대사진_04.jpg", 962],
+    ["코드네임_무대사진_04.jpg", 962],
+    ["코드네임_무대사진_05.jpg", 962
+  ],
+  info: [
+    ["WHAT WE DID", "작품 설명을 작성하는 부분"]
+  ],
+  articleHeight: 450,
+  footerHeight: 552,
+  production: false
+},
+  
   "the-operator": {
     title: "THE OPERATOR #1\nPROTOTYPE",
     credits: [["Date","2023"],["Venue","한국콘텐츠진흥원, 서울"],["Service","Media Art / Installation Art"]],
