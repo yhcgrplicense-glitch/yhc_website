@@ -24,14 +24,14 @@ export function renderAbout(content, korean) {
   }).join('');
   content.innerHTML = `
     <header class="about-title"><h1>Space-based startup <br class="phone-only">&amp; media art group</h1>
-      <p lang="${korean ? 'ko' : 'en'}">${korean ? 'YHC GROUP(와이에이치씨 그룹)은 공간감각을 기반으로 다양한 콘텐츠를 설계하고 문화를 디자인하고 있습니다.' : 'At YHC GROUP, our sense of space shapes the content we create and the cultural experiences we design.'}</p>
+      <p lang="${korean ? 'ko' : 'en'}">${korean ? '<span class="about-company"><span class="inline-wordmark">YHC GROUP</span>(와이에이치씨 그룹)은</span> 공간감각을 기반으로 다양한 콘텐츠를 설계하고 문화를 디자인하고 있습니다.' : 'At <span class="inline-wordmark">YHC GROUP</span>, our sense of space shapes the content we create and the cultural experiences we design.'}</p>
     </header>
     <figure id="about-gallery" class="page-photo page-photo-fullbleed about-hero" style="--photo-height:810">
       <img src="./assets/46176a382b3c39f3.web.jpg" alt="" fetchpriority="high">
       <img class="about-hero-alternate" src="./about-m01.png" alt="" decoding="async">
     </figure>
     <div class="about-statement">
-      <p>${korean ? '<span class="about-line"><strong>예술과 기술을 연결하고</strong> </span><span class="about-line">공간의 가능성을 확장하는 </span><span class="about-line"><strong>새로운 문화 경험</strong>을 만듭니다.</span>' : 'YHC GROUP designs <strong>cultural experiences</strong> and <strong>media content</strong> grounded in a <strong>unique sense of space.</strong>'}</p>
+      <p>${korean ? '<span class="about-line"><strong>예술과 기술을 연결하고</strong> </span><span class="about-line">공간의 가능성을 확장하는 </span><span class="about-line"><strong>새로운 문화 경험</strong>을 만듭니다.</span>' : '<span class="inline-wordmark">YHC GROUP</span> designs <strong>cultural experiences</strong> and <strong>media content</strong> grounded in a <strong>unique sense of space.</strong>'}</p>
       <ul aria-label="Disciplines"><li>Media art</li><li>Production</li><li>Spatial design</li><li>Visual</li><li>Motion</li><li>Architecture</li></ul>
     </div>
     ${fullBleedPhoto('15bc10f1c9611e22.web.jpg', 738, [], true)}

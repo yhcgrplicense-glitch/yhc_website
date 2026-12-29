@@ -548,9 +548,29 @@ html:lang(ko) .about-page .contact-callout h2{
 }
 
 .about-title h1 br{display:block}
+.inline-wordmark{
+  display:inline-block;
+  height:.72em;
+  aspect-ratio:680/76;
+  vertical-align:-.01em;
+  overflow:hidden;
+  white-space:nowrap;
+  background:currentColor;
+  mask:url('./assets/e3988999db5d2acb.web.png') center/contain no-repeat;
+  text-indent:100%;
+}
+.about-company{display:inline-block}
+.about-title p:lang(ko) .inline-wordmark{height:.74em}
+@media(min-width:1025px){
+  .about-title p:lang(ko){width:min(100%,570px)}
+}
+.footer .inline-wordmark{height:.69em}
+.about-content .about-statement ul,
 .about-content :is(.about-fields,.about-method) h2{
   font-family:"Zalando Sans Expanded","Pretendard Variable",sans-serif;
   font-weight:600;
+}
+.about-content :is(.about-fields,.about-method) h2{
   font-size:clamp(14px,1.22vw,18px);
   line-height:1.2;
   letter-spacing:-.02em;
