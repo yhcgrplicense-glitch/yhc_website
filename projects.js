@@ -43,7 +43,7 @@ export const projects = {
     title: "EUGENE & EUGENE",
     titleKo: "유진과 유진",
     credits: [["Date", "2021, 2022"], ["Service", "Stage Design"]],
-    media: [["eugene-stage-02.jpg", 960], ["eugene-stage-03.jpg", 960], ["eugene-stage-04.jpg", 960], ["eugene-stage-05.jpg", 814], ["eugene-stage-01.jpg", 1018]],
+    media: [["eugene-stage-02.jpg", 960], ["eugene-stage-03.jpg", 960], ["eugene-stage-04.jpg", 960], ["eugene-stage-05.jpg", 814]],
     info: [["PROJECT DESCRIPTION", "내용 추가 예정"]],
     articleHeight: 450,
     footerHeight: 552,
