@@ -1,5 +1,5 @@
-import { columns, cardTitle } from './gallery.js?v=work78';
-import { projects } from './projects.js?v=work78';
+import { columns, cardTitle } from './gallery.js?v=work79';
+import { projects } from './projects.js?v=work79';
 import { clientLogos } from './about-logos.js';
 
 function photo(file, height, crop = [], eager = false) {
@@ -168,7 +168,7 @@ export const works = [
   { home: 205, ko: '2023 의정부 궁촌교 미디어아트', en: '2023 Uijeongbu Gungchon Bridge Media Art', project: 'gungchon-bridge', file: 'yhc-gungchon-02.png', categories: ['media'] },
   { home: 206, ko: '2022 Disorient: Ringularity', en: '2022 Disorient: Ringularity', project: 'ringularity', file: 'yhc-ringularity-01.jpg', categories: ['media'] },
   { home: 54, en: '2022 Code: inherent identity', project: 'code-inherent-identity', file: 'da69777b035e7b51.png', categories: ['media'] },
-  { home: 207, ko: '2022 렌더아웃풋', en: '2022 Render Output', categories: ['media'] },
+  { home: 207, ko: '2022 렌더아웃풋', en: '2022 Render Output', project: 'render-output', file: 'ex79-forest-02.jpg', categories: ['media'] },
   { home: 261, en: '2021 Disorient: Ergo-Sphere', project: 'ergosphere', file: 'yhc-ergo-05.jpg', categories: ['media', 'production'] },
   { home: 209, ko: '2024 서울시예술단 가을음악회', en: '2024 Seoul Metropolitan Arts Troupes Autumn Concert', project: 'seoul-autumn-concert', file: '서울시예술단 가을음악회 (2024)무대 조감도 1.jpeg', categories: ['production', 'spatial'] },
   { home: 210, ko: '2024 프릴리베베', en: '2024 Frilly Bebe', project: 'frilly-bebe', file: 'frilly-bebe-01.jpg', categories: ['production'] },
@@ -183,9 +183,9 @@ export const works = [
   { home: 252, ko: '2021 정책주간지 공감', en: '2021 Gonggam Weekly Policy Magazine', project: 'gonggam', file: 'gonggam-notext.png', zoom: 145, cover: 'gonggam-1.jpg', categories: ['production'] },
   { home: 253, ko: '2021 광주 아시아문화지도 실크로드, 혜초의 길', en: '2021 Gwangju — Silk Road: The Road of Haecho', project: 'silk-road', file: 'haecho-hd-01.jpg', zoom: 118, categories: ['production'] },
   { home: 254, ko: '2021 사근동 도시재생 아카이빙', en: '2021 Sageun Urban Regeneration Archive', project: 'sageun-documentary', file: 'sageun-archive-03.png', categories: ['production'] },
-  { home: 237, ko: '2022 <렌더아웃풋 #1>', en: '2022 <Render Output #1>', categories: ['spatial', 'media'] },
+  { home: 237, ko: '2022 <렌더아웃풋 #1>', en: '2022 <Render Output #1>', project: 'render-output', file: 'ex79-forest-01.jpg', categories: ['spatial', 'media'] },
   { home: 219, ko: '2022 <공간, 기억, 사람> 무대·공간 디자인', en: '2022 <Space, Memory, People> — Stage & Spatial Design', categories: ['spatial'] },
-  { home: 220, ko: '2021 미디어아트 체험관 <루카치키> 프로그래밍', en: '2021 <Lukachiki> Media Art Experience — Programming', categories: ['spatial', 'media'] },
+  { home: 220, ko: '2021 미디어아트 체험관 <루카치키> 프로그래밍', en: '2021 <Lukachiki> Media Art Experience — Programming', project: 'lukachiki', file: 'ex79-lukachiki-01.jpg', categories: ['spatial', 'media'] },
   { home: 221, ko: '2021 <콘텐츠임팩트> Ergo-sphere 연출·디자인', en: '2021 <Content Impact> — Ergo-sphere Direction & Design', project: 'ergosphere', file: 'yhc-ergo-06.jpg', categories: ['spatial', 'media'] },
   { home: 222, ko: '2021 <Code: Register of Identity> 총괄', en: '2021 <Code: Register of Identity> — Direction', project: 'code-register', file: 'yhc-register-01.jpg', categories: ['spatial', 'media'] },
   { home: 223, ko: '2021 무용극 <춤의 정원> 무대영상디자인', en: '2021 <Garden of Dance> — Stage Visual Design', project: 'garden-of-dance-2021', file: 'garden-of-dance-2021-02.jpg', categories: ['contribution'] },
@@ -195,7 +195,7 @@ export const works = [
   { home: 228, ko: '2017 한양대학교 예술극장 리모델링 디자인 총괄', en: '2017 Hanyang University Arts Theater — Renovation Design', categories: ['spatial'] },
   { home: 229, ko: '2023 The Operator: Notated Human — 한전아트센터', en: '2023 The Operator: Notated Human — KEPCO Art Center', project: 'notated-human', file: 'yhc-notated-kepco-01.jpg', cover: 'yhc-notated-kepco-03.jpg', categories: ['contribution'] },
   { home: 230, ko: '2024 한국콘텐츠진흥원', en: '2024 Korea Creative Content Agency', categories: ['contribution'] },
-  { home: 231, ko: '2024 The Operator 시리즈 1 — 서울라이티움', en: '2024 The Operator Series 1 — Seoul Lightium', project: 'the-operator', file: projects['the-operator'].media[0][0], crop: projects['the-operator'].media[0].slice(2), categories: ['contribution'] },
+  { home: 231, ko: '2024 The Operator 시리즈 1 — 서울라이티움', en: '2024 The Operator Series 1 — Seoul Lightium', project: 'operator-lightium-one', file: 'ex79-lightium-one-02.jpg', categories: ['contribution'] },
   { home: 232, ko: '2024 The Operator 시리즈 2 — 서울라이티움', en: '2024 The Operator Series 2 — Seoul Lightium', project: 'notated-human', file: 'ex-notated-3.webp', cover: 'notated-lightium-01.jpg', categories: ['contribution'] },
   { home: 233, ko: '2026 방랑자 (공연)', en: '2026 Bangrangja (Performance)', categories: ['contribution'] },
   { home: 234, ko: '2025 소년소녀백서 (공연)', en: '2025 Sonyeon Sonyeo Baekseo (Performance)', project: 'sonyeon-sonyeo-baekseo', file: 'sonyeon-sonyeo-baekseo-02.jpg', categories: ['contribution', 'spatial'] },
@@ -207,7 +207,7 @@ export const works = [
   { home: 243, ko: '2021 내일의 예술展 〈신명〉 공간 디자인', en: '2021 Art of Tomorrow — Shinmyeong — Spatial Design', project: 'art-tomorrow', file: 'art-tomorrow-06.jpg', categories: ['spatial'] },
   { home: 244, ko: '2021 뮤지컬 <유진과 유진> 무대디자인', en: '2021 Musical <Eugene & Eugene> — Stage Design', project: 'eugene', file: 'eugene-stage-05.jpg', categories: ['spatial'] },
   { home: 245, ko: '2021 뮤지컬 <술루우수우> 무대디자인', en: '2021 Musical <Sulluusu> — Stage Design', project: 'sulluusu', file: 'sulluusu-stage-03.jpg', categories: ['spatial'] },
-  { home: 246, ko: '2021 서울대학교병원 멀티-시네마월', en: '2021 Seoul National University Hospital Multi-Cinema Wall', categories: ['media', 'production'] },
+  { home: 246, ko: '2021 서울대학교병원 멀티-시네마월', en: '2021 Seoul National University Hospital Multi-Cinema Wall', project: 'four-seasons', file: 'ex-seasons-1.webp', categories: ['media', 'production'] },
   { home: 247, ko: '2020 다원예술 <굿, 트랜스 그리고 신명> 공간디자인', en: '2020 <Gut, Trance and Shinmyeong> — Spatial Design', project: 'gut-trance', file: 'gut-trance-stage-02.jpg', categories: ['spatial'] },
   { home: 248, ko: '2019 대구연경지구 통합학교 설계공모 당선', en: '2019 Daegu Yeongyeong Integrated School — Competition Winner', categories: ['spatial'] },
   { home: 255, ko: '2021 SWRY — WAITED 뮤직비디오 예술감독', en: '2021 SWRY — WAITED Music Video, Art Direction', project: 'waited', file: 'waited-3.jpg', categories: ['production'] },

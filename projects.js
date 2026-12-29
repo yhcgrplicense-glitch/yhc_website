@@ -1,4 +1,34 @@
 export const projects = {
+  "render-output": {
+    title: "RENDER OUTPUT",
+    titleKo: "렌더아웃풋",
+    credits: [["Date", "2022"], ["Service", "Media Art / Spatial Design"]],
+    media: [["ex79-forest-02.jpg", 1018], ["ex79-render-output-01.jpg", 1920], ["ex79-render-output-02.jpg", 1920], ["ex79-forest-01.jpg", 1920]],
+    info: [],
+    articleHeight: 450,
+    footerHeight: 552,
+    production: false
+  },
+  "lukachiki": {
+    title: "LUKACHIKI",
+    titleKo: "미디어아트 체험관 〈루카치키〉",
+    credits: [["Date", "2021"], ["Service", "Media Art Programming"]],
+    media: [["ex79-lukachiki-01.jpg", 450], ["ex79-lukachiki-02.jpg", 450]],
+    info: [],
+    articleHeight: 450,
+    footerHeight: 552,
+    production: false
+  },
+  "operator-lightium-one": {
+    title: "THE OPERATOR SERIES 1 — SEOUL LIGHTIUM",
+    titleKo: "THE OPERATOR 시리즈 1 — 서울라이티움",
+    credits: [["Date", "2024"], ["Venue", "서울라이티움"], ["Service", "Media Art"]],
+    media: [["ex79-lightium-one-02.jpg", 960], ["ex79-lightium-one-04.jpg", 960], ["ex79-lightium-one-01.jpg", 960], ["ex79-lightium-one-03.jpg", 960], ["ex79-lightium-one-05.jpg", 960]],
+    info: [],
+    articleHeight: 450,
+    footerHeight: 552,
+    production: false
+  },
   "frilly-bebe": {
     title: "FRILLY BEBE",
     titleKo: "프릴리베베",
@@ -168,7 +198,7 @@ export const projects = {
   "notated-human": {
     title: "THE OPERATOR #2 — NOTATED HUMAN",
     credits: [["Date", "2023–2024"], ["Venue", "서울"], ["Service", "Media Art"]],
-    media: [["notated-lightium-01.jpg", 960], ["notated-lightium-02.jpg", 960], ["yhc-notated-kepco-03.jpg", 960], ["yhc-notated-kepco-04.jpg", 960], ["yhc-notated-kepco-01.jpg", 960], ["yhc-notated-kepco-02.jpg", 960], ["yhc-notated-kepco-05.jpg", 960], ["ex-notated-3.webp", 1145]],
+    media: [["notated-lightium-01.jpg", 960], ["notated-lightium-02.jpg", 960], ["yhc-notated-kepco-03.jpg", 960], ["yhc-notated-kepco-04.jpg", 960], ["yhc-notated-kepco-01.jpg", 960], ["yhc-notated-kepco-02.jpg", 960], ["yhc-notated-kepco-05.jpg", 960], ["ex-notated-3.webp", 1145], ["ex79-lightium-two-01.jpg", 960], ["ex79-lightium-two-02.jpg", 960], ["ex79-lightium-two-03.jpg", 960]],
     info: [["PROJECT DESCRIPTION", "CCTV로 포착한 관객의 움직임을 인공지능이 실시간으로 분석합니다. 관객의 행동은 데이터로 기록되고 여러 화면에 영상으로 펼쳐집니다."]],
     articleHeight: 450,
     footerHeight: 552,
@@ -195,7 +225,7 @@ export const projects = {
   "artificial-forest": {
     title: "ARTIFICIAL FOREST (SEOUL)",
     credits: [["Date", "2022"], ["Venue", "렌더아웃풋"], ["Service", "Media Art"]],
-    media: [["ex-forest-3.webp", 1445], ["ex-forest-2.webp", 1920], ["ex-forest-1.webp", 1440], ["ex-forest-4.webp", 1156]],
+    media: [["ex-forest-3.webp", 1445], ["ex79-forest-01.jpg", 1920], ["ex79-forest-02.jpg", 1018], ["ex-forest-2.webp", 1920], ["ex-forest-1.webp", 1440], ["ex-forest-4.webp", 1156]],
     info: [["PROJECT DESCRIPTION", "도시의 숲을 수직으로 늘어선 LED 조명으로 표현했습니다. 소리에 반응해 빛의 색과 밝기가 바뀌면서 공간에 새로운 리듬이 생깁니다."]],
     articleHeight: 450,
     footerHeight: 552,
@@ -212,7 +242,7 @@ export const projects = {
   },
   "four-seasons": {
     title: "4 SEASONS FOR YOU",
-    credits: [["Service", "Media Art"]],
+    credits: [["Date", "2021"], ["Venue", "서울대학교병원"], ["Service", "Media Art"]],
     media: [["ex-seasons-1.webp", 803], ["ex-seasons-2.webp", 805], ["ex-seasons-3.webp", 1788], ["ex-seasons-4.webp", 445], ["ex-seasons-5.webp", 445], ["ex-seasons-6.webp", 444], ["ex-seasons-7.webp", 447]],
     info: [["PROJECT DESCRIPTION", "병원에서 시간을 보내는 이들이 실내에서도 계절의 변화를 느낄 수 있도록 벽면을 따라 사계절의 풍경을 펼쳤습니다."]],
     articleHeight: 450,
@@ -241,7 +271,7 @@ export const projects = {
   "the-operator": {
     title: "THE OPERATOR #1\nPROTOTYPE",
     credits: [["Date","2023"],["Venue","한국콘텐츠진흥원, 서울"],["Service","Media Art / Installation Art"]],
-    media: [["81031c44063fb909.web.jpg",811,128.39,1026.88,-14.24,-185.86],["81031c44063fb909.web.jpg",808,128.39,1030.05,-14.21,-291.28],["81031c44063fb909.web.jpg",810,128.39,1028.46,-14.15,-602.44],["2d23bf072ae177ad.web.jpg",691],["81031c44063fb909.web.jpg",810,128.39,1028.46,-14.23,-706.76],["81031c44063fb909.web.jpg",810,128.39,1028.46,-14.23,-500.24],["81031c44063fb909.web.jpg",657,128.39,1267.97,-14.19,-1150.4], ["ex-prototype-1.webp", 1080], ["ex-prototype-2.webp", 1080], ["ex-prototype-3.webp", 2171]],
+    media: [["ex79-prototype-02.jpg", 960], ["ex79-prototype-03.jpg", 960], ["ex79-prototype-04.jpg", 960], ["ex79-prototype-05.jpg", 960], ["ex79-prototype-01.jpg", 960], ["81031c44063fb909.web.jpg", 811, 128.39, 1026.88, -14.24, -185.86], ["81031c44063fb909.web.jpg", 808, 128.39, 1030.05, -14.21, -291.28], ["81031c44063fb909.web.jpg", 810, 128.39, 1028.46, -14.15, -602.44], ["2d23bf072ae177ad.web.jpg", 691], ["81031c44063fb909.web.jpg", 810, 128.39, 1028.46, -14.23, -706.76], ["81031c44063fb909.web.jpg", 810, 128.39, 1028.46, -14.23, -500.24], ["81031c44063fb909.web.jpg", 657, 128.39, 1267.97, -14.19, -1150.4], ["ex-prototype-1.webp", 1080], ["ex-prototype-2.webp", 1080], ["ex-prototype-3.webp", 2171]],
     info: [["PROJECT DESCRIPTION","‘THE OPERATOR’ 시리즈의 첫 번째 작품 프로토타입은 인간과 인공지능 간의 대화 구조를 기반으로 생성되는 미디어 환경을 실험한 인터랙티브 설치 작업이다. 한 명의 관객이 대화의 주체로 참여하고, 두 개의 인공지능은 주어진 주제를 바탕으로 서로 다른 관점에서 대화를 전개한다."],["사용 기술","AI Dialogue, Generative Visuals, Interactive Sound"]],
     articleHeight: 576,
     footerHeight: 588,

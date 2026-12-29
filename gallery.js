@@ -88,6 +88,10 @@ const omittedAdditions = new Set([
 ]);
 // Reserve space before lazy images load, using the source pixel dimensions.
 const homeImageSizes = {
+  "ex79-forest-02.jpg": [2880, 2037],
+  "ex79-forest-01.jpg": [2160, 2880],
+  "ex79-lukachiki-01.jpg": [1920, 1080],
+  "ex-seasons-1.webp": [2433, 1357],
   "sinwol-lab-02.jpg": [1920, 1080],
   "frilly-bebe-01.jpg": [1417, 1063],
   "sageun-archive-03.png": [871, 483],
