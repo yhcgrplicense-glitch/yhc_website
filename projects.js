@@ -1,4 +1,14 @@
 export const projects = {
+  "guri-2025": {
+    title: "GURI MEDIA ART",
+    titleKo: "구리시 미디어아트",
+    credits: [["Date", "2025"], ["Service", "Media Art"]],
+    media: [["guri-2025.jpg", 1080]],
+    info: [["PROJECT DESCRIPTION", "내용 추가 예정"]],
+    articleHeight: 450,
+    footerHeight: 552,
+    production: false
+  },
   "cleaning": {
     title: "THE PRINCIPLE OF CLEANING",
     titleKo: "청소의 원리",

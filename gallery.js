@@ -11,7 +11,7 @@ export const columns = [
     [74, "eb17fdbaa22e939d.png", 404, "Pink-lit monitor booth", null],
     [77, "e374fc0f9b3111a2.png", 192, "Artificial Forest (Seoul)", "artificial-forest"],
     [200, null, 245, "2026 Dasibom", "media"],
-    [201, null, 245, "2025 Guri", "media"],
+    [201, null, 245, "2025 Guri Media Art", "media"],
     [202, null, 245, "2024 The Operator: Notated Human — Seoul Lightium", "media"],
     [203, null, 245, "2023 Artificial Shadow", "code-gallery-sejul"],
     [204, null, 245, "2023 Songjeong Cherry Blossom Festival", "media"],
@@ -83,6 +83,7 @@ const omittedAdditions = new Set([
 ]);
 // Reserve space before lazy images load, using the source pixel dimensions.
 const homeImageSizes = {
+  "guri-2025.jpg": [4032, 3024],
   "cleaning-stage-03.jpg": [1920, 1080],
   "eugene-stage-05.jpg": [879, 497],
   "eugene-stage-02.jpg": [1189, 793],

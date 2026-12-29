@@ -1,5 +1,5 @@
-import { columns } from './gallery.js?v=work75';
-import { projects } from './projects.js?v=work74';
+import { columns } from './gallery.js?v=work76';
+import { projects } from './projects.js?v=work76';
 import { clientLogos } from './about-logos.js';
 
 function photo(file, height, crop = [], eager = false) {
@@ -159,7 +159,7 @@ function workPhoto(file, height, crop = [], eager = false) {
 // projects with several original Figma thumbnails. Shared roles use categories.
 export const works = [
   { home: 200, ko: '2026 다시봄', en: '2026 Dasibom', categories: ['media'] },
-  { home: 201, ko: '2025 구리시', en: '2025 Guri', categories: ['media'] },
+  { home: 201, ko: '2025 구리시 미디어아트', en: '2025 Guri Media Art', project: 'guri-2025', file: 'guri-2025.jpg', categories: ['media'] },
   { home: 202, ko: '2024 서울라이티움 — The Operator: Notated Human', en: '2024 Seoul Lightium — The Operator: Notated Human', project: 'notated-human', file: 'ex-notated-1.webp', categories: ['media'] },
   { home: 236, en: '2023 The Operator: prototype', project: 'the-operator', file: 'ex-prototype-1.webp', categories: ['media'] },
   { home: 58, en: '2023 Code: Exposing Identity', project: 'code-platform-l', file: 'f0c863c501c17583.png', categories: ['media'] },
