@@ -634,3 +634,17 @@ html:lang(ko) .about-page .contact-callout h2{
 @media(min-width:1025px) and (prefers-reduced-motion:no-preference){
   .about-page .floating-top.is-down{animation:about-button-float 1.9s ease-in-out infinite}
 }
+
+@keyframes about-title-fade{
+  from{color:var(--ink)}
+  to{color:#202020}
+}
+@media(min-width:1025px) and (prefers-reduced-motion:no-preference){
+  @supports (animation-timeline:scroll(root)) and (animation-range:0px 16vh){
+    .about-title h1{
+      animation:about-title-fade auto ease-in-out both;
+      animation-timeline:scroll(root);
+      animation-range:0px min(16vh,160px);
+    }
+  }
+}
