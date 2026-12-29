@@ -24,7 +24,7 @@ export function renderAbout(content, korean) {
   }).join('');
   content.innerHTML = `
     <header class="about-title"><h1>Space-based startup <br class="phone-only">&amp; media art group</h1>
-      <p lang="ko">YHC GROUP(와이에이치씨 그룹)은 공간감각을 기반으로 다양한 콘텐츠를 설계하고 문화를 디자인하고 있습니다.</p>
+      <p lang="${korean ? 'ko' : 'en'}">${korean ? 'YHC GROUP(와이에이치씨 그룹)은 공간감각을 기반으로 다양한 콘텐츠를 설계하고 문화를 디자인하고 있습니다.' : 'At YHC GROUP, our sense of space shapes the content we create and the cultural experiences we design.'}</p>
     </header>
     <figure class="page-photo page-photo-fullbleed about-hero" style="--photo-height:810">
       <img src="./assets/46176a382b3c39f3.web.jpg" alt="" fetchpriority="high">
@@ -51,6 +51,11 @@ export function renderAbout(content, korean) {
     </section>
     ${photo('568350757ee2bf38.web.jpg', 810)}
   `;
+
+  const header = document.querySelector('.header');
+  const sizeIntro = () => content.style.setProperty('--header-height', header.offsetHeight + 'px');
+  sizeIntro();
+  new ResizeObserver(sizeIntro).observe(header);
 
   const rotatingImages = content.querySelectorAll('.about-rotator-image');
   if (rotatingImages.length > 1) {
@@ -241,49 +246,7 @@ export function renderWork(content, korean) {
   const filters = content.querySelector('.work-filters');
   const buttons = [...filters.querySelectorAll('[data-category]')];
   const list = content.querySelector('.work-list');
-  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
-  let cardFrame;
   let cards = [];
-
-  // Translate both sections together so the first card cannot cover a filter.
-  const toolbar = content.querySelector('.work-toolbar');
-  function moveWork(y) {
-    const transform = y ? `translateY(${y}px)` : '';
-    toolbar.style.transform = transform;
-    list.style.transform = transform;
-  }
-
-  // Ease the entire column toward native scroll.
-  let previousY = scrollY;
-  let previousTime = 0;
-  let offset = 0;
-  let lastInput = 0;
-  function updateCards(time) {
-    cardFrame = undefined;
-    const delta = scrollY - previousY;
-    previousY = scrollY;
-    const dt = previousTime ? Math.max(0, time - previousTime) : 16;
-    previousTime = time;
-    if (delta) lastInput = time;
-    const limit = Math.min(innerHeight * .35, 180);
-    const distance = Math.max(-limit, Math.min(limit, offset + delta));
-    // The reference travels about two thirds of a wheel step in 175 ms.
-    offset = distance * Math.exp(-dt / 155);
-    if (reducedMotion.matches || Math.abs(delta) > innerHeight || Math.abs(offset) < .3 || time - lastInput > 700) {
-      offset = 0;
-    }
-    moveWork(offset);
-    if (offset) queueCards();
-    else previousTime = 0;
-  }
-
-  function queueCards() {
-    cardFrame ??= requestAnimationFrame(updateCards);
-  }
-  addEventListener('resize', queueCards);
-  addEventListener('scroll', queueCards, { passive: true });
-  reducedMotion.addEventListener('change', queueCards);
-
   const phone = matchMedia('(max-width:740px)');
   function syncWorkTitles() {
     for (const card of cards) {
@@ -296,9 +259,6 @@ export function renderWork(content, korean) {
   phone.addEventListener('change', syncWorkTitles);
 
   function renderCategory(category) {
-    previousY = scrollY;
-    offset = previousTime = 0;
-    moveWork(0);
     const frames = workFrames[category];
     buttons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.category === category)));
     list.dataset.category = category;
@@ -332,7 +292,6 @@ export function renderWork(content, korean) {
         photo.replaceWith(placeholder);
       }, { once: true });
     });
-    queueCards();
   }
   const initial = new URL(location.href).searchParams.get('category');
   renderCategory(Object.hasOwn(workFrames, initial) ? initial : 'all');
@@ -355,6 +314,16 @@ export function renderWork(content, korean) {
     if (!context) return;
     const points = [];
     let frame;
+    // Avoid repainting the full cursor canvas during wheel scrolling.
+    let pauseUntil = 0;
+    addEventListener('scroll', () => {
+      pauseUntil = performance.now() + 100;
+      if (frame == null) return;
+      cancelAnimationFrame(frame);
+      frame = undefined;
+      points.length = 0;
+      context.clearRect(0, 0, innerWidth, innerHeight);
+    }, { passive: true });
     function draw(time) {
       frame = undefined;
       while (points.length && points[0].time < time - 420) points.shift();
@@ -373,7 +342,7 @@ export function renderWork(content, korean) {
       if (points.length) frame = requestAnimationFrame(draw);
     }
     function sizeCanvas() {
-      const scale = devicePixelRatio;
+      const scale = Math.min(devicePixelRatio, 1.5);
       canvas.width = innerWidth * scale;
       canvas.height = innerHeight * scale;
       context.setTransform(scale, 0, 0, scale, 0, 0);
@@ -382,7 +351,7 @@ export function renderWork(content, korean) {
     sizeCanvas();
     addEventListener('resize', sizeCanvas);
     document.addEventListener('pointermove', event => {
-      if (event.pointerType !== 'mouse') return;
+      if (event.pointerType !== 'mouse' || performance.now() < pauseUntil) return;
       points.push({ x: event.clientX, y: event.clientY, time: performance.now() });
       frame ??= requestAnimationFrame(draw);
     }, { passive: true });
