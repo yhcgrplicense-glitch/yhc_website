@@ -36,8 +36,8 @@ export function renderAbout(content, korean) {
     </div>
     ${fullBleedPhoto('15bc10f1c9611e22.web.jpg', 738, [], true)}
     <div class="about-fields">
-      <section><h2>Approach</h2><p>${korean ? '<span class="about-field-line">브랜드의 가치와 이야기를 새로운 전시와 공간, </span><span class="about-field-line">콘텐츠 경험으로 확장합니다.</span>' : 'We collaborate with brands, cultural institutions, and public organizations to create experiences shaped for each space.'}</p></section>
-      <section><h2>Industries</h2><p>${korean ? '<span class="about-field-line">문화, 공공 공간, 전시, 공연, 브랜드, </span><span class="about-field-line">테크놀로지 등 다양한 영역을 넘나들며 작업합니다.</span>' : 'We work across culture, art, technology, public space, and brand experiences.'}</p></section>
+      <section><h2>Approach</h2><p>${korean ? '<span class="about-field-line">브랜드의 가치와 이야기를 새로운 전시와 공간, </span><span class="about-field-line">콘텐츠 경험으로 확장합니다.</span>' : 'We work with brands, cultural institutions, and public agencies to design <strong>experiences that fit each space.</strong>'}</p></section>
+      <section><h2>Industries</h2><p>${korean ? '<span class="about-field-line">문화, 공공 공간, 전시, 공연, 브랜드, </span><span class="about-field-line">테크놀로지 등 다양한 영역을 넘나들며 작업합니다.</span>' : 'We bring <strong>art and technology</strong> to cultural venues, public spaces, exhibitions, performances, and brand events.'}</p></section>
     </div>
     <div class="about-client-frame">
       <div class="logo-rows" role="img" aria-label="YHC Group client logos">${tracks}</div>
@@ -48,8 +48,7 @@ export function renderAbout(content, korean) {
     </div>
     <section class="about-method" lang="${korean ? 'ko' : 'en'}"><h2>How we do it</h2>
       ${korean ? '<p><span class="about-method-line"><strong>공간의 쓰임</strong>과 <strong>사람의 움직임</strong>을 살핍니다. </span><span class="about-method-line">건축, 공연, 영상, AI 등 다양한 분야의 전문성을 바탕으로 </span><span class="about-method-line"><strong>공간에 특화된 콘텐츠</strong>를 기획하고 제작합니다.</span></p>' : `
-        <p>We explore the intersection of <strong>art, technology, and space</strong> to create new forms of experience.</p>
-        <p>From architecture and performance to video and AI, our multidisciplinary team creates <strong>content tailored to each space.</strong></p>
+        <p>We explore the intersection of <strong>art, technology, and space</strong> to create new forms of experience. From architecture and performance to video and AI, our multidisciplinary team creates <strong>content tailored to each space.</strong></p>
       `}
     </section>
     ${photo('568350757ee2bf38.web.jpg', 810)}
