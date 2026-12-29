@@ -180,7 +180,7 @@ export const works = [
   { home: 216, ko: '2023 충남 다회용기', en: '2023 Chungnam Reusable Containers', categories: ['production'] },
   { home: 217, ko: '2022 종로구 수어통역 사인커넥트', en: '2022 Jongno Sign Language Interpretation Sign Connect', categories: ['production'] },
   { home: 218, ko: '2021 창부애가', en: '2021 Changbu Aega', categories: ['production'] },
-  { home: 252, en: '2021 정책주간지 공감', project: 'gonggam', file: 'gonggam-2.jpg', zoom: 145, categories: ['production'] },
+  { home: 252, en: '2021 정책주간지 공감', project: 'gonggam', file: 'gonggam-notext.png', zoom: 145, categories: ['production'] },
   { home: 253, en: '2021 광주 혜초의 길', project: 'silk-road', file: 'haecho-hd-01.jpg', zoom: 118, categories: ['production'] },
   { home: 254, en: '2021 사근동 아카이빙', project: 'sageun-documentary', file: '7a246a095fa13701.png', zoom: 145, categories: ['production'] },
   { home: 237, ko: '2022 <렌더아웃풋 #1>', en: '2022 <Render Output #1>', categories: ['spatial', 'media'] },
