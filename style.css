@@ -617,6 +617,8 @@ html:lang(ko) .about-page .contact-callout h2{
   }
   .about-page .about-title p:lang(en){font-weight:600}
   .about-page :is(.about-statement,.about-fields,.about-method,.contact-callout) p:lang(en){font-weight:500}
+}
+@media(min-width:741px){
   .about-page .floating-top{border-width:2px}
   .about-page .floating-top span{
     height:10px;
@@ -631,7 +633,7 @@ html:lang(ko) .about-page .contact-callout h2{
   0%,100%{transform:translateY(0)}
   50%{transform:translateY(-6px)}
 }
-@media(min-width:1025px) and (prefers-reduced-motion:no-preference){
+@media(min-width:741px) and (prefers-reduced-motion:no-preference){
   .about-page .floating-top.is-down{animation:about-button-float 1.9s ease-in-out infinite}
 }
 

@@ -1,6 +1,6 @@
 import { galleryColumns } from './gallery.js?v=gallery36';
 import { projects } from './projects.js?v=exhibition32';
-import { renderAbout, renderWork, renderProject, works } from './pages.js?v=about58';
+import { renderAbout, renderWork, renderProject, works } from './pages.js?v=about61';
 
 const email = 'yhcgrp.contact@gmail.com';
 const page = new URL(location.href);
@@ -51,9 +51,9 @@ if (!isContact) {
     clearFooter();
   }
 
-  const desktop = matchMedia('(min-width: 1025px)');
+  const showIntroArrow = matchMedia('(min-width: 741px)');
   function syncTopButton() {
-    const down = isAbout && desktop.matches && scrollY <= 0;
+    const down = isAbout && showIntroArrow.matches && scrollY <= 0;
     topButton.hidden = !down && scrollY <= 0;
     if (down !== topButton.classList.contains('is-down')) {
       topButton.classList.toggle('is-down', down);
@@ -70,7 +70,7 @@ if (!isContact) {
     window.scrollTo({ top: 0, behavior });
   });
   addEventListener('scroll', syncTopButton, { passive: true });
-  desktop.addEventListener('change', syncTopButton);
+  showIntroArrow.addEventListener('change', syncTopButton);
   addEventListener('pageshow', syncTopButton);
   syncTopButton();
 }
