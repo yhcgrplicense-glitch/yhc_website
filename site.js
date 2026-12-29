@@ -1,4 +1,4 @@
-import { galleryColumns, cardTitle, mosaic, photoLanes } from './gallery.js?v=work84';
+import { galleryColumns, cardTitle, mosaic, photoLanes } from './gallery.js?v=work85';
 import { projects } from './projects.js?v=work83';
 import { renderAbout, renderWork, renderProject, works } from './pages.js?v=work83';
 
@@ -364,8 +364,6 @@ if (document.body.classList.contains('home-page')) {
   function arrangeGallery() {
     const compact = compactGallery.matches;
     distributeTail(compact);
-    // Slot 24 is completely covered by 25 on desktop. The same work links from 2.
-    composition.querySelector('[data-photo="24"]').hidden = !compact;
     lanes.slice(2).forEach(lane => { lane.hidden = compact; });
     if (!compact) {
       lanes.forEach((lane, i) => lane.append(...originalCards[i]));
