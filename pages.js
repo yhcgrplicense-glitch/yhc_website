@@ -171,7 +171,8 @@ export const works = [
   { home: 207, ko: '2022 렌더아웃풋', en: '2022 Render Output', categories: ['media'] },
   { home: 208, ko: '2021 SS Silk Road — 성수나눔공유센터', en: '2021 SS Silk Road — Seongsu Sharing Center', project: 'ss-silk-road', file: 'ex-ss-silk-road-1.webp', categories: ['media'] },
   { home: 261, en: '2021 Disorient: Ergo-Sphere', project: 'ergosphere', file: 'ergosphere-1.jpg', categories: ['media', 'production'] },
-  { home: 209, ko: '2024 서울시예술단 가을음악회', en: '2024 Seoul Arts Company Autumn Concert', categories: ['production'] },
+ {home: 227, ko: '2024 서울시예술단 가을음악회', en: '2024 Seoul Metropolitan Arts Troupes Autumn Concert',project: 'Seoul Metropolitan Arts Troupes Autumn Concert',file: '서울시예술단 가을음악회 (2024)무대 조감도 1.jpeg',categories: ['production']
+ },
   { home: 210, ko: '2024 프릴리베베', en: '2024 Frilly Bebe', categories: ['production'] },
   { home: 211, ko: '2023 창3동 도시재생아카이빙', en: '2023 Chang 3-dong Urban Regeneration Archive', categories: ['production'] },
   { home: 212, ko: '2023 용산구 스마트도시 부서별 성과', en: '2023 Yongsan Smart City Department Results', categories: ['production'] },
