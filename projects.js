@@ -1,4 +1,44 @@
 export const projects = {
+  "cleaning": {
+    title: "THE PRINCIPLE OF CLEANING",
+    titleKo: "청소의 원리",
+    credits: [["Date", "2021"], ["Service", "Stage & Visual Design"]],
+    media: [["cleaning-stage-03.jpg", 810], ["cleaning-stage-01.jpg", 831], ["cleaning-stage-02.jpg", 810], ["cleaning-stage-04.jpg", 810]],
+    info: [["PROJECT DESCRIPTION", "내용 추가 예정"]],
+    articleHeight: 450,
+    footerHeight: 552,
+    production: false
+  },
+  "eugene": {
+    title: "EUGENE & EUGENE",
+    titleKo: "유진과 유진",
+    credits: [["Date", "2021, 2022"], ["Service", "Stage Design"]],
+    media: [["eugene-stage-02.jpg", 960], ["eugene-stage-03.jpg", 960], ["eugene-stage-04.jpg", 960], ["eugene-stage-05.jpg", 814], ["eugene-stage-01.jpg", 1018]],
+    info: [["PROJECT DESCRIPTION", "내용 추가 예정"]],
+    articleHeight: 450,
+    footerHeight: 552,
+    production: false
+  },
+  "sulluusu": {
+    title: "SULLUUSU",
+    titleKo: "술루우수우",
+    credits: [["Date", "2021"], ["Service", "Stage Design"]],
+    media: [["sulluusu-stage-03.jpg", 955], ["sulluusu-stage-02.jpg", 761], ["sulluusu-stage-04.jpg", 1079], ["sulluusu-stage-01.png", 1035]],
+    info: [["PROJECT DESCRIPTION", "내용 추가 예정"]],
+    articleHeight: 450,
+    footerHeight: 552,
+    production: false
+  },
+  "gut-trance": {
+    title: "GUT, TRANCE AND SHINMYEONG",
+    titleKo: "굿, 트랜스 그리고 신명",
+    credits: [["Date", "2020"], ["Service", "Spatial Design"]],
+    media: [["gut-trance-stage-02.jpg", 870], ["gut-trance-stage-01.jpg", 730], ["gut-trance-stage-03.jpg", 802], ["gut-trance-stage-04.jpg", 817]],
+    info: [["PROJECT DESCRIPTION", "내용 추가 예정"]],
+    articleHeight: 450,
+    footerHeight: 552,
+    production: false
+  },
   "art-tomorrow": {
     title: "ART OF TOMORROW — SHINMYEONG",
     titleKo: "내일의 예술展 〈신명〉",

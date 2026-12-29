@@ -84,6 +84,11 @@ const omittedAdditions = new Set([
 ]);
 // Reserve space before lazy images load, using the source pixel dimensions.
 const homeImageSizes = {
+  "cleaning-stage-03.jpg": [1920, 1080],
+  "eugene-stage-05.jpg": [879, 497],
+  "eugene-stage-02.jpg": [1189, 793],
+  "sulluusu-stage-03.jpg": [721, 478],
+  "gut-trance-stage-02.jpg": [1622, 980],
   "art-tomorrow-06.jpg": [1920, 1080],
   "acc-focus-06.jpg": [1280, 720],
   "서울시예술단 가을음악회 (2024)무대 조감도 1.jpeg": [3000, 1687],

@@ -1,5 +1,5 @@
-import { columns } from './gallery.js?v=work73';
-import { projects } from './projects.js?v=work73';
+import { columns } from './gallery.js?v=work74';
+import { projects } from './projects.js?v=work74';
 import { clientLogos } from './about-logos.js';
 
 function photo(file, height, crop = [], eager = false) {
@@ -190,7 +190,7 @@ export const works = [
   { home: 222, ko: '2021 <Code: Register of Identity> 총괄', en: '2021 <Code: Register of Identity> — Direction', project: 'code-register', file: 'yhc-register-01.jpg', categories: ['spatial', 'media'] },
   { home: 223, ko: '2021 무용극 <춤의 정원> 무대영상디자인', en: '2021 <Garden of Dance> — Stage Visual Design', project: 'garden-of-dance-2021', file: 'garden-of-dance-2021-02.jpg', categories: ['spatial', 'production', 'contribution'] },
   { home: 224, ko: '2021 낭독극 <청소의 원리> 공간디자인', en: '2021 <The Principle of Cleaning> — Spatial Design', categories: ['spatial'] },
-  { home: 225, ko: '2021 연극 <청소의 원리> 무대·무대영상디자인', en: '2021 <The Principle of Cleaning> — Stage & Visual Design', categories: ['spatial', 'production'] },
+  { home: 225, ko: '2021 연극 <청소의 원리> 무대·무대영상디자인', en: '2021 <The Principle of Cleaning> — Stage & Visual Design', project: 'cleaning', file: 'cleaning-stage-03.jpg', zoom: 128, categories: ['spatial', 'production'] },
   { home: 226, ko: '2020 연극 <연애차사> 무대연출', en: '2020 <Love Messenger> — Stage Direction', categories: ['spatial'] },
   { home: 227, ko: '2020 뮤지컬 <코드네임> 무대디자인', en: '2020 Musical <Code Name> — Stage Design', project: 'code-name', file: '코드네임_02_작음.jpg', categories: ['spatial'] },
   { home: 228, ko: '2017 한양대학교 예술극장 리모델링 디자인 총괄', en: '2017 Hanyang University Arts Theater — Renovation Design', categories: ['spatial'] },
@@ -201,15 +201,15 @@ export const works = [
   { home: 233, ko: '2026 방랑자 (공연)', en: '2026 Bangrangja (Performance)', categories: ['contribution'] },
   { home: 234, ko: '2025 소년소녀백서 (공연)', en: '2025 Sonyeon Sonyeo Baekseo (Performance)', project: 'sonyeon-sonyeo-baekseo', file: 'sonyeon-sonyeo-baekseo-02.jpg', categories: ['contribution'] },
   { home: 238, ko: '2022 A-maze-ing', en: '2022 A-maze-ing', categories: ['contribution'] },
-  { home: 239, ko: '2022 뮤지컬 <유진과 유진> 무대디자인', en: '2022 Musical <Eugene & Eugene> — Stage Design', categories: ['contribution'] },
+  { home: 239, ko: '2022 뮤지컬 <유진과 유진> 무대디자인', en: '2022 Musical <Eugene & Eugene> — Stage Design', project: 'eugene', file: 'eugene-stage-02.jpg', categories: ['spatial', 'contribution'] },
   { home: 240, ko: '2021 <신명: 무감서다> 공간·파빌리온 디자인', en: '2021 <Shinmyeong: Mugamseoda> — Spatial & Pavilion Design', project: 'shinmyeong-mugamseoda', file: 'yhc-mugamseoda-02.jpg', categories: ['contribution'] },
   { home: 241, ko: '2021 광주 디자인 비엔날레 신명 공간기획·디자인', en: '2021 Gwangju Design Biennale — Shinmyeong Spatial Design', project: 'shinmyeong-gwangju', file: 'yhc-shinmyeong-gwangju-02.jpg', categories: ['contribution'] },
   { home: 242, ko: '2021 ACC 디자인 포커스 〈신명: 무감서다〉 공간 디자인', en: '2021 ACC Design Focus — Shinmyeong: Mugamseoda — Spatial Design', project: 'acc-focus', file: 'acc-focus-06.jpg', categories: ['contribution'] },
   { home: 243, ko: '2021 내일의 예술展 〈신명〉 공간 디자인', en: '2021 Art of Tomorrow — Shinmyeong — Spatial Design', project: 'art-tomorrow', file: 'art-tomorrow-06.jpg', categories: ['contribution'] },
-  { home: 244, ko: '2021 뮤지컬 <유진과 유진> 무대디자인', en: '2021 Musical <Eugene & Eugene> — Stage Design', categories: ['contribution'] },
-  { home: 245, ko: '2021 뮤지컬 <술루우수우> 무대디자인', en: '2021 Musical <Sulluusu> — Stage Design', categories: ['contribution'] },
+  { home: 244, ko: '2021 뮤지컬 <유진과 유진> 무대디자인', en: '2021 Musical <Eugene & Eugene> — Stage Design', project: 'eugene', file: 'eugene-stage-05.jpg', categories: ['spatial', 'contribution'] },
+  { home: 245, ko: '2021 뮤지컬 <술루우수우> 무대디자인', en: '2021 Musical <Sulluusu> — Stage Design', project: 'sulluusu', file: 'sulluusu-stage-03.jpg', categories: ['spatial', 'contribution'] },
   { home: 246, ko: '2021 서울대학교병원 멀티-시네마월', en: '2021 Seoul National University Hospital Multi-Cinema Wall', categories: ['media', 'production'] },
-  { home: 247, ko: '2020 다원예술 <굿, 트랜스 그리고 신명> 공간디자인', en: '2020 <Gut, Trance and Shinmyeong> — Spatial Design', categories: ['contribution'] },
+  { home: 247, ko: '2020 다원예술 <굿, 트랜스 그리고 신명> 공간디자인', en: '2020 <Gut, Trance and Shinmyeong> — Spatial Design', project: 'gut-trance', file: 'gut-trance-stage-02.jpg', categories: ['spatial', 'contribution'] },
   { home: 248, ko: '2019 대구연경지구 통합학교 설계공모 당선', en: '2019 Daegu Yeongyeong Integrated School — Competition Winner', categories: ['contribution'] },
   { home: 255, ko: '2021 SWRY — WAITED 뮤직비디오 예술감독', en: '2021 SWRY — WAITED Music Video, Art Direction', project: 'waited', file: 'waited-3.jpg', categories: ['production'] },
   { home: 256, en: 'Artist Talk (Branding)', project: 'artist-talk', file: 'artist-talk-3.jpg', categories: ['production'] },
