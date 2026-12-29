@@ -659,3 +659,13 @@ html:lang(ko) .about-page .contact-callout h2{
     }
   }
 }
+
+/* Respect the native resolution of the ACC archive and fit tall festival shots. */
+.project-content[data-project="acc-focus"] .page-photo,
+.project-content[data-project="songjeong-2023"] .page-photo {
+  max-width: min(100%, var(--source-width, 1280px), calc(88svh * 1440 / var(--photo-height)));
+  margin-inline: auto;
+}
+.page-photo:has(img[src$="acc-focus-01.jpg"]) { --source-width: 766px; }
+.page-photo:has(img[src$="acc-focus-02.jpg"]) { --source-width: 563px; }
+.page-photo:has(img[src$="acc-focus-03.jpg"]) { --source-width: 746px; }

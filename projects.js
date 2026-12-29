@@ -168,7 +168,7 @@ export const projects = {
   "notated-human": {
     title: "THE OPERATOR #2 — NOTATED HUMAN",
     credits: [["Date", "2023–2024"], ["Venue", "서울"], ["Service", "Media Art"]],
-    media: [["yhc-notated-kepco-01.jpg", 960], ["yhc-notated-kepco-02.jpg", 960], ["yhc-notated-kepco-03.jpg", 960], ["yhc-notated-kepco-04.jpg", 960], ["yhc-notated-kepco-05.jpg", 960], ["ex-notated-3.webp", 1145]],
+    media: [["notated-lightium-01.jpg", 960], ["notated-lightium-02.jpg", 960], ["yhc-notated-kepco-03.jpg", 960], ["yhc-notated-kepco-04.jpg", 960], ["yhc-notated-kepco-01.jpg", 960], ["yhc-notated-kepco-02.jpg", 960], ["yhc-notated-kepco-05.jpg", 960], ["ex-notated-3.webp", 1145]],
     info: [["PROJECT DESCRIPTION", "CCTV로 포착한 관객의 움직임을 인공지능이 실시간으로 분석합니다. 관객의 행동은 데이터로 기록되고 여러 화면에 영상으로 펼쳐집니다."]],
     articleHeight: 450,
     footerHeight: 552,
@@ -313,7 +313,7 @@ export const projects = {
   },
   "waited": {
     title: "WAITED",
-    credits: [["Artist", "SWRY"], ["Executive Director", "YunHyuk Chang"], ["Director", "Daniel Choi"], ["D.O.P", "Haemin Lee"], ["Camera Assistant", "Jiyong Lee, YoonHo Jang"], ["Art", "YunHyuk Chang"], ["VFX", "Hyunjoon Lee"], ["Edit", "Daniel Choi"]],
+    credits: [["Date", "2021"], ["Artist", "SWRY"], ["Executive Director", "YunHyuk Chang"], ["Director", "Daniel Choi"], ["D.O.P", "Haemin Lee"], ["Camera Assistant", "Jiyong Lee, YoonHo Jang"], ["Art", "YunHyuk Chang"], ["VFX", "Hyunjoon Lee"], ["Edit", "Daniel Choi"]],
     media: [["waited-1.jpg", 813], ["waited-2.jpg", 806], ["waited-3.jpg", 806], ["waited-4.jpg", 806]],
     info: [],
     articleHeight: 649,
@@ -321,7 +321,7 @@ export const projects = {
     production: true
   },
   "gonggam": {
-    title: "GONGGAM 2021",
+    title: "GONGGAM WEEKLY POLICY MAGAZINE 2021", titleKo: "정책주간지 공감 2021",
     credits: [["Client", "team Scale, Weekly Gonggam Magazine"], ["Director", "YunHyuk Chang"], ["D.O.P", "Haemin Lee"], ["Camera Assistant", "Yoonho Jang"], ["Edit", "Yoonho Jang"]],
     media: [["gonggam-1.jpg", 813], ["gonggam-2.jpg", 806], ["gonggam-3.jpg", 806], ["gonggam-4.jpg", 806]],
     info: [],
@@ -332,7 +332,7 @@ export const projects = {
   "silk-road": {
     titleKo: "아시아문화지도 실크로드, 혜초의 길",
     title: "ASIA CULTURE MAP\nSILK ROAD – THE ROAD OF HAECHO",
-    credits: [["Client", "GIST (Gwangju Institute of Science and Technology)"], ["Director", "YunHyuk Chang"], ["D.O.P", "Yoonho Jang"], ["Camera Assistant", "Sam Hong"], ["Title/VFX", "YunHyuk Chang"], ["Edit", "Yoonho Jang"]],
+    credits: [["Date", "2021"], ["Client", "GIST (Gwangju Institute of Science and Technology)"], ["Director", "YunHyuk Chang"], ["D.O.P", "Yoonho Jang"], ["Camera Assistant", "Sam Hong"], ["Title/VFX", "YunHyuk Chang"], ["Edit", "Yoonho Jang"]],
     media: [["silk-road-1.jpg", 813], ["haecho-hd-02.jpg", 805], ["silk-road-3.jpg", 806], ["haecho-hd-01.jpg", 801], ["silk-road-5.jpg", 806]],
     info: [],
     articleHeight: 649,
@@ -351,7 +351,7 @@ export const projects = {
   },
   "ergosphere": {
     title: "EXHIBITION ARCHIVING\nDISORIENT: ERGOSPHERE",
-    credits: [["Client", "Media art team SXs"], ["Director", "YunHyuk Chang"], ["D.O.P", "Yoonho Jang"], ["Camera Assistant", "Sunguk Seo"], ["Edit", "Yoonho Jang"]],
+    credits: [["Date", "2021"], ["Client", "Media art team SXs"], ["Director", "YunHyuk Chang"], ["D.O.P", "Yoonho Jang"], ["Camera Assistant", "Sunguk Seo"], ["Edit", "Yoonho Jang"]],
     media: [["yhc-ergo-05.jpg", 742], ["yhc-ergo-06.jpg", 744], ["yhc-ergo-01.jpg", 810], ["yhc-ergo-02.jpg", 810], ["yhc-ergo-03.jpg", 810], ["yhc-ergo-04.jpg", 810], ["yhc-ergo-07.jpg", 700], ["ergosphere-3.jpg", 806], ["ergosphere-4.jpg", 806], ["ex-ergosphere.webp", 1368]],
     info: [],
     articleHeight: 649,

@@ -1,6 +1,6 @@
-import { galleryColumns } from './gallery.js?v=work77';
-import { projects } from './projects.js?v=work77';
-import { renderAbout, renderWork, renderProject, works } from './pages.js?v=work77';
+import { galleryColumns, cardTitle } from './gallery.js?v=work78';
+import { projects } from './projects.js?v=work78';
+import { renderAbout, renderWork, renderProject, works } from './pages.js?v=work78';
 
 const email = 'yhcgrp.contact@gmail.com';
 const page = new URL(location.href);
@@ -261,7 +261,8 @@ if (document.body.classList.contains('home-page')) {
     const lane = document.createElement('div');
     lane.className = 'gallery-column';
     lane.style.setProperty('--offset', `${offsets[columnIndex] / 14.4}vw`);
-    column.forEach(([id, file, height, label, projectId, photoId, zoom, size], row) => {
+    column.forEach(([id, file, height, rawLabel, projectId, photoId, zoom, size], row) => {
+      const label = cardTitle(rawLabel);
       const card = document.createElement(projectId === null ? 'div' : 'a');
       const project = projectId && projects[projectId];
       card.setAttribute('aria-label', label);

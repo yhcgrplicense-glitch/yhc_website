@@ -1,3 +1,8 @@
+// Publication years belong on detail pages only.
+export function cardTitle(label) {
+  return label.replace(/^20\d{2}(?:\s*[–—-]\s*20\d{2})?\s+/, '');
+}
+
 // Keep the Figma-designed homepage cards in these four columns. Add future
 // homepage cards after the existing entries so the finished design stays intact.
 export const columns = [
