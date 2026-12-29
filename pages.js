@@ -47,7 +47,10 @@ export function renderAbout(content, korean) {
       <img class="about-rotator-image" src="./about-light-installation.png" alt="" decoding="async" loading="eager">
     </div>
     <section class="about-method" lang="${korean ? 'ko' : 'en'}"><h2>How we do it</h2>
-      <p>${korean ? '<span class="about-method-line"><strong>공간의 쓰임</strong>과 <strong>사람의 움직임</strong>을 살핍니다. </span><span class="about-method-line">건축, 공연, 영상, AI 등 다양한 분야의 전문성을 바탕으로 </span><span class="about-method-line"><strong>공간에 특화된 콘텐츠</strong>를 기획하고 제작합니다.</span>' : 'We Explore The Intersection Of <strong>Art, Technology, And Space</strong> To Create <strong>New Forms Of Experience</strong>. From Architecture And Performance To Video And AI, Our Multidisciplinary Team Plans And Produces <strong>Content Designed Specifically For Each Space</strong>.'}</p>
+      ${korean ? '<p><span class="about-method-line"><strong>공간의 쓰임</strong>과 <strong>사람의 움직임</strong>을 살핍니다. </span><span class="about-method-line">건축, 공연, 영상, AI 등 다양한 분야의 전문성을 바탕으로 </span><span class="about-method-line"><strong>공간에 특화된 콘텐츠</strong>를 기획하고 제작합니다.</span></p>' : `
+        <p>We explore the intersection of <strong>art, technology, and space</strong> to create new forms of experience.</p>
+        <p>From architecture and performance to video and AI, our multidisciplinary team creates <strong>content tailored to each space.</strong></p>
+      `}
     </section>
     ${photo('568350757ee2bf38.web.jpg', 810)}
   `;

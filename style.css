@@ -149,6 +149,14 @@ html:lang(ko) .about-statement p{font-size:clamp(1.3rem,2.78vw,2.5rem);line-heig
 .about-method p{margin:0;font-size:27px;line-height:37px;letter-spacing:.04em}
 .about-method p{color:#a6a6a6}
 .about-method p strong{color:#fff;font-weight:700}
+.about-method:lang(en) p{
+  font-weight:400;
+  letter-spacing:-.015em;
+  line-height:calc(41 / 27);
+  text-wrap:balance;
+}
+.about-method:lang(en) p strong{font-weight:600}
+.about-method:lang(en) p + p{margin-top:20px}
 .about-method{padding:clamp(32px,4.24vw,61px) 0 clamp(32px,6.6vw,100px)}
 .about-pair{display:grid;grid-template-columns:618fr 463fr;gap:1%}
 .about-image-rotator{position:relative;aspect-ratio:1440 / var(--photo-height);margin:0;overflow:hidden;background:#080808}
@@ -616,7 +624,7 @@ html:lang(ko) .about-page .contact-callout h2{
     word-break:keep-all;
   }
   .about-page .about-title p:lang(en){font-weight:600}
-  .about-page :is(.about-statement,.about-fields,.about-method,.contact-callout) p:lang(en){font-weight:500}
+  .about-page :is(.about-statement,.about-fields,.contact-callout) p:lang(en){font-weight:500}
 }
 @media(min-width:741px){
   .about-page .floating-top{border-width:2px}
