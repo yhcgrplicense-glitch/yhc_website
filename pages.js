@@ -1,5 +1,5 @@
-import { columns } from './gallery.js?v=gallery33';
-import { projects } from './projects.js?v=exhibition32';
+import { columns } from './gallery.js?v=code64';
+import { projects } from './projects.js?v=code64';
 import { clientLogos } from './about-logos.js';
 
 function photo(file, height, crop = [], eager = false) {
@@ -193,7 +193,7 @@ export const works = [
   { home: 224, ko: '2021 낭독극 <청소의 원리> 공간디자인', en: '2021 <The Principle of Cleaning> — Spatial Design', categories: ['spatial'] },
   { home: 225, ko: '2021 연극 <청소의 원리> 무대·무대영상디자인', en: '2021 <The Principle of Cleaning> — Stage & Visual Design', categories: ['spatial', 'production'] },
   { home: 226, ko: '2020 연극 <연애차사> 무대연출', en: '2020 <Love Messenger> — Stage Direction', categories: ['spatial'] },
-   { home: 227,ko: '2020 뮤지컬 <코드네임> 무대디자인', en: '2020 Musical <Code Name> — Stage Design', project: 'code-name', file: '코드네임_02_작음.jpg',categories: ['spatial']},
+  { home: 227, ko: '2020 뮤지컬 <코드네임> 무대디자인', en: '2020 Musical <Code Name> — Stage Design', project: 'code-name', file: '코드네임_02_작음.jpg', categories: ['spatial'] },
   { home: 228, ko: '2017 한양대학교 예술극장 리모델링 디자인 총괄', en: '2017 Hanyang University Arts Theater — Renovation Design', categories: ['spatial'] },
   { home: 229, ko: '2023 The Operator: Notated Human — 한전아트센터', en: '2023 The Operator: Notated Human — KEPCO Art Center', project: 'notated-human', file: 'ex-notated-2.webp', categories: ['contribution'] },
   { home: 230, ko: '2024 한국콘텐츠진흥원', en: '2024 Korea Creative Content Agency', categories: ['contribution'] },

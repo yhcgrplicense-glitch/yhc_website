@@ -64,27 +64,25 @@ export const projects = {
   },
 
   "code-name": {
-  title: "CODE NAME",
-  credits: [
-    ["Date", "2020"],
-    ["Service", "Stage Design"]
-  ],
-  media: [
-    ["코드네임_무대사진_02.jpg", 962],
-    ["코드네임_무대사진_03.jpg", 962],
-    ["코드네임_무대사진_01.jpg", 962],
-    ["코드네임_무대사진_04.jpg", 962],
-    ["코드네임_무대사진_04.jpg", 962],
-    ["코드네임_무대사진_05.jpg", 962
-  ],
-  info: [
-    ["WHAT WE DID", "작품 설명을 작성하는 부분"]
-  ],
-  articleHeight: 450,
-  footerHeight: 552,
-  production: false
-},
-  
+    title: "CODE NAME",
+    credits: [["Date", "2020"], ["Service", "Stage Design"]],
+    media: [
+      ["코드네임_무대사진_02.jpg", 962],
+      ["코드네임_무대사진_03.jpg", 962],
+      ["코드네임_무대사진_01.jpg", 962],
+      ["코드네임_무대사진_04.jpg", 962],
+      ["코드네임_무대사진_05.jpg", 962],
+      ["코드네임_01_작음.jpg", 930],
+      ["코드네임_02_작음.jpg", 939],
+      ["코드네임_70.jpg", 810],
+      ["코드네임_101.jpg", 810]
+    ],
+    info: [["WHAT WE DID", "뮤지컬 〈코드네임〉의 무대를 디자인했습니다. 무대 중앙에는 수식이 가득한 벽을 세우고 그 앞에 테이블과 의자를 배치했습니다. 장면에 따라 조명이 무대 전체를 비추거나 배우 한 사람에게 집중됩니다."]],
+    articleHeight: 450,
+    footerHeight: 552,
+    production: false
+  },
+
   "the-operator": {
     title: "THE OPERATOR #1\nPROTOTYPE",
     credits: [["Date","2023"],["Venue","한국콘텐츠진흥원, 서울"],["Service","Media Art / Installation Art"]],
