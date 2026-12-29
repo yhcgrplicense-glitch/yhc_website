@@ -578,19 +578,17 @@ html:lang(ko) .about-page .contact-callout h2{
 
 .about-scroll{display:none}
 @media(min-width:1025px){
-  /* Extend just the intro to the logo gutter. The article keeps its 1091px grid. */
   .about-page{--about-gutter:4vw}
   .about-page .header{padding-inline:var(--about-gutter)}
   .about-page .about-title{
     position:relative;
-    margin-inline:calc(50% - 50vw + var(--about-gutter));
-    padding:clamp(44px,11vh,100px) 0 clamp(48px,7vh,88px);
+    padding:clamp(44px,11vh,100px) 0 calc(clamp(24px,4vh,56px) + 64px);
     justify-content:space-between;
     gap:64px;
   }
   .about-title h1{font-size:min(5.85vw,88px);line-height:1.02;margin:0}
   .about-title p{
-    width:min(46%,534px);
+    width:min(100%,534px);
     font-size:clamp(20px,1.6vw,23px);
     line-height:1.42;
     text-wrap:balance;
