@@ -54,8 +54,7 @@ export const columns = [
     [221, null, 245, "2021 Content Impact — Ergo-sphere Direction & Design", "spatial"],
     [222, null, 245, "2021 Code: Register of Identity", "spatial"],
     [223, null, 245, "2021 Garden of Dance — Stage Visual Design", "spatial"],
-    [224, null, 245, "2021 The Principle of Cleaning — Reading Play", "spatial"],
-    [225, null, 245, "2021 The Principle of Cleaning — Theatre", "spatial"],
+    [225, null, 245, "2021 The Principle of Cleaning — Stage & Visual Design", "spatial"],
     [226, null, 245, "2020 Love Messenger — Stage Direction", "spatial"],
     [227, null, 245, "2020 Code Name — Musical Stage Design", "spatial"],
     [228, null, 245, "2017 Hanyang University Arts Theater", "spatial"]

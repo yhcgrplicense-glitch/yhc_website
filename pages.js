@@ -1,4 +1,4 @@
-import { columns } from './gallery.js?v=work74';
+import { columns } from './gallery.js?v=work75';
 import { projects } from './projects.js?v=work74';
 import { clientLogos } from './about-logos.js';
 
@@ -189,8 +189,7 @@ export const works = [
   { home: 221, ko: '2021 <콘텐츠임팩트> Ergo-sphere 연출·디자인', en: '2021 <Content Impact> — Ergo-sphere Direction & Design', project: 'ergosphere', file: 'yhc-ergo-06.jpg', categories: ['spatial', 'media'] },
   { home: 222, ko: '2021 <Code: Register of Identity> 총괄', en: '2021 <Code: Register of Identity> — Direction', project: 'code-register', file: 'yhc-register-01.jpg', categories: ['spatial', 'media'] },
   { home: 223, ko: '2021 무용극 <춤의 정원> 무대영상디자인', en: '2021 <Garden of Dance> — Stage Visual Design', project: 'garden-of-dance-2021', file: 'garden-of-dance-2021-02.jpg', categories: ['spatial', 'production', 'contribution'] },
-  { home: 224, ko: '2021 낭독극 <청소의 원리> 공간디자인', en: '2021 <The Principle of Cleaning> — Spatial Design', categories: ['spatial'] },
-  { home: 225, ko: '2021 연극 <청소의 원리> 무대·무대영상디자인', en: '2021 <The Principle of Cleaning> — Stage & Visual Design', project: 'cleaning', file: 'cleaning-stage-03.jpg', zoom: 128, categories: ['spatial', 'production'] },
+  { home: 225, ko: '2021 <청소의 원리> 무대·영상 디자인', en: '2021 <The Principle of Cleaning> — Stage & Visual Design', project: 'cleaning', file: 'cleaning-stage-03.jpg', zoom: 128, categories: ['spatial', 'production'] },
   { home: 226, ko: '2020 연극 <연애차사> 무대연출', en: '2020 <Love Messenger> — Stage Direction', categories: ['spatial'] },
   { home: 227, ko: '2020 뮤지컬 <코드네임> 무대디자인', en: '2020 Musical <Code Name> — Stage Design', project: 'code-name', file: '코드네임_02_작음.jpg', categories: ['spatial'] },
   { home: 228, ko: '2017 한양대학교 예술극장 리모델링 디자인 총괄', en: '2017 Hanyang University Arts Theater — Renovation Design', categories: ['spatial'] },
