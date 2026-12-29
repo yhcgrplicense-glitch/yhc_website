@@ -15,7 +15,7 @@ export const columns = [
     [202, null, 245, "2024 The Operator: Notated Human — Seoul Lightium", "media"],
     [203, null, 245, "2023 Artificial Shadow", "code-gallery-sejul"],
     [204, null, 245, "2023 Songjeong Cherry Blossom Festival", "media"],
-    [205, null, 245, "2023 Uijeongbu Street Mapping", "media"],
+    [205, null, 245, "2023 Uijeongbu Gungchon Bridge Media Art", "media"],
     [206, null, 245, "2022 Disorient: Ringularity", "media"],
     [207, null, 245, "2022 Render Output", "media"],
     [208, null, 245, "2021 Seongsu Sharing Center", "media"]

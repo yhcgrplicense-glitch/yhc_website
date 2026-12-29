@@ -1,6 +1,6 @@
 export const projects = {
   "gungchon-bridge": {
-    title: "GUNGCHON BRIDGE MEDIA ART",
+    title: "UIJEONGBU GUNGCHON BRIDGE MEDIA ART",
     credits: [["Date", "2023"], ["Service", "Media Art"]],
     media: [["yhc-gungchon-02.png", 942], ["yhc-gungchon-01.png", 942]],
     info: [["PROJECT DESCRIPTION", "내용 추가 예정"]],
