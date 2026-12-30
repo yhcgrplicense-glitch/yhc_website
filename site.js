@@ -1,6 +1,6 @@
 import { homeInventory, galleryColumns, cardTitle, mosaic, photoLanes } from './gallery.js?v=yhc120';
 import { projects } from './projects.js?v=yhc120';
-import { renderAbout, renderWork, renderProject, works } from './pages.js?v=yhc120';
+import { renderAbout, renderWork, renderProject, works } from './pages.js?v=yhc121';
 
 const email = 'yhcgrp.contact@gmail.com';
 const page = new URL(location.href);
@@ -243,7 +243,10 @@ if (isContact) {
   document.documentElement.lang = initialKorean ? 'ko' : 'en';
   const content = document.querySelector('.about-content, .work-content, .project-content');
   if (content?.classList.contains('about-content')) renderAbout(content, initialKorean);
-  if (content?.classList.contains('work-content')) renderWork(content, initialKorean);
+  if (content?.classList.contains('work-content')) {
+    renderWork(content, initialKorean);
+    content.querySelector('.work-filters').addEventListener('click', () => setLanguageLinks(initialKorean));
+  }
   if (content?.classList.contains('project-content')) renderProject(content, initialKorean, page);
   setLanguageLinks(initialKorean);
 }
