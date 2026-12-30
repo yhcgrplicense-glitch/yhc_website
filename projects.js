@@ -188,7 +188,7 @@ export const projects = {
   "songjeong-2023": {
     title: "SONGJEONG CHERRY BLOSSOM FESTIVAL",
     credits: [["Date", "2023"], ["Service", "Media Art"]],
-    media: [["songjeong-2023-06.jpg", 810], ["songjeong-2023-01.jpg", 962], ["songjeong-2023-04.jpg", 1920], ["songjeong-2023-02.jpg", 2156], ["songjeong-2023-03.jpg", 2156], ["songjeong-2023-05.jpg", 810], ["songjeong-2023-07.jpg", 810]],
+    media: [["songjeong-2023-06.jpg", 810], ["songjeong-2023-01.jpg", 962], ["songjeong-2023-07.jpg", 810], ["songjeong-2023-05.jpg", 810], ["songjeong-2023-04.jpg", 1920], ["songjeong-2023-02.jpg", 2156], ["songjeong-2023-03.jpg", 2156]],
     info: [["PROJECT DESCRIPTION", "내용 추가 예정"]],
     articleHeight: 450,
     footerHeight: 552,

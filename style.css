@@ -661,8 +661,7 @@ html:lang(ko) .about-page .contact-callout h2{
 }
 
 /* Respect the native resolution of the ACC archive and fit tall festival shots. */
-.project-content[data-project="acc-focus"] .page-photo,
-.project-content[data-project="songjeong-2023"] .page-photo {
+.project-content[data-project="acc-focus"] .page-photo {
   max-width: min(100%, var(--source-width, 1280px), calc(88svh * 1440 / var(--photo-height)));
   margin-inline: auto;
 }
@@ -730,4 +729,21 @@ html:lang(ko) .about-page .contact-callout h2{
 .project-content[data-project="acc-focus"] .project-hero .page-photo {
   max-width: min(100%, 1672px);
   aspect-ratio:1672 / 941;
+}
+
+/* Songjeong: 3:4, 2:3 and 2:3 portraits share one edge-to-edge row. */
+.project-content[data-project="songjeong-2023"] {
+  display:grid;
+  grid-template-columns:9fr 8fr 8fr;
+}
+.project-content[data-project="songjeong-2023"] > * {
+  grid-column:1 / -1;
+  min-width:0;
+}
+.project-content[data-project="songjeong-2023"] > .page-photo:nth-last-child(-n+3) {
+  grid-column:auto;
+  aspect-ratio:2 / 3;
+}
+.project-content[data-project="songjeong-2023"] > .page-photo:nth-last-child(3) {
+  aspect-ratio:3 / 4;
 }
