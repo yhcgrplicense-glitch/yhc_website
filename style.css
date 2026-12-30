@@ -735,7 +735,14 @@ html:lang(ko) .about-page .contact-callout h2{
 }
 
 .project-content[data-project="acc-focus"] .project-hero .page-photo {
+  container-type:inline-size;
   aspect-ratio:1672 / 941;
+}
+
+/* Level the orange entrance against the back wall while retaining the floor line. */
+.project-content[data-project="acc-focus"] .project-hero img[src$="shinmyeong-orange.png"] {
+  transform:translate(2%, 3%) perspective(120cqw) rotateY(-3.6deg) rotateX(-14deg)
+    skew(-0.35deg, -0.6deg) scale(1.15, 1.16);
 }
 
 /* Songjeong: 4:5, 4:5 and 2:3 portraits share one edge-to-edge row. */
