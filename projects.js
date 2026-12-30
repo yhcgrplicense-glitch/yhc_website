@@ -132,7 +132,7 @@ export const projects = {
     title: "ACC DESIGN FOCUS — SHINMYEONG: MUGAMSEODA",
     titleKo: "ACC 디자인 포커스\n〈신명: 무감서다〉",
     credits: [["Date", "2021"], ["Service", "Spatial Design"]],
-    media: [["../shinmyeong-orange.png", 810.43], ["acc-focus-01.jpg", 927], ["../shinmyeong-violet.png", 1078.26], ["acc-focus-03.jpg", 900]],
+    media: [["../shinmyeong-orange.png", 810.43], ["acc-focus-01.jpg", 927], [["../shinmyeong-side.jpg", 1920], ["../shinmyeong-violet.png", 1078.26]], ["acc-focus-03.jpg", 900]],
     info: [["PROJECT DESCRIPTION", "국립아시아문화전당 문화창조원에서 선보인 〈신명: 무감서다〉의 파빌리온 디자인과 LED 기술감독을 맡았습니다."]],
     articleHeight: 450,
     footerHeight: 552,

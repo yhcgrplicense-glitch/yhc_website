@@ -666,9 +666,16 @@ html:lang(ko) .about-page .contact-callout h2{
   width:min(100%, 1280px, 156.444svh);
   margin-inline:auto;
 }
-.project-content[data-project="acc-focus"] > .page-photo:has(img[src$="shinmyeong-violet.png"]) {
-  width:min(54%, 691.2px, 84.48svh);
+.acc-photo-pair {
+  display:grid;
+  grid-template-columns:227fr 424fr;
+  width:min(100%, 1280px, 156.444svh);
+  margin-inline:auto;
+  gap:0.6%;
+  aspect-ratio:656 / 318;
 }
+.acc-photo-pair .page-photo { aspect-ratio:auto; min-width:0; }
+.acc-photo-pair .page-photo:first-child img { transform:rotate(1deg) scale(1.026); }
 
 /* Figma gallery composition and continuing archive */
 .home-mosaic,.home-tail{grid-column:1/-1;min-width:0}

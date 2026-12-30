@@ -1,5 +1,5 @@
 import { columns, cardTitle } from './gallery.js?v=work90';
-import { projects } from './projects.js?v=detail113';
+import { projects } from './projects.js?v=detail114';
 import { clientLogos } from './about-logos.js';
 
 function photo(file, height, crop = [], eager = false) {
@@ -470,7 +470,9 @@ export function renderProject(content, korean, url) {
       </div>
       ${project.info.length ? `<div class="project-info">${project.info.map(([label, value]) => `<section><h2>${label}</h2><p>${value}</p></section>`).join('')}</div>` : ''}
     </div>
-    ${photos.map(renderPhoto).join('')}
+    ${photos.map(item => id === 'acc-focus' && Array.isArray(item[0])
+      ? `<div class="acc-photo-pair">${item.map(renderPhoto).join('')}</div>`
+      : renderPhoto(item)).join('')}
     ${project.closingVideo ? `<video src="${project.closingVideo}" aria-label="${projectTitle}" autoplay muted playsinline loop disablepictureinpicture style="display:block;width:min(100%,1280px,156.444svh);margin:auto;aspect-ratio:16/9;pointer-events:none"></video>` : ''}`;
   const callout = document.querySelector('.contact-callout');
   callout.style.setProperty('--footer-height', project.footerHeight);
