@@ -260,7 +260,13 @@ if (document.body.classList.contains('home-page')) {
   const featured = new Set(mosaic.map(item => item[1]));
   const remaining = [];
   const { original, additions } = homeInventory(works);
-  galleryColumns(original.filter(work => ![316, 318, 322].includes(work.home))).forEach((column, columnIndex) => {
+  const homeColumns = galleryColumns(original.filter(work => ![316, 318, 322].includes(work.home)));
+  // Scan all upper lanes before adding any lower cards. Category links can be shared.
+  for (const [id, , , , projectId] of homeColumns.flat()) {
+    if (id < 200 && projects[projectId]) featured.add(projectId);
+  }
+  const tailRatios = [0.86, 1.46, 1.78, 1.13, 1.52, 0.79, 1.25, 1.68, 1.04, 1.38, 0.91];
+  homeColumns.forEach((column, columnIndex) => {
     const lane = document.createElement('div');
     const [right, boxes] = photoLanes[columnIndex];
     lane.style.setProperty('--edge', right);
@@ -288,7 +294,7 @@ if (document.body.classList.contains('home-page')) {
         ? `<span class="card-media"><img src="./assets/${file}" alt="" ${zoom ? `style="width:${zoom}%;height:${zoom}%;margin-left:${(100-zoom)/2}%;object-position:top"` : ''} decoding="async" ${row < 2 ? '' : 'loading="lazy"'}></span>`
         : `<span class="card-media card-placeholder"></span>`;
       if (!file) card.firstElementChild.textContent = label;
-      if (file && !size && height == null) {
+      if (id < 200 && file && !size && height == null) {
         // Reserve the original image ratio even when a caption is cropped inside it.
         const image = card.querySelector('img');
         const sizeCard = () => {
@@ -302,8 +308,13 @@ if (document.body.classList.contains('home-page')) {
         card.style.cssText += `--fy:${y};--fw:${w};--fh:${h}`;
         lane.append(card);
       }
-      else if (!featured.has(projectId)) remaining.push(card);
-      else return;
+      else {
+        if (project && featured.has(projectId)) return;
+        if (project) featured.add(projectId);
+        const ratio = tailRatios[remaining.length % tailRatios.length];
+        card.style.aspectRatio = String(ratio);
+        remaining.push(card);
+      }
       cards.push(card);
     });
     gallery.append(lane);
@@ -345,8 +356,7 @@ if (document.body.classList.contains('home-page')) {
     for (const card of remaining) {
       const lane = heights.indexOf(Math.min(...heights));
       tailLanes[lane].append(card);
-      const [w,h] = card.style.aspectRatio.split('/').map(Number);
-      heights[lane] += (h / w || 245/333) + .04;
+      heights[lane] += 1 / parseFloat(card.style.aspectRatio) + .04;
     }
   }
 
