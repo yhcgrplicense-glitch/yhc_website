@@ -188,7 +188,7 @@ export const projects = {
   "songjeong-2023": {
     title: "SONGJEONG CHERRY BLOSSOM FESTIVAL",
     credits: [["Date", "2023"], ["Service", "Media Art"]],
-    media: [["../songjeong-2023-hd.png", 810], ["songjeong-2023-07.jpg", 810], ["songjeong-2023-05.jpg", 810], ["songjeong-2023-04.jpg", 1920], ["songjeong-2023-02.jpg", 2156], ["songjeong-2023-03.jpg", 2156], ["songjeong-2023-01.jpg", 962]],
+    media: [["../songjeong-2023-hd.png", 810], ["songjeong-2023-07.jpg", 810], ["songjeong-2023-05.jpg", 810], ["../IMG_3308.webp", 1800], ["../DSC01006.webp", 1800], ["songjeong-2023-03.jpg", 2156], ["songjeong-2023-01.jpg", 962]],
     info: [["PROJECT DESCRIPTION", "내용 추가 예정"]],
     articleHeight: 450,
     footerHeight: 552,
@@ -381,7 +381,7 @@ export const projects = {
     titleKo: "아시아문화지도 실크로드, 혜초의 길",
     title: "ASIA CULTURE MAP\nSILK ROAD – THE ROAD OF HAECHO",
     credits: [["Date", "2021"], ["Client", "GIST (Gwangju Institute of Science and Technology)"], ["Director", "YunHyuk Chang"], ["D.O.P", "Yoonho Jang"], ["Camera Assistant", "Sam Hong"], ["Title/VFX", "YunHyuk Chang"], ["Edit", "Yoonho Jang"]],
-    media: [["silk-road-1.jpg", 813], ["haecho-hd-02.jpg", 805], ["silk-road-3.jpg", 806], ["haecho-hd-01.jpg", 801], ["silk-road-5.jpg", 806]],
+    media: [["../silk-road-original.png", 809.36], ["haecho-hd-02.jpg", 805], ["silk-road-3.jpg", 806], ["haecho-hd-01.jpg", 801], ["silk-road-5.jpg", 806]],
     info: [],
     articleHeight: 649,
     footerHeight: 597,

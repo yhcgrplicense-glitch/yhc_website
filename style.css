@@ -731,19 +731,19 @@ html:lang(ko) .about-page .contact-callout h2{
   aspect-ratio:1672 / 941;
 }
 
-/* Songjeong: 3:4, 2:3 and 2:3 portraits share one edge-to-edge row. */
+/* Songjeong: 4:5, 4:5 and 2:3 portraits share one edge-to-edge row. */
 .project-content[data-project="songjeong-2023"] {
   display:grid;
-  grid-template-columns:9fr 8fr 8fr;
+  grid-template-columns:6fr 6fr 5fr;
 }
 .project-content[data-project="songjeong-2023"] > * {
   grid-column:1 / -1;
   min-width:0;
 }
-.project-content[data-project="songjeong-2023"] > .page-photo:nth-last-child(-n+4):not(:last-child) {
+.project-content[data-project="songjeong-2023"] > .page-photo:where(:nth-last-child(-n+4):not(:last-child)) {
   grid-column:auto;
-  aspect-ratio:2 / 3;
+  aspect-ratio:4 / 5;
 }
-.project-content[data-project="songjeong-2023"] > .page-photo:nth-last-child(4) {
-  aspect-ratio:3 / 4;
+.project-content[data-project="songjeong-2023"] > .page-photo:nth-last-child(2) {
+  aspect-ratio:2 / 3;
 }
