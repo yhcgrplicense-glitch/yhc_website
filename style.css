@@ -666,9 +666,9 @@ html:lang(ko) .about-page .contact-callout h2{
   max-width: min(100%, var(--source-width, 1280px), calc(88svh * 1440 / var(--photo-height)));
   margin-inline: auto;
 }
-.page-photo:has(img[src$="acc-focus-01.jpg"]) { --source-width: 766px; }
+.page-photo:has(img[src$="home83-09.jpg"]) { --source-width: 766px; }
 .page-photo:has(img[src$="acc-focus-02.jpg"]) { --source-width: 563px; }
-.page-photo:has(img[src$="acc-focus-03.jpg"]) { --source-width: 746px; }
+.page-photo:has(img[src$="home83-10.jpg"]) { --source-width: 746px; }
 
 /* Figma gallery composition and continuing archive */
 .home-mosaic,.home-tail{grid-column:1/-1;min-width:0}
@@ -707,4 +707,21 @@ html:lang(ko) .about-page .contact-callout h2{
 .home-additions>div+div{padding-top:5vw}
 @media(min-width:841px){
   .home-additions{margin-inline:calc(26 * var(--unit))}
+}
+
+/* Keep the two smaller Code Name stills at their intrinsic size or smaller. */
+.project-content[data-project="code-name"] > .page-photo:has(img[src$="_작음.jpg"]) {
+  aspect-ratio:auto;
+  background:transparent;
+}
+.project-content[data-project="code-name"] > .page-photo img[src$="_작음.jpg"] {
+  position:static;
+  width:auto;
+  max-width:100%;
+  height:auto;
+  margin-inline:auto;
+}
+
+.project-content[data-project="acc-focus"] .page-photo img[src*="acc-focus-"] {
+  filter:url("#acc-sharpen");
 }

@@ -75,6 +75,8 @@ export function renderAbout(content, korean) {
 
 // Use portfolio sources only for Work and project views. Home and About keep their own assets.
 const portfolioPhotos = {
+  'acc-focus-01.jpg': 'home83-09.jpg',
+  'acc-focus-03.jpg': 'home83-10.jpg',
   'da69777b035e7b51.png': 'work-inherent-room.jpg',
   'affec16b48ed5441.png': 'work-inherent-console.jpg',
   'd03efd63d8c9defb.png': 'work-inherent-light.jpg',
