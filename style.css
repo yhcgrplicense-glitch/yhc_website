@@ -662,17 +662,13 @@ html:lang(ko) .about-page .contact-callout h2{
 
 /* Match the paired images to the full photo rows. */
 .project-content[data-project="acc-focus"] > .page-photo,
-.project-content[data-project="acc-focus"] .project-hero .page-photo,
-.acc-photo-pair {
+.project-content[data-project="acc-focus"] .project-hero .page-photo {
   width:min(100%, 1280px, 156.444svh);
   margin-inline:auto;
 }
-.acc-photo-pair {
-  display:grid;
-  grid-template-columns:minmax(0,1124fr) minmax(0,1158fr);
-  aspect-ratio:calc(1800 / 1158 + 1800 / 1124);
+.project-content[data-project="acc-focus"] > .page-photo:has(img[src$="shinmyeong-violet.png"]) {
+  width:min(54%, 691.2px, 84.48svh);
 }
-.acc-photo-pair .page-photo { aspect-ratio:auto; }
 
 /* Figma gallery composition and continuing archive */
 .home-mosaic,.home-tail{grid-column:1/-1;min-width:0}

@@ -1,5 +1,5 @@
 import { columns, cardTitle } from './gallery.js?v=work90';
-import { projects } from './projects.js?v=detail111';
+import { projects } from './projects.js?v=detail113';
 import { clientLogos } from './about-logos.js';
 
 function photo(file, height, crop = [], eager = false) {
@@ -459,9 +459,6 @@ export function renderProject(content, korean, url) {
   const projectTitle = korean && project.titleKo ? project.titleKo : project.title;
   const [file, height, ...crop] = hero;
   const renderPhoto = ([image, height, ...crop]) => workPhoto(image, height, crop);
-  const pair = id === 'acc-focus'
-    ? `<div class="acc-photo-pair">${photos.splice(0, 2).map(renderPhoto).join('')}</div>`
-    : '';
   const lead = workPhoto(file, height, crop, true);
   document.title = `${projectTitle.replaceAll('\n', ' ')} | YHC GROUP`;
   document.body.classList.toggle('production-detail', project.production);
@@ -473,7 +470,7 @@ export function renderProject(content, korean, url) {
       </div>
       ${project.info.length ? `<div class="project-info">${project.info.map(([label, value]) => `<section><h2>${label}</h2><p>${value}</p></section>`).join('')}</div>` : ''}
     </div>
-    ${pair}${photos.map(renderPhoto).join('')}
+    ${photos.map(renderPhoto).join('')}
     ${project.closingVideo ? `<video src="${project.closingVideo}" aria-label="${projectTitle}" autoplay muted playsinline loop disablepictureinpicture style="display:block;width:min(100%,1280px,156.444svh);margin:auto;aspect-ratio:16/9;pointer-events:none"></video>` : ''}`;
   const callout = document.querySelector('.contact-callout');
   callout.style.setProperty('--footer-height', project.footerHeight);

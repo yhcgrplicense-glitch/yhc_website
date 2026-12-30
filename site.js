@@ -1,6 +1,6 @@
 import { homeInventory, galleryColumns, cardTitle, mosaic, photoLanes } from './gallery.js?v=home102';
-import { projects } from './projects.js?v=detail111';
-import { renderAbout, renderWork, renderProject, works } from './pages.js?v=about112';
+import { projects } from './projects.js?v=detail113';
+import { renderAbout, renderWork, renderProject, works } from './pages.js?v=detail113';
 
 const email = 'yhcgrp.contact@gmail.com';
 const page = new URL(location.href);
