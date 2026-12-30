@@ -1,5 +1,5 @@
 import { columns, cardTitle } from './gallery.js?v=work90';
-import { projects } from './projects.js?v=detail108';
+import { projects } from './projects.js?v=detail109';
 import { clientLogos } from './about-logos.js';
 
 function photo(file, height, crop = [], eager = false) {
@@ -207,7 +207,7 @@ export const works = [
   { home: 239, ko: '2022 뮤지컬 <유진과 유진> 무대디자인', en: '2022 Musical <Eugene & Eugene> — Stage Design', project: 'eugene', file: 'eugene-stage-02.jpg', categories: ['contribution'] },
   { home: 240, ko: '2021 <신명: 무감서다> 공간·파빌리온 디자인', en: '2021 <Shinmyeong: Mugamseoda> — Spatial & Pavilion Design', project: 'shinmyeong-mugamseoda', file: 'yhc-mugamseoda-02.jpg', categories: ['contribution'] },
   { home: 241, ko: '2021 광주 디자인 비엔날레 신명 공간기획·디자인', en: '2021 Gwangju Design Biennale — Shinmyeong Spatial Design', project: 'shinmyeong-gwangju', file: 'yhc-shinmyeong-gwangju-02.jpg', categories: ['contribution'] },
-  { home: 242, ko: '2021 ACC 디자인 포커스 〈신명: 무감서다〉 공간 디자인', en: '2021 ACC Design Focus — Shinmyeong: Mugamseoda — Spatial Design', project: 'acc-focus', file: 'acc-focus-06.jpg', categories: ['contribution'] },
+  { home: 242, ko: '2021 ACC 디자인 포커스 〈신명: 무감서다〉 공간 디자인', en: '2021 ACC Design Focus — Shinmyeong: Mugamseoda — Spatial Design', project: 'acc-focus', file: '../shinmyeong-cover.png', categories: ['contribution'] },
   { home: 243, ko: '2021 내일의 예술展 〈신명〉 공간 디자인', en: '2021 Art of Tomorrow — Shinmyeong — Spatial Design', project: 'art-tomorrow', file: 'art-tomorrow-06.jpg', categories: ['contribution'] },
   { home: 244, ko: '2021 뮤지컬 <유진과 유진> 무대디자인', en: '2021 Musical <Eugene & Eugene> — Stage Design', project: 'eugene', file: 'eugene-stage-05.jpg', categories: ['contribution'] },
   { home: 245, ko: '2021 뮤지컬 <술루우수우> 무대디자인', en: '2021 Musical <Sulluusu> — Stage Design', project: 'sulluusu', file: 'sulluusu-stage-03.jpg', categories: ['contribution'] },
@@ -456,9 +456,7 @@ export function renderProject(content, korean, url) {
   const pair = id === 'acc-focus'
     ? `<div class="acc-photo-pair">${photos.splice(0, 2).map(renderPhoto).join('')}</div>`
     : '';
-  const lead = project.heroVideo
-    ? `<video src="${project.heroVideo}" poster="./assets/${file}" aria-label="${projectTitle}" autoplay muted playsinline controls loop style="display:block;width:100%;aspect-ratio:16/9"></video>`
-    : workPhoto(file, height, crop, true);
+  const lead = workPhoto(file, height, crop, true);
   document.title = `${projectTitle.replaceAll('\n', ' ')} | YHC GROUP`;
   document.body.classList.toggle('production-detail', project.production);
   content.innerHTML = `
@@ -469,8 +467,8 @@ export function renderProject(content, korean, url) {
       </div>
       ${project.info.length ? `<div class="project-info">${project.info.map(([label, value]) => `<section><h2>${label}</h2><p>${value}</p></section>`).join('')}</div>` : ''}
     </div>
-    ${project.heroVideo ? `<div class="project-hero">${workPhoto(file, height, crop)}</div>` : ''}
-    ${pair}${photos.map(renderPhoto).join('')}`;
+    ${pair}${photos.map(renderPhoto).join('')}
+    ${project.closingVideo ? `<video src="${project.closingVideo}" aria-label="${projectTitle}" autoplay muted playsinline loop disablepictureinpicture style="display:block;width:min(100%,1280px,156.444svh);margin:auto;aspect-ratio:16/9;pointer-events:none"></video>` : ''}`;
   const callout = document.querySelector('.contact-callout');
   callout.style.setProperty('--footer-height', project.footerHeight);
   if (project.production && korean) {
