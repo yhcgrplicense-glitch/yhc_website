@@ -125,6 +125,31 @@ const homeImageSizes = {
   "16315cfeac50106a.png": [1005, 565]
 };
 
+// Full-resolution sources for Home only. Keep original Work and photo links intact.
+const homePhotos = {
+  56: 'yhc-register-05.jpg',
+  57: 'ex-seasons-2.webp',
+  58: 'work-platform-installation.jpg',
+  60: 'ex-forest-4.webp',
+  62: 'ex-platform-1.webp',
+  63: 'ex-notated-3.webp',
+  65: 'ex-inherent-1.webp',
+  66: 'ex-inherent-2.webp',
+  67: 'ex-platform-2.webp',
+  68: 'ex-seasons-3.webp',
+  69: 'ex-seasons-1.webp',
+  70: 'ex-ss-silk-road-1.webp',
+  71: 'work-digital-exhibition.jpg',
+  72: 'ex-prototype-3.webp',
+  75: 'ex-ss-silk-road-2.webp',
+  76: 'yhc-ringularity-01.jpg',
+  77: 'ex-forest-3.webp',
+  78: 'ex-forest-1.webp',
+  81: 'ex-forest-2.webp',
+  82: 'ex-ergosphere.webp',
+  83: 'ex-personal-1.webp',
+};
+
 export function galleryColumns(works) {
   const lanes = columns.map(column => column.filter(([id, file]) => file || !omittedAdditions.has(id)));
   const existing = new Set(columns.flat().map(([id]) => id));
@@ -137,7 +162,7 @@ export function galleryColumns(works) {
   // Remove the two interviews after placement so other cards keep their columns.
   return lanes.map(lane => lane.filter(([id]) => id !== 252 && id !== 253).map(([id, file, height, title, target]) => {
     // An original photograph owns its link, independent of Work inventory IDs.
-    if (file) return [id, file, height, title, target];
+    if (file) return [id, homePhotos[id] ?? file, height, title, target];
     const work = byHome.get(id);
     if (work?.file) return [id, work.file, null, work.en, work.project, null, work.zoom, homeImageSizes[work.file]];
     return [id, file, height, title, work?.project ?? target, work?.photo];
