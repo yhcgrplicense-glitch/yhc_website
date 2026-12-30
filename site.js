@@ -448,7 +448,7 @@ if (document.body.classList.contains('home-page')) {
     arrangeGallery();
     measure();
   });
-  const rise = [34, 22, 40, 28];
+  const rise = [5, 8, 10, 7];
   const settleDistance = [.48, .62, .49, .69];
   let animationFrame;
   let geometry;
