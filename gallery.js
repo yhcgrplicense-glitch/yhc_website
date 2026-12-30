@@ -95,7 +95,7 @@ const homeImageSizes = {
   "sinwol-lab-02.jpg": [1920, 1080],
   "frilly-bebe-01.jpg": [1417, 1063],
   "sageun-archive-03.png": [871, 483],
-  "guri-2025.jpg": [4032, 3024],
+  "../guri-photo-2.jpg": [1500, 2000],
   "cleaning-stage-03.jpg": [1920, 1080],
   "eugene-stage-05.jpg": [879, 497],
   "eugene-stage-02.jpg": [1189, 793],

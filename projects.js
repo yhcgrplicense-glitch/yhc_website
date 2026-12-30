@@ -76,7 +76,7 @@ export const projects = {
     title: "GURI MEDIA ART",
     titleKo: "구리시 미디어아트",
     credits: [["Date", "2025"], ["Service", "Media Art"]],
-    media: [["guri-2025.jpg", 1080], ["../guri-photo-1.jpg", 1920], ["../guri-photo-2.jpg", 1920], ["../guri-photo-3.jpg", 1920]],
+    media: [["../guri-photo-1.jpg", 1920], ["../guri-photo-2.jpg", 1920], ["../guri-photo-3.jpg", 1920]],
     info: [],
     articleHeight: 450,
     footerHeight: 552,
