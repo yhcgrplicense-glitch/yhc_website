@@ -725,3 +725,21 @@ html:lang(ko) .about-page .contact-callout h2{
 .project-content[data-project="acc-focus"] .page-photo img[src*="acc-focus-"] {
   filter:url("#acc-sharpen");
 }
+
+.project-content[data-project="acc-focus"] .project-hero .page-photo {
+  max-width: min(100%, 1672px);
+}
+
+/* Keep the approved framing and soften the LEDs toward the original exposure. */
+.project-content[data-project="acc-focus"] .project-hero img[src$="shinmyeong-restored.png"] {
+  transform: rotate(-1deg) scale(1.032);
+  filter: saturate(.80) contrast(.91) brightness(.95);
+}
+/* Dim only the central projection, keeping the LED banks untouched. */
+.project-content[data-project="acc-focus"] .project-hero .page-photo:has(img[src$="shinmyeong-level.png"])::after {
+  content:"";
+  position:absolute;
+  inset:5% 37% 9.5% 36.9%;
+  background:rgb(14 21 18 / 32%);
+  pointer-events:none;
+}
