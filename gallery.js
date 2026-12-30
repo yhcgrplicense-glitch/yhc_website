@@ -148,6 +148,7 @@ const homePhotos = {
   81: 'ex-forest-2.webp',
   82: 'ex-ergosphere.webp',
   83: 'ex-personal-1.webp',
+  84: '../register-home.png',
 };
 
 export function galleryColumns(works) {

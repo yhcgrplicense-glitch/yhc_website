@@ -1,4 +1,4 @@
-import { homeInventory, galleryColumns, cardTitle, mosaic, photoLanes } from './gallery.js?v=home101';
+import { homeInventory, galleryColumns, cardTitle, mosaic, photoLanes } from './gallery.js?v=home102';
 import { projects } from './projects.js?v=detail100';
 import { renderAbout, renderWork, renderProject, works } from './pages.js?v=detail100';
 
