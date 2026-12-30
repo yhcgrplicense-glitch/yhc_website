@@ -391,7 +391,7 @@ export const projects = {
     title: "SEONGSU URBAN REGENERATION\nMEDIA ART FESTIVAL\n〈SEONGSU SILK ROAD〉",
     titleKo: "성수 도시재생 미디어아트 페스티벌\n〈성수 실크로드〉",
     credits: [["Date", "2021"], ["Venue", "성수나눔공유센터"], ["Service", "Media Art"], ["Client", "Seongdong-gu Office, Seongsu Urban Regeneration Support Center, Seongsusien co-operative"], ["Director", "YunHyuk Chang"], ["D.O.P", "Yoonho Jang"], ["Camera Assistant", "Hong Sam, Yongtaek Shin"], ["Edit", "Yoonho Jang"], ["Color Grading", "Sooyeon Jo"]],
-    media: [["../seongsu-center-1.png", 1920], ["../seongsu-center-2.png", 810], ["../seongsu-center-3.png", 810], ["../seongsu-center-4.png", 1920]],
+    media: [["seongsu-facade-01.jpg", 960], ["seongsu-facade-02.jpg", 960], ["seongsu-facade-03.jpg", 791], ["../seongsu-center-1.png", 1920], ["seongsu-site-02.jpg", 2560], ["../seongsu-center-4.png", 1920], ["seongsu-site-04.jpg", 1920], ["seongsu-site-05.jpg", 2160], ["../seongsu-center-3.png", 810], ["../seongsu-center-2.png", 810], ["seongsu-2.jpg", 800], ["ex-ss-silk-road-2.webp", 2160]],
     info: [["PROJECT DESCRIPTION", "성수의 거리와 건물 외벽을 무대로, 소리에 반응하는 미디어아트와 지역의 이야기를 전하는 미디어파사드를 선보였습니다. 성수나눔공유센터의 직각으로 꺾인 외벽을 따라 장면이 이어지도록 영상을 구성했습니다."]],
     articleHeight: 715,
     footerHeight: 597,
