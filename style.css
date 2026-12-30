@@ -740,10 +740,10 @@ html:lang(ko) .about-page .contact-callout h2{
   grid-column:1 / -1;
   min-width:0;
 }
-.project-content[data-project="songjeong-2023"] > .page-photo:nth-last-child(-n+3) {
+.project-content[data-project="songjeong-2023"] > .page-photo:nth-last-child(-n+4):not(:last-child) {
   grid-column:auto;
   aspect-ratio:2 / 3;
 }
-.project-content[data-project="songjeong-2023"] > .page-photo:nth-last-child(3) {
+.project-content[data-project="songjeong-2023"] > .page-photo:nth-last-child(4) {
   aspect-ratio:3 / 4;
 }
