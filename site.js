@@ -265,7 +265,6 @@ if (document.body.classList.contains('home-page')) {
   for (const [id, , , , projectId] of homeColumns.flat()) {
     if (id < 200 && projects[projectId]) featured.add(projectId);
   }
-  const tailRatios = [0.86, 1.46, 1.78, 1.13, 1.52, 0.79, 1.25, 1.68, 1.04, 1.38, 0.91];
   homeColumns.forEach((column, columnIndex) => {
     const lane = document.createElement('div');
     const [right, boxes] = photoLanes[columnIndex];
@@ -311,8 +310,6 @@ if (document.body.classList.contains('home-page')) {
       else {
         if (project && featured.has(projectId)) return;
         if (project) featured.add(projectId);
-        const ratio = tailRatios[remaining.length % tailRatios.length];
-        card.style.aspectRatio = String(ratio);
         remaining.push(card);
       }
       cards.push(card);
@@ -350,15 +347,43 @@ if (document.body.classList.contains('home-page')) {
     card.append(media);
     composition.append(card);
   }
-  const tailLanes = Array.from({length:4}, () => tail.appendChild(document.createElement('div')));
-  function distributeTail(compact) {
-    const heights = Array(compact ? 2 : 4).fill(0);
-    for (const card of remaining) {
-      const lane = heights.indexOf(Math.min(...heights));
-      tailLanes[lane].append(card);
-      heights[lane] += 1 / parseFloat(card.style.aspectRatio) + .04;
-    }
+  // Continue the upper mosaic on the same 1388px canvas.
+  // Home ID, x, y, width, height, optional focal point and exposure.
+  const tailFrames = [
+    [205,0,0,556,315,'50% 75%'], [204,893,0,495,272,'48% 50%',.85],
+    [207,574,48,301,392,'54% 50%'],
+    [211,893,290,235,149], [212,1146,290,242,194], [200,76,333,261,165],
+    [203,355,458,520,260], [215,893,502,495,290,'60% 50%',.78],
+    [213,0,516,337,250], [214,355,736,252,175], [216,625,736,250,160],
+    [201,0,784,337,390,'36% 50%',.72], [217,893,810,272,207],
+    [218,1183,810,205,143], [223,355,929,520,300],
+    [255,893,1035,495,282], [248,0,1192,337,182],
+    [219,355,1247,270,180], [226,643,1247,232,180],
+    [210,893,1335,338,264,'40% 50%',.78],
+    [225,0,1445,546,300,'42% 42%'], [228,564,1445,311,216],
+    [230,893,1617,370,206], [233,0,1763,288,181], [238,306,1763,240,166],
+    [254,564,1841,482,258,'50% 55%',.84], [256,1064,1841,324,350,'60% 50%'],
+    [243,0,1962,546,330,'50% 50%',.83]
+  ];
+  const byId = new Map(remaining.map(card => [Number(card.dataset.id), card]));
+  let bottom = 0;
+  function placeTail(card, x, y, w, h, focus = 'center', exposure = 1) {
+    card.style.setProperty('--tx', x);
+    card.style.setProperty('--ty', y);
+    card.style.setProperty('--tw', w);
+    card.style.setProperty('--th', h);
+    card.style.setProperty('--position', focus);
+    card.style.aspectRatio = w + ' / ' + h;
+    if (exposure !== 1) card.style.setProperty('--exposure', exposure);
+    tail.append(card);
+    bottom = Math.max(bottom, y + h);
   }
+  for (const [id, ...frame] of tailFrames) {
+    if (byId.has(id)) placeTail(byId.get(id), ...frame);
+    byId.delete(id);
+  }
+  for (const card of byId.values()) placeTail(card, 0, bottom + 18, 580, 325);
+  tail.style.setProperty('--tail-height', bottom);
 
   if (additions.length) {
     const archive = document.createElement('div');
@@ -415,7 +440,6 @@ if (document.body.classList.contains('home-page')) {
   const originalCards = lanes.map(lane => [...lane.children]);
   function arrangeGallery() {
     const compact = compactGallery.matches;
-    distributeTail(compact);
     lanes.slice(2).forEach(lane => { lane.hidden = compact; });
     if (!compact) {
       lanes.forEach((lane, i) => lane.append(...originalCards[i]));

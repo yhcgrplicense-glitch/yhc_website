@@ -681,8 +681,9 @@ html:lang(ko) .about-page .contact-callout h2{
 .home-mosaic,.home-tail{grid-column:1/-1;min-width:0}
 .home-mosaic{position:relative;aspect-ratio:1388/2308}
 .home-mosaic .card{position:absolute;left:var(--x);top:var(--y);width:var(--w);height:var(--h)}
-.home-tail{display:grid;grid-template-columns:repeat(4,1fr);gap:.5vw}
-.home-tail>div{display:flex;flex-direction:column;gap:1vw;min-width:0}
+.home-tail img{filter:brightness(var(--exposure,1)) contrast(1.05)}
+.home-tail .card-placeholder{background:linear-gradient(140deg,#171719,#29292d)}
+.home-tail .card:hover .card-placeholder{background:#323236}
 @media(min-width:841px){
   .home-page .gallery{display:block;margin-inline:0;container-type:inline-size;--unit:calc(100cqw / 1440)}
   .home-page .gallery-column{position:absolute;top:0;left:calc(var(--edge) * var(--unit));padding:0;width:0}
@@ -691,14 +692,22 @@ html:lang(ko) .about-page .contact-callout h2{
   .home-mosaic,.home-tail{margin-inline:calc(26 * var(--unit))}
   .home-mosaic{isolation:isolate}
   .home-mosaic .card[hidden]{display:none}
-  .home-tail{margin-top:calc(18 * var(--unit))}
+  .home-tail{position:relative;margin-top:calc(18 * var(--unit));height:calc(var(--tail-height) * var(--unit))}
+  .home-tail>.card{
+    position:absolute;
+    left:calc(var(--tx) * var(--unit));top:calc(var(--ty) * var(--unit));
+    width:calc(var(--tw) * var(--unit));height:calc(var(--th) * var(--unit));
+  }
 }
 @media(max-width:840px){
  .home-page .gallery-column>.card{aspect-ratio:var(--fw) / var(--fh)}
  .home-mosaic{aspect-ratio:auto;columns:2;column-gap:1.4vw}
  .home-mosaic .card{position:relative;inset:auto;width:100%;height:auto;break-inside:avoid;margin-bottom:1.4vw}
- .home-tail{grid-template-columns:repeat(2,1fr);gap:1.4vw}
- .home-tail>div:empty{display:none}
+ .home-tail{columns:2;column-gap:1.4vw}
+ .home-tail>.card{break-inside:avoid;margin-bottom:1.4vw}
+ .home-tail>.card-placeholder-link{min-height:7rem}
+ .home-tail>.card:nth-child(5n+3){width:86%;margin-left:auto}
+ .home-tail>.card:nth-child(7n+4){width:92%}
 }
 
 /* Share desktop framing across both gallery layouts. */
