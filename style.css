@@ -747,3 +747,20 @@ html:lang(ko) .about-page .contact-callout h2{
 .project-content[data-project="songjeong-2023"] > .page-photo:nth-last-child(2) {
   aspect-ratio:2 / 3;
 }
+
+.project-content[data-project="seongsu"] {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:0;
+}
+.project-content[data-project="seongsu"] > * {
+  grid-column:1 / -1;
+}
+.project-content[data-project="seongsu"] > .page-photo:has(img:is(
+  [src$="seongsu-center-4.png"], [src$="seongsu-center-1.png"],
+  [src$="seongsu-site-02.jpg"], [src$="seongsu-site-04.jpg"]
+)) {
+  grid-column:auto;
+  width:100%;
+  aspect-ratio:3 / 4;
+}
