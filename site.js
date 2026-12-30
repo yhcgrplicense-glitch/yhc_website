@@ -1,6 +1,6 @@
-import { galleryColumns, cardTitle, mosaic, photoLanes } from './gallery.js?v=work85';
-import { projects } from './projects.js?v=work83';
-import { renderAbout, renderWork, renderProject, works } from './pages.js?v=work83';
+import { homeInventory, galleryColumns, cardTitle, mosaic, photoLanes } from './gallery.js?v=work90';
+import { projects } from './projects.js?v=work90';
+import { renderAbout, renderWork, renderProject, works } from './pages.js?v=work90';
 
 const email = 'yhcgrp.contact@gmail.com';
 const page = new URL(location.href);
@@ -259,7 +259,8 @@ if (document.body.classList.contains('home-page')) {
   const languageQuery = initialKorean ? '&lang=ko' : '';
   const featured = new Set(mosaic.map(item => item[1]));
   const remaining = [];
-  galleryColumns(works.filter(work => ![316, 318, 322].includes(work.home))).forEach((column, columnIndex) => {
+  const { original, additions } = homeInventory(works);
+  galleryColumns(original.filter(work => ![316, 318, 322].includes(work.home))).forEach((column, columnIndex) => {
     const lane = document.createElement('div');
     const [right, boxes] = photoLanes[columnIndex];
     lane.style.setProperty('--edge', right);
@@ -349,6 +350,47 @@ if (document.body.classList.contains('home-page')) {
     }
   }
 
+  if (additions.length) {
+    const archive = document.createElement('div');
+    archive.className = 'home-additions';
+    gallery.append(archive);
+    // Independent stacks keep earlier cards fixed as new projects arrive.
+    const stacks = [0, 1].map(() => archive.appendChild(document.createElement('div')));
+    const heights = [0, 0.1];
+    // Relative width, aspect ratio and left indent within a stack.
+    const frames = [[100,1.65,0], [81,0.95,5], [67,1.08,22], [95,1.85,0],
+                    [86,1.48,10], [73,1.28,21], [94,2.05,0], [88,1.15,3]];
+    additions.forEach((work, index) => {
+      const side = heights[0] <= heights[1] ? 0 : 1;
+      const [width, ratio, indent] = frames[index % frames.length];
+      const card = document.createElement('a');
+      const label = cardTitle((initialKorean && work.ko) || work.en);
+      card.className = 'card';
+      card.dataset.id = work.home;
+      card.href = work.project && projects[work.project]
+        ? './project.html?id=' + encodeURIComponent(work.project) + '&from=home' + languageQuery
+        : './work.html?category=' + encodeURIComponent(work.categories[0]) + languageQuery + '#work-' + work.home;
+      card.setAttribute('aria-label', label);
+      card.style.cssText = `width:${width}%;margin-left:${indent}%;aspect-ratio:${ratio}`;
+      const media = card.appendChild(document.createElement('span'));
+      media.className = 'card-media';
+      if (work.file) {
+        const image = media.appendChild(new Image());
+        image.alt = '';
+        image.loading = 'lazy';
+        image.decoding = 'async';
+        image.src = './assets/' + work.file;
+      } else {
+        card.classList.add('card-placeholder-link');
+        media.classList.add('card-placeholder');
+        media.textContent = label;
+      }
+      stacks[side].append(card);
+      heights[side] += width / 100 / ratio + 0.04;
+      cards.push(card);
+    });
+  }
+
   if ('IntersectionObserver' in window && !reducedMotion.matches) {
     const reveal = new IntersectionObserver(entries => {
       entries.filter(entry => entry.isIntersecting).forEach(({ target }) => {
@@ -376,6 +418,7 @@ if (document.body.classList.contains('home-page')) {
       lane.replaceChildren(...photos.filter(card => Number(card.dataset.id) < 200));
     });
   }
+  arrangeGallery();
   compactGallery.addEventListener('change', () => {
     arrangeGallery();
     measure();

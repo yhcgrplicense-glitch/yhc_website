@@ -182,3 +182,28 @@ export const mosaic = [
   [27,"seongsu",1,2061,235.14,198.209,[149.77,100,-49.77,0]],
   [28,"lone-digger",795,2110,355,198],
 ];
+
+// Freeze the original inventory so new entries never reshuffle the designed cards.
+const originalHomes = new Set([
+  322,318,316,200,201,202,236,58,203,204,205,206,54,207,261,209,210,211,212,213,
+  214,215,216,217,218,252,253,254,237,219,220,221,222,223,225,226,227,228,229,
+  230,231,232,233,234,238,239,240,241,242,243,244,245,246,247,248,255,256,257,
+  258,259,260,249,250,251
+]);
+
+export function homeInventory(works) {
+  const original = works.filter(work => originalHomes.has(work.home));
+  const represented = new Set([
+    ...columns.flat().map(card => card[4]),
+    ...mosaic.map(card => card[1]),
+    ...original.map(work => work.project)
+  ].filter(Boolean));
+  const additions = new Map();
+  for (const work of works) {
+    if (originalHomes.has(work.home) || represented.has(work.project)) continue;
+    const key = work.project || work.home;
+    const previous = additions.get(key);
+    if (!previous || (!previous.file && work.file)) additions.set(key, work);
+  }
+  return { original, additions: [...additions.values()] };
+}

@@ -684,17 +684,27 @@ html:lang(ko) .about-page .contact-callout h2{
   .home-mosaic,.home-tail{margin-inline:calc(26 * var(--unit))}
   .home-mosaic{isolation:isolate}
   .home-mosaic .card[hidden]{display:none}
-  .home-mosaic [data-photo="13"] .card-media{inset:.35% .156%;rotate:-.27deg}
-  .home-mosaic [data-photo="27"] .card-media{inset:.105% .074%;rotate:.1deg}
   .home-tail{margin-top:calc(18 * var(--unit))}
-  .gallery-column [data-id="77"] img{position:absolute;height:173.87%;left:.14%;top:.57%}
-  .gallery-column [data-id="79"] img{position:absolute;width:127.81%;height:181.94%;left:-15.21%;top:-32.86%}
-  .gallery-column [data-id="83"] img{position:absolute;width:143.61%;height:160.56%;left:-26.16%;top:-30.1%}
-  .gallery-column [data-id="84"] img{position:absolute;width:174.28%;height:123.17%;left:-59.55%;top:.2%}
 }
 @media(max-width:840px){
+ .home-page .gallery-column>.card{aspect-ratio:var(--fw) / var(--fh)}
  .home-mosaic{aspect-ratio:auto;columns:2;column-gap:1.4vw}
  .home-mosaic .card{position:relative;inset:auto;width:100%;height:auto;break-inside:avoid;margin-bottom:1.4vw}
  .home-tail{grid-template-columns:repeat(2,1fr);gap:1.4vw}
  .home-tail>div:empty{display:none}
+}
+
+/* Share desktop framing across both gallery layouts. */
+.home-mosaic [data-photo="13"] .card-media{inset:.35% .156%;rotate:-.27deg}
+.home-mosaic [data-photo="27"] .card-media{inset:.105% .074%;rotate:.1deg}
+.gallery-column [data-id="77"] img{position:absolute;height:173.87%;left:.14%;top:.57%}
+.gallery-column [data-id="79"] img{position:absolute;width:127.81%;height:181.94%;left:-15.21%;top:-32.86%}
+.gallery-column [data-id="83"] img{position:absolute;width:143.61%;height:160.56%;left:-26.16%;top:-30.1%}
+.gallery-column [data-id="84"] img{position:absolute;width:174.28%;height:123.17%;left:-59.55%;top:.2%}
+
+.home-additions{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.4vw;margin-top:2vw}
+.home-additions>div{display:flex;flex-direction:column;gap:2vw;min-width:0}
+.home-additions>div+div{padding-top:5vw}
+@media(min-width:841px){
+  .home-additions{margin-inline:calc(26 * var(--unit))}
 }

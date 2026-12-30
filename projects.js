@@ -216,7 +216,7 @@ export const projects = {
   "notated-human": {
     title: "THE OPERATOR #2 — NOTATED HUMAN",
     credits: [["Date", "2023–2024"], ["Venue", "서울"], ["Service", "Media Art"]],
-    media: [["notated-lightium-01.jpg", 960], ["notated-lightium-02.jpg", 960], ["yhc-notated-kepco-03.jpg", 960], ["yhc-notated-kepco-04.jpg", 960], ["yhc-notated-kepco-01.jpg", 960], ["yhc-notated-kepco-02.jpg", 960], ["yhc-notated-kepco-05.jpg", 960], ["ex-notated-3.webp", 1145], ["ex79-lightium-two-01.jpg", 960], ["ex79-lightium-two-02.jpg", 960], ["ex79-lightium-two-03.jpg", 960]],
+    media: [["notated-lightium-01.jpg", 960], ["notated-lightium-02.jpg", 960], ["yhc-notated-kepco-03.jpg", 960], ["yhc-notated-kepco-04.jpg", 960], ["yhc-notated-kepco-01.jpg", 960], ["../about-m01.png", 960], ["yhc-notated-kepco-05.jpg", 960], ["ex-notated-3.webp", 1145], ["ex79-lightium-two-01.jpg", 960], ["ex79-lightium-two-02.jpg", 960], ["ex79-lightium-two-03.jpg", 960]],
     info: [["PROJECT DESCRIPTION", "CCTV로 포착한 관객의 움직임을 인공지능이 실시간으로 분석합니다. 관객의 행동은 데이터로 기록되고 여러 화면에 영상으로 펼쳐집니다."]],
     articleHeight: 450,
     footerHeight: 552,
