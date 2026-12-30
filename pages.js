@@ -1,5 +1,5 @@
 import { columns, cardTitle } from './gallery.js?v=work90';
-import { projects } from './projects.js?v=detail107';
+import { projects } from './projects.js?v=detail108';
 import { clientLogos } from './about-logos.js';
 
 function photo(file, height, crop = [], eager = false) {
@@ -452,6 +452,10 @@ export function renderProject(content, korean, url) {
     : project.media;
   const projectTitle = korean && project.titleKo ? project.titleKo : project.title;
   const [file, height, ...crop] = hero;
+  const renderPhoto = ([image, height, ...crop]) => workPhoto(image, height, crop);
+  const pair = id === 'acc-focus'
+    ? `<div class="acc-photo-pair">${photos.splice(0, 2).map(renderPhoto).join('')}</div>`
+    : '';
   const lead = project.heroVideo
     ? `<video src="${project.heroVideo}" poster="./assets/${file}" aria-label="${projectTitle}" autoplay muted playsinline controls loop style="display:block;width:100%;aspect-ratio:16/9"></video>`
     : workPhoto(file, height, crop, true);
@@ -466,7 +470,7 @@ export function renderProject(content, korean, url) {
       ${project.info.length ? `<div class="project-info">${project.info.map(([label, value]) => `<section><h2>${label}</h2><p>${value}</p></section>`).join('')}</div>` : ''}
     </div>
     ${project.heroVideo ? `<div class="project-hero">${workPhoto(file, height, crop)}</div>` : ''}
-    ${photos.map(([image, imageHeight, ...imageCrop]) => workPhoto(image, imageHeight, imageCrop)).join('')}`;
+    ${pair}${photos.map(renderPhoto).join('')}`;
   const callout = document.querySelector('.contact-callout');
   callout.style.setProperty('--footer-height', project.footerHeight);
   if (project.production && korean) {

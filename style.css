@@ -660,14 +660,19 @@ html:lang(ko) .about-page .contact-callout h2{
   }
 }
 
-/* Respect the native resolution of the ACC archive and fit tall festival shots. */
-.project-content[data-project="acc-focus"] .page-photo {
-  max-width: min(100%, var(--source-width, 1280px), calc(88svh * 1440 / var(--photo-height)));
-  margin-inline: auto;
+/* Match the paired images to the full photo rows. */
+.project-content[data-project="acc-focus"] > .page-photo,
+.project-content[data-project="acc-focus"] .project-hero .page-photo,
+.acc-photo-pair {
+  width:min(100%, 1280px, 156.444svh);
+  margin-inline:auto;
 }
-.page-photo:has(img[src$="home83-09.jpg"]) { --source-width: 766px; }
-.page-photo:has(img[src$="acc-focus-02.jpg"]) { --source-width: 563px; }
-.page-photo:has(img[src$="home83-10.jpg"]) { --source-width: 746px; }
+.acc-photo-pair {
+  display:grid;
+  grid-template-columns:minmax(0,1124fr) minmax(0,1158fr);
+  aspect-ratio:calc(1800 / 1158 + 1800 / 1124);
+}
+.acc-photo-pair .page-photo { aspect-ratio:auto; }
 
 /* Figma gallery composition and continuing archive */
 .home-mosaic,.home-tail{grid-column:1/-1;min-width:0}
@@ -727,7 +732,6 @@ html:lang(ko) .about-page .contact-callout h2{
 }
 
 .project-content[data-project="acc-focus"] .project-hero .page-photo {
-  max-width: min(100%, 1672px);
   aspect-ratio:1672 / 941;
 }
 
