@@ -709,17 +709,22 @@ html:lang(ko) .about-page .contact-callout h2{
   .home-additions{margin-inline:calc(26 * var(--unit))}
 }
 
-/* Keep the two smaller Code Name stills at their intrinsic size or smaller. */
-.project-content[data-project="code-name"] > .page-photo:has(img[src$="_작음.jpg"]) {
-  aspect-ratio:auto;
-  background:transparent;
+/* Pair the closing stills without enlarging the smaller 644px source. */
+.project-content[data-project="code-name"] {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
 }
-.project-content[data-project="code-name"] > .page-photo img[src$="_작음.jpg"] {
-  position:static;
-  width:auto;
-  max-width:100%;
-  height:auto;
-  margin-inline:auto;
+.project-content[data-project="code-name"] > * {
+  grid-column:1 / -1;
+}
+.project-content[data-project="code-name"] > .page-photo:nth-last-child(-n+2) {
+  grid-column:auto;
+  width:min(100%,644px);
+  aspect-ratio:912 / 589;
+  justify-self:start;
+}
+.project-content[data-project="code-name"] > .page-photo:nth-last-child(2) {
+  justify-self:end;
 }
 
 .project-content[data-project="acc-focus"] .page-photo img[src*="acc-focus-"] {
