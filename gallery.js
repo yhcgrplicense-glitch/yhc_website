@@ -113,7 +113,7 @@ const homeImageSizes = {
   "garden-of-dance-2021-02.jpg": [1920, 1200],
   "sonyeon-sonyeo-baekseo-02.jpg": [5210, 1080],
   "코드네임_02_작음.jpg": [644, 420],
-  "work-sejul-room.jpg": [2560, 1440],
+  "../work-sejul-room.png": [2560, 1440],
   "waited-3.jpg": [1313, 688],
   "884e46ad8c0e5b88.png": [877, 372],
   "artist-talk-3.jpg": [750, 421],
@@ -166,7 +166,7 @@ export function galleryColumns(works) {
     if (file) return [id, homePhotos[id] ?? file, height, title, target];
     const work = byHome.get(id);
     if (work?.file) return [id, work.file, null, work.en, work.project, null, work.zoom, homeImageSizes[work.file]];
-    return [id, file, height, title, work?.project ?? target, work?.photo];
+    return [id, file, height, title, work?.project ?? work?.categories[0] ?? target, work?.photo];
   }));
 }
 
@@ -199,14 +199,14 @@ export const mosaic = [
   [6,"lone-digger",0,1328,355,204,[103.37,100.29,-3.37,-0.24]],
   [10,"acc-focus",372,1491,300,187],
   [8,"lost-face",1,1548,360,230,[114.05,100,-10.31,0]],
-  [23,"shinmyeong-mugamseoda",1163,1560,225,330,[269.34,103.28,-97.64,-3.27]],
-  [20,"eugene",812,1565,321,254,[118.25,100.04,-18.25,-0.02]],
+  [23,"shinmyeong-mugamseoda",1163,1560,225,249],
+  [20,"eugene",795,1578,350,231],
   [12,"the-operator",371,1698,407,271],
   [14,"the-operator",1,1794,360,240],
-  [25,"shinmyeong-gwangju",795,1827,355,266],
-  [26,"shinmyeong-gwangju",380,1997,398,275,[117.77,100.07,-8.31,-0.04]],
-  [27,"seongsu",1,2061,235.14,198.209,[149.77,100,-49.77,0]],
-  [28,"lone-digger",795,2110,355,198],
+  [25,"shinmyeong-gwangju",796,1827,592,266],
+  [26,"shinmyeong-gwangju",380,1987,398,321],
+  [27,"seongsu",0,2052,362,256],
+  [28,"lone-digger",796,2111,592,197],
 ];
 
 // Freeze the original inventory so new entries never reshuffle the designed cards.

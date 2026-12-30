@@ -1,6 +1,6 @@
-import { homeInventory, galleryColumns, cardTitle, mosaic, photoLanes } from './gallery.js?v=home102';
-import { projects } from './projects.js?v=detail114';
-import { renderAbout, renderWork, renderProject, works } from './pages.js?v=detail114';
+import { homeInventory, galleryColumns, cardTitle, mosaic, photoLanes } from './gallery.js?v=yhc118';
+import { projects } from './projects.js?v=yhc118';
+import { renderAbout, renderWork, renderProject, works } from './pages.js?v=yhc118';
 
 const email = 'yhcgrp.contact@gmail.com';
 const page = new URL(location.href);
@@ -351,19 +351,19 @@ if (document.body.classList.contains('home-page')) {
   // Home ID, x, y, width, height, optional focal point and exposure.
   const tailFrames = [
     [205,0,0,556,315,'50% 75%'], [204,893,0,495,272,'48% 50%',.85],
-    [207,574,48,301,392,'54% 50%'],
-    [211,893,290,235,149], [212,1146,290,242,194], [200,76,333,261,165],
+    [207,574,0,301,440,'54% 50%'],
+    [211,893,290,235,194], [212,1146,290,242,194], [200,0,333,556,107],
     [203,355,458,520,260], [215,893,502,495,290,'60% 50%',.78],
-    [213,0,516,337,250], [214,355,736,252,175], [216,625,736,250,160],
+    [213,0,458,337,308], [214,355,736,252,175], [216,625,736,250,175],
     [201,0,784,337,390,'36% 50%',.72], [217,893,810,272,207],
-    [218,1183,810,205,143], [223,355,929,520,300],
-    [255,893,1035,495,282], [248,0,1192,337,182],
+    [218,1183,810,205,207], [223,355,929,520,300],
+    [255,893,1035,495,282], [248,0,1192,337,235],
     [219,355,1247,270,180], [226,643,1247,232,180],
-    [210,893,1335,338,264,'40% 50%',.78],
-    [225,0,1445,546,300,'42% 42%'], [228,564,1445,311,216],
-    [230,893,1617,370,206], [233,0,1763,288,181], [238,306,1763,240,166],
-    [254,564,1841,482,258,'50% 55%',.84], [256,1064,1841,324,350,'60% 50%'],
-    [243,0,1962,546,330,'50% 50%',.83]
+    [210,893,1335,495,264,'40% 50%',.78],
+    [225,0,1445,546,300,'42% 42%'], [228,564,1445,311,378],
+    [230,893,1617,495,206], [233,0,1763,288,181], [238,306,1763,240,181],
+    [254,564,1841,482,389,'50% 55%',.84], [256,1064,1841,324,389,'60% 50%'],
+    [243,0,1962,546,268,'50% 50%',.83]
   ];
   const byId = new Map(remaining.map(card => [Number(card.dataset.id), card]));
   let bottom = 0;
@@ -382,22 +382,14 @@ if (document.body.classList.contains('home-page')) {
     if (byId.has(id)) placeTail(byId.get(id), ...frame);
     byId.delete(id);
   }
-  for (const card of byId.values()) placeTail(card, 0, bottom + 18, 580, 325);
+  for (const card of byId.values()) placeTail(card, 0, bottom + 18, 1388, 520);
   tail.style.setProperty('--tail-height', bottom);
 
   if (additions.length) {
     const archive = document.createElement('div');
     archive.className = 'home-additions';
     gallery.append(archive);
-    // Independent stacks keep earlier cards fixed as new projects arrive.
-    const stacks = [0, 1].map(() => archive.appendChild(document.createElement('div')));
-    const heights = [0, 0.1];
-    // Relative width, aspect ratio and left indent within a stack.
-    const frames = [[100,1.65,0], [81,0.95,5], [67,1.08,22], [95,1.85,0],
-                    [86,1.48,10], [73,1.28,21], [94,2.05,0], [88,1.15,3]];
     additions.forEach((work, index) => {
-      const side = heights[0] <= heights[1] ? 0 : 1;
-      const [width, ratio, indent] = frames[index % frames.length];
       const card = document.createElement('a');
       const label = cardTitle((initialKorean && work.ko) || work.en);
       card.className = 'card';
@@ -406,7 +398,7 @@ if (document.body.classList.contains('home-page')) {
         ? './project.html?id=' + encodeURIComponent(work.project) + '&from=home' + languageQuery
         : './work.html?category=' + encodeURIComponent(work.categories[0]) + languageQuery + '#work-' + work.home;
       card.setAttribute('aria-label', label);
-      card.style.cssText = `width:${width}%;margin-left:${indent}%;aspect-ratio:${ratio}`;
+      card.style.aspectRatio = String([1.65, 1.28, 1.42][Math.floor(index / 2) % 3]);
       const media = card.appendChild(document.createElement('span'));
       media.className = 'card-media';
       if (work.file) {
@@ -420,8 +412,7 @@ if (document.body.classList.contains('home-page')) {
         media.classList.add('card-placeholder');
         media.textContent = label;
       }
-      stacks[side].append(card);
-      heights[side] += width / 100 / ratio + 0.04;
+      archive.append(card);
       cards.push(card);
     });
   }
@@ -457,9 +448,8 @@ if (document.body.classList.contains('home-page')) {
     arrangeGallery();
     measure();
   });
-  const rise = [112, 73, 133, 94];
+  const rise = [34, 22, 40, 28];
   const settleDistance = [.48, .62, .49, .69];
-  const spread = [-64, -20, 20, 64];
   let animationFrame;
   let geometry;
 
@@ -491,9 +481,7 @@ if (document.body.classList.contains('home-page')) {
       if (lane.hidden) return;
       const distance = Math.max(250, innerHeight * settleDistance[index]);
       const remaining = motion ? Math.max(0, 1 - scroll / distance) ** 2 : 0;
-      const x = remaining * spread[index] * scale;
       const y = remaining * rise[index] * scale;
-      lane.style.setProperty('--column-x', `${x}px`);
       lane.style.setProperty('--column-y', `${y}px`);
       leadingCard = Math.min(leadingCard, galleryTop + laneOffsets[index] + y - scroll);
     });

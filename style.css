@@ -241,7 +241,7 @@ html:lang(ko) .about-statement p{font-size:clamp(1.3rem,2.78vw,2.5rem);line-heig
 }
 @media(prefers-reduced-motion:reduce){.home-page .gallery-column{transform:none}}
 
-.home-page .gallery-column{transform:translate(var(--column-x,0px),var(--column-y,0px))}
+.home-page .gallery-column{transform:translateY(var(--column-y,0px))}
 .home-page .intro{isolation:isolate}
 .work-page .header{position:relative;min-height:0;height:clamp(75px,8vw,115px);padding:0 4.17%;background:none}
 .work-page .work-toolbar{margin:0 4.24%}
@@ -459,7 +459,6 @@ html:lang(ko) .contact-callout h2{letter-spacing:.01em}
   .about-page .header{height:64px;min-height:64px;padding-inline:20px}
   .about-page .brand img{max-width:113px}
   .about-content{display:flex;flex-direction:column;width:100%;padding-top:clamp(12px,9vw,46px)}
-  .about-content>.about-hero{order:-1}
   .about-title{padding:20px 6% 0}
   .about-title h1{font-size:clamp(25px,7.5vw,34px);line-height:1;letter-spacing:-.03em;font-weight:500;margin:0 0 12px}
   .work-page .work-filters [data-category="spatial"]{--category-color:#e8f792}
@@ -528,16 +527,6 @@ html:lang(ko) .contact-callout h2{letter-spacing:.01em}
   font-weight:500;
   letter-spacing:-.012em;
 }
-@media(min-width:741px){
-  .about-page .about-title{
-    min-height:calc(100vh - var(--header-height, 108px));
-    min-height:calc(100dvh - var(--header-height, 108px));
-    display:flex;
-    flex-direction:column;
-    justify-content:flex-end;
-    padding-block:clamp(24px,5vh,60px) max(12svh,80px);
-  }
-}
 /* Keep Korean copy and punctuation together in the same face. */
 .about-page p[lang="ko"],
 html:lang(ko) .about-page :is(.about-statement,.about-fields,.about-method,.contact-callout) p,
@@ -601,29 +590,29 @@ html:lang(ko) .about-page .contact-callout h2{
   html:lang(ko) .about-content .about-statement p{line-height:max(40px,1.25em)}
 }
 
-@media(prefers-reduced-motion:no-preference){
-  .work-page .work-card{transform:scale(var(--work-scale,1))}
+.about-page .about-title{
+  display:flex;
+  flex-direction:column;
+  gap:clamp(12px,1.25vw,20px);
+  padding:clamp(20px,4svh,48px) 0 clamp(24px,5svh,56px);
 }
-
+.about-page .about-title h1{font-size:clamp(28px,min(4vw,7svh),60px);line-height:1.05;margin:0}
+.about-page .about-title p{
+  width:min(100%,510px);
+  font-size:clamp(15px,1.28vw,19px);
+  line-height:1.45;
+  text-wrap:balance;
+  word-break:keep-all;
+}
+@media(max-width:740px){
+  .about-page .about-content{padding-top:0}
+  .about-page .about-title{padding-inline:6%}
+  .about-page .about-title h1{font-size:min(5.8vw,32px)}
+  .about-page .about-title p{font-size:clamp(13px,3.45vw,15px)}
+}
 @media(min-width:1025px){
   .about-page{--about-gutter:4vw}
   .about-page .header{padding-inline:var(--about-gutter)}
-  .about-page .about-title{
-    position:relative;
-    min-height:calc(100vh - var(--header-height,108px) - 48px);
-    min-height:calc(100dvh - var(--header-height,108px) - 48px);
-    padding:clamp(44px,11vh,100px) 0 calc(clamp(24px,4vh,56px) + 16px);
-    justify-content:space-between;
-    gap:64px;
-  }
-  .about-title h1{font-size:min(5.85vw,88px);line-height:1.02;margin:0}
-  .about-title p{
-    width:min(100%,534px);
-    font-size:clamp(20px,1.6vw,23px);
-    line-height:1.42;
-    text-wrap:balance;
-    word-break:keep-all;
-  }
   .about-page .about-title p:lang(en){font-weight:600}
   .about-page :is(.about-statement,.contact-callout) p:lang(en){font-weight:500}
 }
@@ -660,22 +649,22 @@ html:lang(ko) .about-page .contact-callout h2{
   }
 }
 
-/* Match the paired images to the full photo rows. */
 .project-content[data-project="acc-focus"] > .page-photo,
 .project-content[data-project="acc-focus"] .project-hero .page-photo {
   width:min(100%, 1280px, 156.444svh);
   margin-inline:auto;
 }
-.acc-photo-pair {
-  display:grid;
-  grid-template-columns:227fr 424fr;
-  width:min(100%, 1280px, 156.444svh);
-  margin-inline:auto;
-  gap:0.6%;
-  aspect-ratio:656 / 318;
+.project-content[data-project="acc-focus"] > .page-photo:has(img[src$="shinmyeong-violet.png"]){
+  width:min(65%, 832px, 101.69svh);
 }
-.acc-photo-pair .page-photo { aspect-ratio:auto; min-width:0; }
-.acc-photo-pair .page-photo:first-child img { transform:rotate(1deg) scale(1.026); }
+.project-content[data-project="guri-2025"] .project-hero video{
+  display:block;width:100%;aspect-ratio:16/9;pointer-events:none;object-fit:cover;
+}
+.project-content[data-project="guri-2025"] .project-article ~ .page-photo:has(img[src*="guri-photo"]){
+  width:33.333333%;display:inline-block;vertical-align:top;
+}
+.project-content[data-project="a-maze-ing"] .project-hero{height:clamp(160px,16vw,280px)}
+
 
 /* Figma gallery composition and continuing archive */
 .home-mosaic,.home-tail{grid-column:1/-1;min-width:0}
@@ -706,21 +695,18 @@ html:lang(ko) .about-page .contact-callout h2{
  .home-tail{columns:2;column-gap:1.4vw}
  .home-tail>.card{break-inside:avoid;margin-bottom:1.4vw}
  .home-tail>.card-placeholder-link{min-height:7rem}
- .home-tail>.card:nth-child(5n+3){width:86%;margin-left:auto}
- .home-tail>.card:nth-child(7n+4){width:92%}
 }
 
 /* Share desktop framing across both gallery layouts. */
 .home-mosaic [data-photo="13"] .card-media{inset:.35% .156%;rotate:-.27deg}
-.home-mosaic [data-photo="27"] .card-media{inset:.105% .074%;rotate:.1deg}
 .gallery-column [data-id="77"] img{position:absolute;height:173.87%;left:.14%;top:.57%}
 .gallery-column [data-id="79"] img{position:absolute;width:127.81%;height:181.94%;left:-15.21%;top:-32.86%}
 .gallery-column [data-id="83"] img{position:absolute;width:143.61%;height:160.56%;left:-26.16%;top:-30.1%}
 .gallery-column [data-id="84"] img{position:absolute;width:213.8%;height:auto;left:-75.8%;top:-5.9%}
 
 .home-additions{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.4vw;margin-top:2vw}
-.home-additions>div{display:flex;flex-direction:column;gap:2vw;min-width:0}
-.home-additions>div+div{padding-top:5vw}
+.home-additions>.card{min-width:0;align-self:stretch;height:100%}
+.home-additions>.card:last-child:nth-child(odd){grid-column:1/-1;aspect-ratio:2.6!important}
 @media(min-width:841px){
   .home-additions{margin-inline:calc(26 * var(--unit))}
 }
@@ -796,3 +782,4 @@ html:lang(ko) [data-project="acc-focus"] .project-article h1 {
   white-space:nowrap;
   line-height:1.15;
 }
+.project-article .prior-work{margin-top:1.3em;color:#c3c3c3;font-size:clamp(13px,1vw,16px);line-height:1.5;word-break:keep-all}

@@ -1,5 +1,5 @@
-import { columns, cardTitle } from './gallery.js?v=work90';
-import { projects } from './projects.js?v=detail114';
+import { columns, cardTitle } from './gallery.js?v=yhc118';
+import { projects } from './projects.js?v=yhc118';
 import { clientLogos } from './about-logos.js';
 
 function photo(file, height, crop = [], eager = false) {
@@ -53,8 +53,6 @@ export function renderAbout(content, korean) {
     </section>
     <figure class="about-image-rotator" style="--photo-height:810">
       <img class="about-rotator-image is-active" src="./assets/568350757ee2bf38.web.jpg" alt="" decoding="async" loading="lazy">
-      <img class="about-rotator-image" src="./about-performance-bw.png" alt="" decoding="async" loading="lazy">
-      <img class="about-rotator-image" src="./about-performance-blue.png" alt="" decoding="async" loading="lazy">
       <img class="about-rotator-image" src="./about-facade-green.png" alt="" decoding="async" loading="lazy">
     </figure>
   `;
@@ -90,7 +88,7 @@ const portfolioPhotos = {
   'f0c863c501c17583.png': 'work-platform-installation.jpg',
   'cffb381b0fe145eb.web.jpg': 'work-platform-portrait.jpg',
   'a41b06873a6f8787.png': 'work-platform-touch.jpg',
-  '4ef6b4de69dd965f.web.jpg': 'work-sejul-room.jpg',
+  '4ef6b4de69dd965f.web.jpg': '../work-sejul-room.png',
   '568350757ee2bf38.web.jpg': 'work-sejul-visitor.jpg',
   '09aed20709f4013d.png': 'work-digital-exhibition.jpg',
   '46176a382b3c39f3.web.jpg': 'work-notated-human.jpg',
@@ -173,7 +171,7 @@ export const works = [
   { home: 202, ko: '2024 서울라이티움 — The Operator: Notated Human', en: '2024 Seoul Lightium — The Operator: Notated Human', project: 'notated-human', file: 'ex-notated-1.webp', categories: ['media'] },
   { home: 236, en: '2023 The Operator: prototype', project: 'the-operator', file: 'ex-prototype-1.webp', categories: ['media'] },
   { home: 58, en: '2023 Code: Exposing Identity', project: 'code-platform-l', file: 'f0c863c501c17583.png', categories: ['media'] },
-  { home: 203, en: '2023 Artificial Shadow', project: 'code-gallery-sejul', file: 'work-sejul-room.jpg', categories: ['media'] },
+  { home: 203, en: '2023 Artificial Shadow', project: 'code-gallery-sejul', file: '../work-sejul-room.png', categories: ['media'] },
   { home: 204, ko: '2023 송정벚꽃축제', en: '2023 Songjeong Cherry Blossom Festival', project: 'songjeong-2023', file: 'songjeong-2023-06.jpg', categories: ['media'] },
   { home: 205, ko: '2023 의정부 궁촌교 미디어아트', en: '2023 Uijeongbu Gungchon Bridge Media Art', project: 'gungchon-bridge', file: 'yhc-gungchon-02.png', cover: 'gungchon-cool.jpg', categories: ['media'] },
   { home: 206, ko: '2022 Disorient: Ringularity', en: '2022 Disorient: Ringularity', project: 'ringularity', file: 'yhc-ringularity-01.jpg', categories: ['media'] },
@@ -203,13 +201,13 @@ export const works = [
   { home: 226, ko: '2020 연극 <연애차사> 무대연출', en: '2020 <Love Messenger> — Stage Direction', categories: ['spatial'] },
   { home: 227, ko: '2020 뮤지컬 <코드네임> 무대디자인', en: '2020 Musical <Code Name> — Stage Design', project: 'code-name', file: '코드네임_02_작음.jpg', cover: '코드네임_무대사진_05.jpg', categories: ['spatial'] },
   { home: 228, ko: '2017 한양대학교 예술극장 리모델링 디자인 총괄', en: '2017 Hanyang University Arts Theater — Renovation Design', categories: ['spatial'] },
-  { home: 229, ko: '2023 The Operator: Notated Human — 한전아트센터', en: '2023 The Operator: Notated Human — KEPCO Art Center', project: 'notated-human', file: 'yhc-notated-kepco-01.jpg', cover: 'yhc-notated-kepco-03.jpg', categories: ['contribution'] },
-  { home: 230, ko: '2024 한국콘텐츠진흥원', en: '2024 Korea Creative Content Agency', categories: ['contribution'] },
-  { home: 231, ko: '2024 The Operator 시리즈 1 — 서울라이티움', en: '2024 The Operator Series 1 — Seoul Lightium', project: 'operator-lightium-one', file: 'ex79-lightium-one-02.jpg', categories: ['contribution'] },
-  { home: 232, ko: '2024 The Operator 시리즈 2 — 서울라이티움', en: '2024 The Operator Series 2 — Seoul Lightium', project: 'notated-human', file: 'ex-notated-3.webp', cover: 'notated-lightium-01.jpg', categories: ['contribution'] },
-  { home: 233, ko: '2026 방랑자 (공연)', en: '2026 Bangrangja (Performance)', categories: ['contribution'] },
-  { home: 234, ko: '2025 소년소녀백서 (공연)', en: '2025 Sonyeon Sonyeo Baekseo (Performance)', project: 'sonyeon-sonyeo-baekseo', file: 'sonyeon-sonyeo-baekseo-02.jpg', categories: ['contribution', 'spatial'] },
-  { home: 238, ko: '2022 A-maze-ing', en: '2022 A-maze-ing', categories: ['contribution'] },
+  { home: 229, ko: '2023 The Operator: Notated Human — 한전아트센터', en: '2023 The Operator: Notated Human — KEPCO Art Center', project: 'notated-human', file: 'yhc-notated-kepco-01.jpg', cover: 'yhc-notated-kepco-03.jpg', categories: ['spatial'] },
+  { home: 230, ko: '2024 한국콘텐츠진흥원', en: '2024 Korea Creative Content Agency', categories: ['spatial'] },
+  { home: 231, ko: '2024 The Operator 시리즈 1 — 서울라이티움', en: '2024 The Operator Series 1 — Seoul Lightium', project: 'operator-lightium-one', file: 'ex79-lightium-one-02.jpg', categories: ['spatial'] },
+  { home: 232, ko: '2024 The Operator 시리즈 2 — 서울라이티움', en: '2024 The Operator Series 2 — Seoul Lightium', project: 'notated-human', file: 'ex-notated-3.webp', cover: 'notated-lightium-01.jpg', categories: ['spatial'] },
+  { home: 233, ko: '2026 방랑자 (공연)', en: '2026 Bangrangja (Performance)', categories: ['spatial'] },
+  { home: 234, ko: '2025 소년소녀백서 (공연)', en: '2025 Sonyeon Sonyeo Baekseo (Performance)', project: 'sonyeon-sonyeo-baekseo', file: 'sonyeon-sonyeo-baekseo-02.jpg', categories: ['spatial'] },
+  { home: 238, ko: '2022 A-maze-ing', en: '2022 A-maze-ing', project: 'a-maze-ing', categories: ['contribution'] },
   { home: 239, ko: '2022 뮤지컬 <유진과 유진> 무대디자인', en: '2022 Musical <Eugene & Eugene> — Stage Design', project: 'eugene', file: 'eugene-stage-02.jpg', categories: ['contribution'] },
   { home: 240, ko: '2021 <신명: 무감서다> 공간·파빌리온 디자인', en: '2021 <Shinmyeong: Mugamseoda> — Spatial & Pavilion Design', project: 'shinmyeong-mugamseoda', file: 'yhc-mugamseoda-02.jpg', categories: ['contribution'] },
   { home: 241, ko: '2021 광주 디자인 비엔날레 신명 공간기획·디자인', en: '2021 Gwangju Design Biennale — Shinmyeong Spatial Design', project: 'shinmyeong-gwangju', file: 'yhc-shinmyeong-gwangju-02.jpg', categories: ['contribution'] },
@@ -275,48 +273,43 @@ export function renderWork(content, korean) {
   const filters = content.querySelector('.work-filters');
   const buttons = [...filters.querySelectorAll('[data-category]')];
   const list = content.querySelector('.work-list');
-  const toolbar = content.querySelector('.work-toolbar');
+  // Interpolate discrete wheel ticks only. Leave gestures and small deltas native.
   const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
-  let frameId, lastTime, lastY = scrollY, lag = 0, shrink = 0;
-
+  let pending = 0, frameId, previousTime, nativeUntil = 0;
   function resetMotion() {
     cancelAnimationFrame(frameId);
-    frameId = lastTime = undefined;
-    lastY = scrollY;
-    lag = shrink = 0;
-    toolbar.style.transform = list.style.transform = '';
-    list.style.removeProperty('--work-scale');
-  }
-
-  function animateWork(time) {
     frameId = undefined;
-    const delta = scrollY - lastY;
-    lastY = scrollY;
-    if (reduceMotion.matches || Math.abs(delta) > innerHeight * .9) return resetMotion();
-    const dt = lastTime == null ? 16 : Math.max(1, time - lastTime);
-    lastTime = time;
-    // Follow the native scroll position. Small steps need less smoothing.
-    const limit = Math.min(440, innerHeight * .68);
-    const step = delta * Math.min(1, Math.abs(delta) / 85);
-    const pending = Math.max(-limit, Math.min(limit, lag + step));
-    const decay = 65 + 90 * Math.min(1, Math.abs(pending) / 60);
-    lag = pending * Math.exp(-dt / decay);
-    const speed = Math.abs(delta - step + pending - lag) / dt;
-    const target = Math.min(1, speed / 1.55);
-    shrink += (target - shrink) * (1 - Math.exp(-dt / (target > shrink ? 52 : 78)));
-    if (Math.abs(lag) < .25 && shrink < .003) return resetMotion();
-
-    // Filters travel with the list. No card exceeds its layout box.
-    toolbar.style.transform = list.style.transform = 'translateY(' + lag.toFixed(2) + 'px)';
-    list.style.setProperty('--work-scale', (1 - .04 * shrink).toFixed(5));
-    frameId = requestAnimationFrame(animateWork);
+    pending = 0;
   }
-  addEventListener('scroll', () => {
-    if (!reduceMotion.matches) frameId ??= requestAnimationFrame(animateWork);
-  }, { passive: true });
+  function advance(time) {
+    const dt = Math.max(1, Math.min(50, time - previousTime));
+    previousTime = time;
+    const step = Math.abs(pending) < 1 ? pending : pending * (1 - Math.exp(-dt / 55));
+    window.scrollBy({top: step, behavior: 'instant'});
+    pending -= step;
+    if (Math.abs(pending) < 0.5) return resetMotion();
+    frameId = requestAnimationFrame(advance);
+  }
+  window.addEventListener('wheel', event => {
+    const now = performance.now();
+    const mode = event.deltaMode;
+    const dy = event.deltaY;
+    if (mode === 0 && (Math.abs(dy) < 80 || !Number.isInteger(dy))) nativeUntil = now + 180;
+    if (event.defaultPrevented || !event.cancelable || event.ctrlKey || event.metaKey ||
+        event.shiftKey || event.deltaX || !dy || mode === 2 || now < nativeUntil ||
+        reduceMotion.matches) return resetMotion();
+    event.preventDefault();
+    if (pending * dy < 0) pending = 0;
+    pending += dy * (mode === 1 ? 18 : 1);
+    if (frameId == null) {
+      previousTime = now;
+      frameId = requestAnimationFrame(advance);
+    }
+  }, {passive: false});
+  for (const name of ['keydown', 'pointerdown', 'touchstart', 'resize']) {
+    window.addEventListener(name, resetMotion, {passive: true});
+  }
   reduceMotion.addEventListener('change', resetMotion);
-  addEventListener('resize', resetMotion);
-  list.addEventListener('focusin', resetMotion);
 
   let cards = [];
   function renderCategory(category) {
@@ -457,9 +450,17 @@ export function renderProject(content, korean, url) {
     ? [...project.media.slice(2), ...project.media.slice(0, 2)]
     : project.media;
   const projectTitle = korean && project.titleKo ? project.titleKo : project.title;
-  const [file, height, ...crop] = hero;
+  const [file, height, ...crop] = hero ?? [];
+  const priorWork = workFrames.contribution.some(item => item.project === id && item.home !== 248);
+  const creditNote = korean
+    ? 'YHC GROUP 대표가 [회사명] 재직 당시 참여한 프로젝트입니다.'
+    : 'YHC GROUP’s principal contributed to this project while at [Company Name].';
   const renderPhoto = ([image, height, ...crop]) => workPhoto(image, height, crop);
-  const lead = workPhoto(file, height, crop, true);
+  let lead = file ? workPhoto(file, height, crop, true) : '';
+  if (project.heroVideo) {
+    photos.unshift(hero);
+    lead = `<video src="${project.heroVideo}" poster="./assets/${file}" aria-label="${projectTitle}" autoplay muted loop playsinline disablepictureinpicture></video>`;
+  }
   document.title = `${projectTitle.replaceAll('\n', ' ')} | YHC GROUP`;
   document.body.classList.toggle('production-detail', project.production);
   content.innerHTML = `
@@ -467,12 +468,11 @@ export function renderProject(content, korean, url) {
     <div class="project-article" style="--article-height:${project.articleHeight}">
       <div><h1>${projectTitle.replaceAll('\n', '<br>')}</h1>
         <dl>${project.credits.map(([label, value]) => `<div><dt>${label}</dt><dd>${value}</dd></div>`).join('')}</dl>
+        ${priorWork ? `<p class="prior-work">${creditNote}</p>` : ''}
       </div>
       ${project.info.length ? `<div class="project-info">${project.info.map(([label, value]) => `<section><h2>${label}</h2><p>${value}</p></section>`).join('')}</div>` : ''}
     </div>
-    ${photos.map(item => id === 'acc-focus' && Array.isArray(item[0])
-      ? `<div class="acc-photo-pair">${item.map(renderPhoto).join('')}</div>`
-      : renderPhoto(item)).join('')}
+    ${photos.map(renderPhoto).join('')}
     ${project.closingVideo ? `<video src="${project.closingVideo}" aria-label="${projectTitle}" autoplay muted playsinline loop disablepictureinpicture style="display:block;width:min(100%,1280px,156.444svh);margin:auto;aspect-ratio:16/9;pointer-events:none"></video>` : ''}`;
   const callout = document.querySelector('.contact-callout');
   callout.style.setProperty('--footer-height', project.footerHeight);
