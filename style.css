@@ -660,8 +660,8 @@ html:lang(ko) .about-page .contact-callout h2{
 .project-content[data-project="guri-2025"] .project-hero video{
   display:block;width:100%;aspect-ratio:16/9;pointer-events:none;object-fit:cover;
 }
-.project-content[data-project="guri-2025"] .project-article ~ .page-photo:has(img[src*="guri-photo"]){
-  width:33.333333%;display:inline-block;vertical-align:top;
+.project-content[data-project="guri-2025"] > .page-photo:nth-last-child(-n+2){
+  width:50%;display:inline-block;vertical-align:top;
 }
 .project-content[data-project="a-maze-ing"] .project-hero{height:clamp(160px,16vw,280px)}
 
