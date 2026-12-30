@@ -452,7 +452,19 @@ if (document.body.classList.contains('home-page')) {
     measure();
   });
   const rise = [5, 8, 10, 7];
-  const settleDistance = [.48, .62, .49, .69];
+  // One shared curve keeps adjacent columns in sync as the gutters open.
+  function gatherColumns() {
+    const compact = compactGallery.matches;
+    const count = compact ? 2 : 4;
+    const width = gallery.clientWidth;
+    const gap = compact ? parseFloat(getComputedStyle(gallery).columnGap) : width * 17 / 1440;
+    return lanes.slice(0, count).map((lane, i) => {
+      const center = width / 2 - lane.offsetLeft;
+      lane.style.transformOrigin = `${center}px top`;
+      // Desktop lanes run right to left, while the phone lanes run left to right.
+      return ((count - 1) / 2 - i) * (compact ? 1 : -1) * gap * .54;
+    });
+  }
   let animationFrame;
   let geometry;
 
@@ -470,22 +482,24 @@ if (document.body.classList.contains('home-page')) {
     const firstRow = laneOffsets.slice(0, innerWidth <= 840 ? 2 : 4);
     const initialRise = Math.min(...firstRow.map((offset, i) => offset + (reducedMotion.matches ? 0 : rise[i] * scale)));
     gallery.style.setProperty('--initial-rise', `${initialRise}px`);
-    geometry = { heroTop: top, heroHeight: heading.height, galleryTop: gallery.getBoundingClientRect().top + scrollY, laneOffsets, scale };
+    geometry = { shifts: gatherColumns(), heroTop: top, heroHeight: heading.height, galleryTop: gallery.getBoundingClientRect().top + scrollY, laneOffsets, scale };
     updateTransition();
   }
 
   function updateTransition() {
     animationFrame = undefined;
-    const { heroTop, heroHeight, galleryTop, laneOffsets, scale } = geometry;
+    const { shifts, heroTop, heroHeight, galleryTop, laneOffsets, scale } = geometry;
     const scroll = Math.max(0, scrollY);
     const motion = !reducedMotion.matches;
+    const t = motion ? Math.min(1, scroll / Math.max(260, innerHeight * .52)) : 1;
+    const remaining = 1 - t * t * (3 - 2 * t);
+    const zoom = 1 - remaining * (compactGallery.matches ? .045 : .065);
     let leadingCard = Infinity;
     lanes.forEach((lane, index) => {
       if (lane.hidden) return;
-      const distance = Math.max(250, innerHeight * settleDistance[index]);
-      const remaining = motion ? Math.max(0, 1 - scroll / distance) ** 2 : 0;
       const y = remaining * rise[index] * scale;
-      lane.style.setProperty('--column-y', `${y}px`);
+      const x = remaining * shifts[index];
+      lane.style.transform = remaining ? `translate(${x}px, ${y}px) scale(${zoom})` : '';
       leadingCard = Math.min(leadingCard, galleryTop + laneOffsets[index] + y - scroll);
     });
     const fadeFrom = heroTop + heroHeight * 1.13;
