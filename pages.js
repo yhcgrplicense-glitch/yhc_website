@@ -51,7 +51,12 @@ export function renderAbout(content, korean) {
         <p>We study <strong>how people use a space</strong> and <strong>how they move through it.</strong> Drawing on architecture, performance, film, and AI, we design and produce <strong>content tailored to each space.</strong></p>
       `}
     </section>
-    ${photo('568350757ee2bf38.web.jpg', 810)}
+    <figure class="about-image-rotator" style="--photo-height:810">
+      <img class="about-rotator-image is-active" src="./assets/568350757ee2bf38.web.jpg" alt="" decoding="async" loading="lazy">
+      <img class="about-rotator-image" src="./about-performance-bw.png" alt="" decoding="async" loading="lazy">
+      <img class="about-rotator-image" src="./about-performance-blue.png" alt="" decoding="async" loading="lazy">
+      <img class="about-rotator-image" src="./about-facade-green.png" alt="" decoding="async" loading="lazy">
+    </figure>
   `;
 
   const header = document.querySelector('.header');
@@ -59,8 +64,9 @@ export function renderAbout(content, korean) {
   sizeIntro();
   new ResizeObserver(sizeIntro).observe(header);
 
-  const rotatingImages = content.querySelectorAll('.about-rotator-image');
-  if (rotatingImages.length > 1) {
+  for (const rotator of content.querySelectorAll('.about-image-rotator')) {
+    const rotatingImages = rotator.querySelectorAll('.about-rotator-image');
+    if (rotatingImages.length < 2) continue;
     let activeIndex = 0;
     const startImageRotation = () => window.setInterval(() => {
       rotatingImages[activeIndex].classList.remove('is-active');
