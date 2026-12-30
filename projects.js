@@ -252,8 +252,8 @@ export const projects = {
   "code-register": {
     title: "CODE: REGISTER OF IDENTITY",
     credits: [["Date", "2021"], ["Venue", "Online"], ["Service", "Media Art"]],
-    media: [["yhc-register-01.jpg", 756], ["yhc-register-02.jpg", 756], ["yhc-register-03.jpg", 756], ["yhc-register-04.jpg", 756], ["yhc-register-05.jpg", 810], ["yhc-register-06.jpg", 873], ["ex-register-1.webp", 1309]],
-    info: [["PROJECT DESCRIPTION", "관객의 심박과 QR 코드가 음악과 조명을 바꾸는 미디어아트 파빌리온입니다. 관객이 손끝에 착용한 측정기에서 맥박을 읽어 음악의 템포를 조절하고, 전자출입명부에 등록한 QR 코드의 패턴에 따라 LED 조명이 반응합니다."]],
+    media: [["yhc-register-01.jpg", 756], ["yhc-register-02.jpg", 756], ["yhc-register-03.jpg", 756], ["yhc-register-04.jpg", 756], ["yhc-register-05.jpg", 810], ["ex-register-1.webp", 1309]],
+    info: [["PROJECT DESCRIPTION", "관객의 심박과 QR 코드가 음악과 조명을 바꾸는 미디어아트 파빌리온입니다. 관객이 손끝에 착용한 측정기에서 맥박을 읽어 음악의 템포를 조절하고, 전자출입명부에 등록한 QR 코드의 패턴에 따라 LED 조명이 반응합니다."], ["2021 아르코 예술과 기술 선정작", "온라인 전시 〈code : register of identity〉<br>총괄 | 장윤혁<br>음악/사운드 비주얼라이징 | 문승남<br>LED 미디어/시뮬레이션 디자인 | 김상완"]],
     articleHeight: 450,
     footerHeight: 552,
     production: false

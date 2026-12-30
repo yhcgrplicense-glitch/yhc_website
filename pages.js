@@ -1,5 +1,5 @@
 import { columns, cardTitle } from './gallery.js?v=work90';
-import { projects } from './projects.js?v=detail98';
+import { projects } from './projects.js?v=detail99';
 import { clientLogos } from './about-logos.js';
 
 function photo(file, height, crop = [], eager = false) {
@@ -142,7 +142,31 @@ const productionPhotos = {
   'waited-4.jpg': ['prod23-image27.png', 695, 730, 0, 364, 695, 366],
 };
 
+// Scale the title card as live type and keep the original partner logos.
+function silkRoadTitle() {
+  return `<figure class="page-photo" style="--photo-height:809.36;background:#fafafd">
+    <img src="./assets/silk-road-1.jpg" style="mask-image:linear-gradient(transparent 68%,black 72%)" alt="" fetchpriority="high">
+    <svg viewBox="0 0 701 394" role="img" aria-label="ASIA CULTURE MAP — SILK ROAD 혜초의 길" style="position:absolute;inset:0;width:100%;height:100%;color:#130f0e" fill="currentColor" text-anchor="middle">
+      <g font-family="Times New Roman, Times, serif">
+        <text x="350.5" y="99" font-size="17" textLength="152" lengthAdjust="spacingAndGlyphs">ASIA CULTURE MAP</text>
+        <text x="350.5" y="152" font-size="69" textLength="313" lengthAdjust="spacingAndGlyphs">SILK ROAD</text>
+      </g>
+      <path d="M190 170H310 M391 170H511" stroke="currentColor" stroke-width=".9"/>
+      <text x="350.5" y="176" font-size="15" font-weight="700">혜초의 길</text>
+      <g font-family="AppleMyungjo, Batang, serif" font-size="8.3" lang="ko">
+        <text x="350.5" y="207">8세기 초에 쓰인 이 《왕오천축국전》은 세계 4대 여행기로도 손꼽히며 또한 그중에서도 가장 오래된 것이기도 하다.</text>
+        <text x="350.5" y="217">세계 4대 여행기는 혜초의 《왕오천축국전》과 13세기 후반에 쓰인 마르코 폴로의 《동방견문록》,</text>
+        <text x="350.5" y="227">14세기 초반의 오도릭의 《동유기》 그리고 14세기 중반의 《이븐 바투타 여행기》를 논하는데, 혜초의 것이 가장 오래되었다.</text>
+        <text x="350.5" y="245">1908년 프랑스인 폴 펠리오(Paul Pelliot, 1878–1945)가 간쑤성 둔황의 막고굴 장경동에서 당시 장경동을 지키던 왕위안루(왕원록)에게서</text>
+        <text x="350.5" y="255">구매한 7,000점의 유물 중에 섞여 있었으며, 현재 프랑스 국립도서관에 보관되어 있다. 처음에는 당나라 고승 현장 이외의 당나라 승려로</text>
+        <text x="350.5" y="265">여겨지다가 당시 일본 서본원사의 승려이자 돈황학자인 오타니 고즈이가 신라승 혜초의 것임을 밝혀내었다.</text>
+      </g>
+    </svg>
+  </figure>`;
+}
+
 function workPhoto(file, height, crop = [], eager = false) {
+  if (file === "silk-road-1.jpg") return silkRoadTitle();
   const source = productionPhotos[file];
   if (!source) return photo(portfolioPhotos[file] ?? file, height, crop, eager);
   const [asset, width, totalHeight, left, top, w, h] = source;
