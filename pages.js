@@ -1,5 +1,5 @@
 import { columns, cardTitle } from './gallery.js?v=work90';
-import { projects } from './projects.js?v=detail105';
+import { projects } from './projects.js?v=detail107';
 import { clientLogos } from './about-logos.js';
 
 function photo(file, height, crop = [], eager = false) {
@@ -452,16 +452,20 @@ export function renderProject(content, korean, url) {
     : project.media;
   const projectTitle = korean && project.titleKo ? project.titleKo : project.title;
   const [file, height, ...crop] = hero;
+  const lead = project.heroVideo
+    ? `<video src="${project.heroVideo}" poster="./assets/${file}" aria-label="${projectTitle}" autoplay muted playsinline controls loop style="display:block;width:100%;aspect-ratio:16/9"></video>`
+    : workPhoto(file, height, crop, true);
   document.title = `${projectTitle.replaceAll('\n', ' ')} | YHC GROUP`;
   document.body.classList.toggle('production-detail', project.production);
   content.innerHTML = `
-    <div class="project-hero">${workPhoto(file, height, crop, true)}${back}</div>
+    <div class="project-hero">${lead}${back}</div>
     <div class="project-article" style="--article-height:${project.articleHeight}">
       <div><h1>${projectTitle.replaceAll('\n', '<br>')}</h1>
         <dl>${project.credits.map(([label, value]) => `<div><dt>${label}</dt><dd>${value}</dd></div>`).join('')}</dl>
       </div>
       ${project.info.length ? `<div class="project-info">${project.info.map(([label, value]) => `<section><h2>${label}</h2><p>${value}</p></section>`).join('')}</div>` : ''}
     </div>
+    ${project.heroVideo ? `<div class="project-hero">${workPhoto(file, height, crop)}</div>` : ''}
     ${photos.map(([image, imageHeight, ...imageCrop]) => workPhoto(image, imageHeight, imageCrop)).join('')}`;
   const callout = document.querySelector('.contact-callout');
   callout.style.setProperty('--footer-height', project.footerHeight);

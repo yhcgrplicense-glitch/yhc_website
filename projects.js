@@ -128,6 +128,7 @@ export const projects = {
     production: false
   },
   "acc-focus": {
+    heroVideo: "./acc-shinmyeong.mp4",
     title: "ACC DESIGN FOCUS — SHINMYEONG: MUGAMSEODA",
     titleKo: "ACC 디자인 포커스 〈신명: 무감서다〉",
     credits: [["Date", "2021"], ["Service", "Spatial Design"]],
