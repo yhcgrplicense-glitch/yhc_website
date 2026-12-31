@@ -674,7 +674,14 @@ html:lang(ko) .about-page .contact-callout h2{
 }
 .project-content[data-project="bangrangja"] > .page-photo:has(img[src$="gallery-09.png"]){background:#fafafa}
 .project-content[data-project="bangrangja"] > .page-photo img[src$=".png"]{object-fit:contain;padding:10%}
-.project-content > .page-photo:has(img:is([src$="silk-road-gallery-01.jpg"],[src$="dasibom-gallery-09.jpg"])){
+.project-content[data-project="silk-road"] .project-hero{
+  padding-top:clamp(96px,9vw,150px);
+}
+.project-content[data-project="silk-road"] .project-hero .page-photo{
+  width:min(65%,520px,46svh);margin-inline:auto;
+}
+.project-content[data-project="silk-road"] .project-hero img{object-fit:contain}
+.project-content > .page-photo:has(img[src$="dasibom-gallery-09.jpg"]){
   width:min(100%,800px);margin-inline:auto;
 }
 @media(min-width:741px){

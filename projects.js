@@ -415,7 +415,7 @@ export const projects = {
     titleKo: "아시아문화지도 실크로드, 혜초의 길",
     title: "ASIA CULTURE MAP\nSILK ROAD – THE ROAD OF HAECHO",
     credits: [["Date", "2021"], ["Client", "GIST (Gwangju Institute of Science and Technology)"], ["Director", "YunHyuk Chang"], ["D.O.P", "Yoonho Jang"], ["Camera Assistant", "Sam Hong"], ["Title/VFX", "YunHyuk Chang"], ["Edit", "Yoonho Jang"]],
-    media: [["../silk-road-original.png", 809.36], ["haecho-hd-02.jpg", 805], ["silk-road-3.jpg", 806], ["haecho-hd-01.jpg", 801], ["silk-road-5.jpg", 806], ["../silk-road-gallery-01.jpg", 2030.66]],
+    media: [["../silk-road-gallery-01.jpg", 2030.66], ["../silk-road-original.png", 809.36], ["haecho-hd-02.jpg", 805], ["silk-road-3.jpg", 806], ["haecho-hd-01.jpg", 801], ["silk-road-5.jpg", 806]],
     info: [],
     articleHeight: 649,
     footerHeight: 597,
