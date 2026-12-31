@@ -273,32 +273,62 @@ export function renderWork(content, korean) {
   const filters = content.querySelector('.work-filters');
   const buttons = [...filters.querySelectorAll('[data-category]')];
   const list = content.querySelector('.work-list');
-  // Bend both edges together, with the center trailing the scroll direction.
+  // A shared displacement map bows the image and its edges together.
+  const ramp = document.createElement('canvas');
+  ramp.width = 256;
+  ramp.height = 2;
+  const ctx = ramp.getContext('2d');
+  for (let x = 0; x < ramp.width; x++) {
+    const t = 2 * x / (ramp.width - 1) - 1;
+    ctx.fillStyle = `rgb(128,${Math.round(255 * t * t)},0)`;
+    ctx.fillRect(x, 0, 1, 2);
+  }
+  list.insertAdjacentHTML('beforebegin', `
+    <svg width="0" height="0" aria-hidden="true" style="position:absolute">
+      <filter id="work-bow" x="0%" y="-8%" width="100%" height="116%" color-interpolation-filters="sRGB">
+        <feImage href="${ramp.toDataURL()}" preserveAspectRatio="none" result="curve"/>
+        <feDisplacementMap in="SourceGraphic" in2="curve" xChannelSelector="R" yChannelSelector="G" scale="0"/>
+      </filter>
+    </svg>`);
+  const displacement = content.querySelector('#work-bow feDisplacementMap');
   const visibleCards = new Set();
   const observer = new IntersectionObserver(entries => {
     for (const {target: card, isIntersecting} of entries) {
       if (isIntersecting) visibleCards.add(card);
       else {
         visibleCards.delete(card);
-        card.style.removeProperty('clip-path');
+        card.style.removeProperty('filter');
+        card.style.removeProperty('transform');
       }
     }
-  }, { rootMargin: '120px 0px' });
-  const curve = Array.from({length: 21}, (_, i) => 1 - ((i - 10) / 10) ** 2);
-  function bendCards(speed) {
-    const depth = 2.4 * Math.tanh(speed / 3);
-    let clip = '';
-    if (Math.abs(depth) > .04) {
-      const top = [], bottom = [];
-      curve.forEach((weight, i) => {
-        const offset = depth * weight;
-        top.push(`${i * 5}% ${(Math.max(0, -depth) + offset).toFixed(3)}%`);
-        bottom.unshift(`${i * 5}% ${(100 - Math.max(0, depth) + offset).toFixed(3)}%`);
-      });
-      clip = `polygon(${top.concat(bottom).join(',')})`;
+  }, { rootMargin: '80px 0px' });
+
+  // Follow actual page movement, including native trackpad and touch momentum.
+  let lastY = scrollY, lastTime = performance.now(), bend = 0, bendFrame;
+  function drawBend(time) {
+    bendFrame = undefined;
+    const dt = Math.max(4, Math.min(34, time - lastTime));
+    const speed = (scrollY - lastY) / dt;
+    lastTime = time;
+    lastY = scrollY;
+    const amplitude = Math.min(18, list.clientWidth * .022);
+    const goal = amplitude * Math.tanh(speed / 1.15);
+    bend += (goal - bend) * (1 - Math.exp(-dt / (speed ? 42 : 95)));
+    if (reduceMotion.matches || (!speed && Math.abs(bend) < .35)) bend = 0;
+    displacement.setAttribute('scale', bend.toFixed(2));
+    // Give the leading edge a little more width as the card passes.
+    const tilt = bend ? `perspective(1300px) rotateX(${(-bend * .24).toFixed(2)}deg)` : '';
+    const filter = bend ? 'url("#work-bow")' : '';
+    for (const card of visibleCards) {
+      card.style.transform = tilt;
+      if (card.style.filter !== filter) card.style.filter = filter;
     }
-    for (const card of visibleCards) card.style.clipPath = clip;
+    if (bend) bendFrame = requestAnimationFrame(drawBend);
   }
+  window.addEventListener('scroll', () => {
+    if (reduceMotion.matches) { lastY = scrollY; return; }
+    bendFrame ??= requestAnimationFrame(drawBend);
+  }, { passive: true });
 
   // Keep fractional movement across frames, including small momentum events.
   const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
@@ -308,7 +338,6 @@ export function renderWork(content, korean) {
     cancelAnimationFrame(frameId);
     frameId = undefined;
     velocity = 0;
-    bendCards(0);
   }
   function advance(time) {
     const dt = Math.max(1, Math.min(50, time - previousTime));
@@ -320,7 +349,6 @@ export function renderWork(content, korean) {
     const change = (velocity + rate * distance) * dt;
     position = target + (distance + change) * decay;
     velocity = (velocity - rate * change) * decay;
-    bendCards(velocity);
     const done = Math.abs(position - target) < .25;
     window.scrollTo({top: done ? target : position, behavior: 'instant'});
     if (done) return resetMotion();
