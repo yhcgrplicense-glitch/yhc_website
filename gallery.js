@@ -160,8 +160,9 @@ export function galleryColumns(works) {
     const lane = lanes.reduce((a, b) => a.length <= b.length ? a : b);
     lane.push([work.home, null, 245, work.en, work.project ?? work.categories[0]]);
   }
-  // Keep both slots reserved. Haecho is rendered after the fixed layout.
-  return lanes.map(lane => lane.filter(([id]) => id !== 252 && id !== 253).map(([id, file, height, title, target]) => {
+  // Filter after placement so the existing columns keep their order.
+  const excluded = new Set([252, 253, 239, 244, 247]);
+  return lanes.map(lane => lane.filter(([id]) => !excluded.has(id)).map(([id, file, height, title, target]) => {
     // An original photograph owns its link, independent of Work inventory IDs.
     if (file) return [id, homePhotos[id] ?? file, height, title, target];
     const work = byHome.get(id);
@@ -181,26 +182,21 @@ export const photoLanes = [
 export const mosaic = [
   [15,"lukachiki",0,0,685,214],
   [16,"just-going",0,222,575,331],
-  [2,"sulluusu",593,235,369,276],
+  [2,"sulluusu",593,235,355,584],
   [0,"code-name",981,235,406,291,[107.3,100,-7.22,0]],
-  [17,"gut-trance",593,534,358,183,[100.02,118.73,-0.01,-18.73]],
   [1,"code-name",962,535,425,284],
   [22,"shallow-sea",1,570,356,301,[126.81,100,-16.07,0]],
-  [19,"seoul-autumn-concert",368,570,216,285,[235.72,100,-63.09,0]],
+  [19,"seoul-autumn-concert",370,570,214,424,[235.72,100,-63.09,0]],
   [3,"sonyeon-sonyeo-baekseo",600,831,787,163],
-  [21,"gut-trance",380,880,204,115],
   [18,"seongsu-bald",1,898,367,243],
-  [5,"gut-trance",380,1005,460,256],
-  [4,"gut-trance",853,1005,534,271],
   [7,"gugak-artist-lab",1,1140,354,170,[100.18,116.28,-0.09,-16.28]],
-  [11,"notated-human",365,1272,312,208],
-  [13,"the-operator",1009.8299999999999,1288.1499999999996,377.778,252.867],
+  [11,"notated-human",380,1008,607,254],
+  [13,"the-operator",1001,1008,387,254],
   [9,"acc-focus",683,1289,314,271,[134,100,-33.92,0]],
   [6,"lone-digger",0,1328,355,204,[103.37,100.29,-3.37,-0.24]],
-  [10,"acc-focus",372,1491,300,187],
+  [10,"acc-focus",372,1276,297,404],
   [8,"lost-face",1,1548,360,230,[114.05,100,-10.31,0]],
-  [23,"shinmyeong-mugamseoda",1163,1560,225,249],
-  [20,"eugene",795,1578,350,231],
+  [23,"shinmyeong-mugamseoda",795,1578,593,231],
   [12,"the-operator",371,1698,407,271],
   [14,"the-operator",1,1794,360,240],
   [25,"shinmyeong-gwangju",796,1827,592,266],
@@ -225,8 +221,10 @@ export function homeInventory(works) {
     ...original.map(work => work.project)
   ].filter(Boolean));
   const additions = new Map();
-  const haecho = original.find(work => work.home === 253);
-  if (haecho) additions.set(haecho.project, haecho);
+  for (const id of [253, 231, 252]) {
+    const work = original.find(item => item.home === id);
+    if (work) additions.set(work.project, work);
+  }
   for (const work of works) {
     if (originalHomes.has(work.home) || represented.has(work.project)) continue;
     const key = work.project || work.home;

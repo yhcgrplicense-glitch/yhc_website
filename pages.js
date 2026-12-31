@@ -523,7 +523,7 @@ export function renderProject(content, korean, url) {
   const [file, height, ...crop] = hero ?? [];
   const priorWork = workFrames.contribution.some(item => item.project === id && item.home !== 248);
   const credits = priorWork
-    ? [...project.credits, ['Completed while at', korean ? '[회사명]' : '[Company Name]']]
+    ? [...project.credits, ['Completed while at', 'easthug']]
     : project.credits;
   const renderPhoto = ([image, height, ...crop]) => workPhoto(image, height, crop);
   let lead = file ? workPhoto(file, height, crop, true) : '';

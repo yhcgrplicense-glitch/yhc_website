@@ -1,6 +1,6 @@
-import { homeInventory, galleryColumns, cardTitle, mosaic, photoLanes } from './gallery.js?v=yhc136';
+import { homeInventory, galleryColumns, cardTitle, mosaic, photoLanes } from './gallery.js?v=yhc138';
 import { projects } from './projects.js?v=yhc134';
-import { renderAbout, renderWork, renderProject, works } from './pages.js?v=yhc135';
+import { renderAbout, renderWork, renderProject, works } from './pages.js?v=yhc138';
 
 const email = 'yhcgrp.contact@gmail.com';
 const page = new URL(location.href);
@@ -395,20 +395,19 @@ if (document.body.classList.contains('home-page')) {
     archive.className = 'home-additions';
     archive.style.marginTop = 'calc(18 * var(--unit, 0px))';
     gallery.append(archive);
+    const closing = archive.appendChild(document.createElement('div'));
+    closing.className = 'home-closing';
     additions.forEach((work, index) => {
       const card = document.createElement('a');
       const label = cardTitle((initialKorean && work.ko) || work.en);
       card.className = 'card';
       card.dataset.id = work.home;
-      if (work.project === 'silk-road') {
-        // Keep the subtitle below the frame, including when later cards are added.
-        card.style.cssText = 'grid-column:1/-1;width:100%;height:auto;--position:50% 37%';
-      }
       card.href = work.project && projects[work.project]
         ? './project.html?id=' + encodeURIComponent(work.project) + '&from=home' + languageQuery
         : './work.html?category=' + encodeURIComponent(work.categories[0]) + languageQuery + '#work-' + work.home;
       card.setAttribute('aria-label', label);
-      card.style.aspectRatio = work.project === 'silk-road' ? '2.6' : String([1.65, 1.28, 1.42][Math.floor(index / 2) % 3]);
+      const inClosing = ['silk-road', 'operator-lightium-one', 'gonggam'].includes(work.project);
+      if (!inClosing) card.style.aspectRatio = String([1.65, 1.28, 1.42][Math.floor((index - 3) / 2) % 3]);
       const media = card.appendChild(document.createElement('span'));
       media.className = 'card-media';
       if (work.file) {
@@ -416,13 +415,13 @@ if (document.body.classList.contains('home-page')) {
         image.alt = '';
         image.loading = 'lazy';
         image.decoding = 'async';
-        image.src = './assets/' + work.file;
+        image.src = './assets/' + (work.project === 'gonggam' ? 'gonggam-4.jpg' : work.file);
       } else {
         card.classList.add('card-placeholder-link');
         media.classList.add('card-placeholder');
         media.textContent = label;
       }
-      archive.append(card);
+      (inClosing ? closing : archive).append(card);
       cards.push(card);
     });
   }
