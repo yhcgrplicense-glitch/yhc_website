@@ -522,9 +522,9 @@ export function renderProject(content, korean, url) {
   const projectTitle = korean && project.titleKo ? project.titleKo : project.title;
   const [file, height, ...crop] = hero ?? [];
   const priorWork = workFrames.contribution.some(item => item.project === id && item.home !== 248);
-  const creditNote = korean
-    ? 'YHC GROUP 대표가 [회사명] 재직 당시 참여한 프로젝트입니다.'
-    : 'YHC GROUP’s principal contributed to this project while at [Company Name].';
+  const credits = priorWork
+    ? [...project.credits, ['Completed while at', korean ? '[회사명]' : '[Company Name]']]
+    : project.credits;
   const renderPhoto = ([image, height, ...crop]) => workPhoto(image, height, crop);
   let lead = file ? workPhoto(file, height, crop, true) : '';
   if (project.heroVideo) {
@@ -537,8 +537,7 @@ export function renderProject(content, korean, url) {
     <div class="project-hero">${lead}${back}</div>
     <div class="project-article" style="--article-height:${project.articleHeight}">
       <div><h1>${projectTitle.replaceAll('\n', '<br>')}</h1>
-        <dl>${project.credits.map(([label, value]) => `<div><dt>${label}</dt><dd>${value}</dd></div>`).join('')}</dl>
-        ${priorWork ? `<p class="prior-work">${creditNote}</p>` : ''}
+        <dl>${credits.map(([label, value]) => `<div><dt>${label}</dt><dd>${value}</dd></div>`).join('')}</dl>
       </div>
       ${project.info.length ? `<div class="project-info">${project.info.map(([label, value]) => `<section><h2>${label}</h2><p>${value}</p></section>`).join('')}</div>` : ''}
     </div>
