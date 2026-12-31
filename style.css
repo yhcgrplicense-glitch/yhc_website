@@ -660,6 +660,13 @@ html:lang(ko) .about-page .contact-callout h2{
 .project-content[data-project="guri-2025"] .project-hero video{
   display:block;width:100%;aspect-ratio:16/9;pointer-events:none;object-fit:cover;
 }
+.project-content[data-project="guri-2025"] .project-article{
+  min-height:0;
+  padding-bottom:clamp(20px,2vw,36px);
+}
+.project-content[data-project="guri-2025"] img[src$="guri-photo-3.jpg"]{
+  object-position:50% 94%;
+}
 .project-content[data-project="guri-2025"] > .page-photo:has(img[src$="guri-photo-3.jpg"]){
   aspect-ratio:5/4;
 }
