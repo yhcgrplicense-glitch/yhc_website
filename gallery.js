@@ -160,7 +160,7 @@ export function galleryColumns(works) {
     const lane = lanes.reduce((a, b) => a.length <= b.length ? a : b);
     lane.push([work.home, null, 245, work.en, work.project ?? work.categories[0]]);
   }
-  // Remove the two interviews after placement so other cards keep their columns.
+  // Keep both slots reserved. Haecho is rendered after the fixed layout.
   return lanes.map(lane => lane.filter(([id]) => id !== 252 && id !== 253).map(([id, file, height, title, target]) => {
     // An original photograph owns its link, independent of Work inventory IDs.
     if (file) return [id, homePhotos[id] ?? file, height, title, target];
@@ -225,6 +225,8 @@ export function homeInventory(works) {
     ...original.map(work => work.project)
   ].filter(Boolean));
   const additions = new Map();
+  const haecho = original.find(work => work.home === 253);
+  if (haecho) additions.set(haecho.project, haecho);
   for (const work of works) {
     if (originalHomes.has(work.home) || represented.has(work.project)) continue;
     const key = work.project || work.home;

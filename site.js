@@ -1,4 +1,4 @@
-import { homeInventory, galleryColumns, cardTitle, mosaic, photoLanes } from './gallery.js?v=yhc120';
+import { homeInventory, galleryColumns, cardTitle, mosaic, photoLanes } from './gallery.js?v=yhc136';
 import { projects } from './projects.js?v=yhc134';
 import { renderAbout, renderWork, renderProject, works } from './pages.js?v=yhc135';
 
@@ -393,17 +393,22 @@ if (document.body.classList.contains('home-page')) {
   if (additions.length) {
     const archive = document.createElement('div');
     archive.className = 'home-additions';
+    archive.style.marginTop = 'calc(18 * var(--unit, 0px))';
     gallery.append(archive);
     additions.forEach((work, index) => {
       const card = document.createElement('a');
       const label = cardTitle((initialKorean && work.ko) || work.en);
       card.className = 'card';
       card.dataset.id = work.home;
+      if (work.project === 'silk-road') {
+        // Keep the subtitle below the frame, including when later cards are added.
+        card.style.cssText = 'grid-column:1/-1;width:100%;height:auto;--position:50% 37%';
+      }
       card.href = work.project && projects[work.project]
         ? './project.html?id=' + encodeURIComponent(work.project) + '&from=home' + languageQuery
         : './work.html?category=' + encodeURIComponent(work.categories[0]) + languageQuery + '#work-' + work.home;
       card.setAttribute('aria-label', label);
-      card.style.aspectRatio = String([1.65, 1.28, 1.42][Math.floor(index / 2) % 3]);
+      card.style.aspectRatio = work.project === 'silk-road' ? '2.6' : String([1.65, 1.28, 1.42][Math.floor(index / 2) % 3]);
       const media = card.appendChild(document.createElement('span'));
       media.className = 'card-media';
       if (work.file) {
