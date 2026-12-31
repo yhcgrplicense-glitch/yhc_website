@@ -161,7 +161,7 @@ export function galleryColumns(works) {
     lane.push([work.home, null, 245, work.en, work.project ?? work.categories[0]]);
   }
   // Filter after placement so the existing columns keep their order.
-  const excluded = new Set([252, 253, 239, 244, 247]);
+  const excluded = new Set([252, 253, 239, 244, 247, 215]);
   return lanes.map(lane => lane.filter(([id]) => !excluded.has(id)).map(([id, file, height, title, target]) => {
     // An original photograph owns its link, independent of Work inventory IDs.
     if (file) return [id, homePhotos[id] ?? file, height, title, target];

@@ -1,5 +1,5 @@
-import { columns, cardTitle } from './gallery.js?v=yhc120';
-import { projects } from './projects.js?v=yhc134';
+import { columns, cardTitle } from './gallery.js?v=yhc139';
+import { projects } from './projects.js?v=yhc139';
 import { clientLogos } from './about-logos.js';
 
 function photo(file, height, crop = [], eager = false) {
@@ -180,14 +180,14 @@ export const works = [
   { home: 261, ko: '2021 디스오리엔트: 에르고스피어', en: '2021 Disorient: Ergo-Sphere', project: 'ergosphere', file: 'yhc-ergo-05.jpg', categories: ['media', 'production'] },
   { home: 209, ko: '2024 서울시예술단 가을음악회', en: '2024 Seoul Metropolitan Arts Troupes Autumn Concert', project: 'seoul-autumn-concert', file: '서울시예술단 가을음악회 (2024)무대 조감도 1.jpeg', categories: ['production', 'spatial'] },
   { home: 210, ko: '2024 프릴리베베', en: '2024 Frilly Bebe', project: 'frilly-bebe', file: 'frilly-bebe-01.jpg', categories: ['production'] },
-  { home: 211, ko: '2023 창3동 도시재생아카이빙', en: '2023 Chang 3-dong Urban Regeneration Archive', categories: ['production'] },
-  { home: 212, ko: '2023 용산구 스마트도시 부서별 성과', en: '2023 Yongsan Smart City Department Results', categories: ['production'] },
-  { home: 213, ko: '2023 의정부 스마트도시', en: '2023 Uijeongbu Smart City', categories: ['production'] },
+  { home: 211, project: 'chang3-archive', ko: '2023 창3동 도시재생아카이빙', en: '2023 Chang 3-dong Urban Regeneration Archive', categories: ['production'] },
+  { home: 212, project: 'yongsan-smart-city', ko: '2023 용산구 스마트도시 부서별 성과', en: '2023 Yongsan Smart City Department Results', categories: ['production'] },
+  { home: 213, project: 'uijeongbu-smart-city', ko: '2023 의정부 스마트도시', en: '2023 Uijeongbu Smart City', categories: ['production'] },
   { home: 214, ko: '2023 개발×사경 매칭데이', en: '2023 Development × Social Economy Matching Day', categories: ['production'] },
   { home: 215, ko: '2023 양천구 신월3동 스마트리빙랩', en: '2023 Yangcheon-gu Sinwol 3-dong Smart Living Lab', project: 'sinwol-lab', file: 'sinwol-lab-02.jpg', categories: ['production'] },
   { home: 216, ko: '2023 충남 다회용기', en: '2023 Chungnam Reusable Containers', project: 'chungnam-reuse', file: '../chungnam-reuse-gallery-02.jpg', categories: ['production'] },
   { home: 217, ko: '2022 종로구 수어통역 사인커넥트', en: '2022 Jongno Sign Language Interpretation Sign Connect', categories: ['production'] },
-  { home: 218, ko: '2021 창부애가', en: '2021 Changbu Aega', categories: ['production'] },
+  { home: 218, project: 'gugak-artist-lab', ko: '2021 창부애가', en: '2021 Changbu Aega', categories: ['production'] },
   { home: 252, ko: '2021 정책주간지 공감', en: '2021 Gonggam Weekly Policy Magazine', project: 'gonggam', file: 'gonggam-notext.png', zoom: 145, cover: 'gonggam-1.jpg', categories: ['production'] },
   { home: 253, ko: '2021 광주 아시아문화지도 실크로드, 혜초의 길', en: '2021 Gwangju — Silk Road: The Road of Haecho', project: 'silk-road', file: 'haecho-hd-01.jpg', zoom: 118, categories: ['production'] },
   { home: 254, ko: '2021 사근동 도시재생 아카이빙', en: '2021 Sageun Urban Regeneration Archive', project: 'sageun-documentary', file: 'sageun-archive-03.png', categories: ['production'] },
@@ -401,7 +401,7 @@ export function renderWork(content, korean) {
         ? workPhoto(file, 810, crop, index === 0)
         : '<div class="work-card-placeholder" aria-hidden="true"></div>';
       return href
-        ? `<a class="work-card" id="work-${home}" href="./project.html?${href}${home === 229 ? '&venue=kepco' : ''}${query}" data-title="${safeTitle}" aria-label="${safeTitle}">${image}<span class="work-card-title"></span></a>`
+        ? `<a class="work-card" id="work-${home}" href="./project.html?${href}${home === 229 ? '&venue=kepco' : ''}${query}" data-title="${safeTitle}" aria-label="${safeTitle}">${image}<span class="work-card-title"${file ? '' : ' style="opacity:1;transform:none"'}></span></a>`
         : `<div class="work-card" id="work-${home}" role="img" data-title="${safeTitle}" aria-label="${safeTitle}">${image}<span class="work-card-title" style="opacity:1;transform:none"></span></div>`;
     }).join('');
     for (const card of list.querySelectorAll('.work-card')) {
@@ -534,7 +534,7 @@ export function renderProject(content, korean, url) {
   document.title = `${projectTitle.replaceAll('\n', ' ')} | YHC GROUP`;
   document.body.classList.toggle('production-detail', project.production);
   content.innerHTML = `
-    <div class="project-hero">${lead}${back}</div>
+    <div class="project-hero${lead ? '' : ' project-hero-text'}">${lead}${back}</div>
     <div class="project-article" style="--article-height:${project.articleHeight}">
       <div><h1>${projectTitle.replaceAll('\n', '<br>')}</h1>
         <dl>${credits.map(([label, value]) => `<div><dt>${label}</dt><dd>${value}</dd></div>`).join('')}</dl>

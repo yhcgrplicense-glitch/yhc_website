@@ -1,6 +1,6 @@
-import { homeInventory, galleryColumns, cardTitle, mosaic, photoLanes } from './gallery.js?v=yhc138';
-import { projects } from './projects.js?v=yhc134';
-import { renderAbout, renderWork, renderProject, works } from './pages.js?v=yhc138';
+import { homeInventory, galleryColumns, cardTitle, mosaic, photoLanes } from './gallery.js?v=yhc139';
+import { projects } from './projects.js?v=yhc139';
+import { renderAbout, renderWork, renderProject, works } from './pages.js?v=yhc139';
 
 const email = 'yhcgrp.contact@gmail.com';
 const page = new URL(location.href);
@@ -311,7 +311,8 @@ if (document.body.classList.contains('home-page')) {
         lane.append(card);
       }
       else {
-        if (project && featured.has(projectId)) return;
+        // Keep the existing Changbu Aega title card linked to its Gugak Artist Lab film.
+        if (project && featured.has(projectId) && id !== 218) return;
         if (project) featured.add(projectId);
         remaining.push(card);
       }
@@ -359,7 +360,7 @@ if (document.body.classList.contains('home-page')) {
     [207,574,0,301,440,'54% 50%'],
     [211,893,290,235,194], [212,1146,290,242,194], [200,0,333,556,107],
     [203,355,458,520,290], [216,893,502,495,290],
-    [213,0,458,337,308], [214,355,766,254.5,145], [215,627.5,766,247.5,145,'60% 50%',.78],
+    [213,0,458,337,308], [214,355,766,520,145],
     [201,0,784,337,390,'36% 50%',.72], [217,893,810,272,207],
     [218,1183,810,205,207], [223,355,929,520,300],
     [255,893,1035,495,282], [248,0,1192,337,235],

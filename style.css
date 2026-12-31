@@ -815,3 +815,9 @@ html:lang(ko) [data-project="acc-focus"] .project-article h1 {
   line-height:1.15;
 }
 .project-article .prior-work{margin-top:1.3em;color:#c3c3c3;font-size:clamp(13px,1vw,16px);line-height:1.5;word-break:keep-all}
+
+/* Keep text-only projects below the fixed header and back link. */
+.project-hero-text{height:clamp(138px,calc(10.28vw + 56px),216px)}
+.production-detail .project-hero-text + .project-article{padding-top:32px}
+.production-detail .project-article{row-gap:clamp(28px,3vw,54px)}
+.production-detail .project-info{max-width:72ch}
