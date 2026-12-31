@@ -273,6 +273,33 @@ export function renderWork(content, korean) {
   const filters = content.querySelector('.work-filters');
   const buttons = [...filters.querySelectorAll('[data-category]')];
   const list = content.querySelector('.work-list');
+  // Bend both edges together, with the center trailing the scroll direction.
+  const visibleCards = new Set();
+  const observer = new IntersectionObserver(entries => {
+    for (const {target: card, isIntersecting} of entries) {
+      if (isIntersecting) visibleCards.add(card);
+      else {
+        visibleCards.delete(card);
+        card.style.removeProperty('clip-path');
+      }
+    }
+  }, { rootMargin: '120px 0px' });
+  const curve = Array.from({length: 21}, (_, i) => 1 - ((i - 10) / 10) ** 2);
+  function bendCards(speed) {
+    const depth = 2.4 * Math.tanh(speed / 3);
+    let clip = '';
+    if (Math.abs(depth) > .04) {
+      const top = [], bottom = [];
+      curve.forEach((weight, i) => {
+        const offset = depth * weight;
+        top.push(`${i * 5}% ${(Math.max(0, -depth) + offset).toFixed(3)}%`);
+        bottom.unshift(`${i * 5}% ${(100 - Math.max(0, depth) + offset).toFixed(3)}%`);
+      });
+      clip = `polygon(${top.concat(bottom).join(',')})`;
+    }
+    for (const card of visibleCards) card.style.clipPath = clip;
+  }
+
   // Keep fractional movement across frames, including small momentum events.
   const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
   let position, target, previousTime, frameId;
@@ -281,6 +308,7 @@ export function renderWork(content, korean) {
     cancelAnimationFrame(frameId);
     frameId = undefined;
     velocity = 0;
+    bendCards(0);
   }
   function advance(time) {
     const dt = Math.max(1, Math.min(50, time - previousTime));
@@ -292,6 +320,7 @@ export function renderWork(content, korean) {
     const change = (velocity + rate * distance) * dt;
     position = target + (distance + change) * decay;
     velocity = (velocity - rate * change) * decay;
+    bendCards(velocity);
     const done = Math.abs(position - target) < .25;
     window.scrollTo({top: done ? target : position, behavior: 'instant'});
     if (done) return resetMotion();
@@ -322,15 +351,15 @@ export function renderWork(content, korean) {
   }
   reduceMotion.addEventListener('change', resetMotion);
 
-  let cards = [];
   function renderCategory(category) {
     resetMotion();
+    observer.disconnect();
+    visibleCards.clear();
     const frames = workFrames[category];
     buttons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.category === category)));
     list.dataset.category = category;
     if (!frames.length) {
       list.innerHTML = `<p class="work-empty" role="status">${korean ? '등록된 작품이 없습니다.' : 'No projects in this category yet.'}</p>`;
-      cards = [];
       return;
     }
     list.innerHTML = frames.map((frame, index) => {
@@ -347,8 +376,10 @@ export function renderWork(content, korean) {
         ? `<a class="work-card" id="work-${home}" href="./project.html?${href}${home === 229 ? '&venue=kepco' : ''}${query}" data-title="${safeTitle}" aria-label="${safeTitle}">${image}<span class="work-card-title"></span></a>`
         : `<div class="work-card" id="work-${home}" role="img" data-title="${safeTitle}" aria-label="${safeTitle}">${image}<span class="work-card-title" style="opacity:1;transform:none"></span></div>`;
     }).join('');
-    cards = [...list.querySelectorAll('.work-card')];
-    for (const card of cards) card.querySelector('.work-card-title').textContent = card.dataset.title;
+    for (const card of list.querySelectorAll('.work-card')) {
+      card.querySelector('.work-card-title').textContent = card.dataset.title;
+      observer.observe(card);
+    }
     list.querySelectorAll('.work-card .page-photo img').forEach(image => {
       image.addEventListener('error', () => {
         const placeholder = document.createElement('div');
