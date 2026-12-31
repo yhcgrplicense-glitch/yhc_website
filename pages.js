@@ -311,16 +311,24 @@ export function renderWork(content, korean) {
     const speed = (scrollY - lastY) / dt;
     lastTime = time;
     lastY = scrollY;
-    const amplitude = Math.min(18, list.clientWidth * .022);
-    const goal = amplitude * Math.tanh(speed / 1.15);
-    bend += (goal - bend) * (1 - Math.exp(-dt / (speed ? 42 : 95)));
-    if (reduceMotion.matches || (!speed && Math.abs(bend) < .35)) bend = 0;
-    displacement.setAttribute('scale', bend.toFixed(2));
-    // Give the leading edge a little more width as the card passes.
-    const tilt = bend ? `perspective(1300px) rotateX(${(-bend * .24).toFixed(2)}deg)` : '';
+    // Narrow the passing cards most at the viewport center.
+    const goal = Math.tanh(speed / 2.6);
+    bend += (goal - bend) * (1 - Math.exp(-dt / (speed ? 38 : 90)));
+    if (reduceMotion.matches || (!speed && Math.abs(bend) < .003)) bend = 0;
+    const halfHeight = innerHeight / 2;
+    const centers = Array.from(visibleCards, card => {
+      const rect = card.getBoundingClientRect();
+      return [card, Math.tanh((rect.top + rect.height / 2 - halfHeight) / halfHeight)];
+    });
+    displacement.setAttribute('scale', (bend * list.clientWidth * .01).toFixed(2));
     const filter = bend ? 'url("#work-bow")' : '';
-    for (const card of visibleCards) {
-      card.style.transform = tilt;
+    for (const [card, center] of centers) {
+      const strength = Math.abs(bend);
+      const width = 1 - strength * (.068 - .032 * center ** 2);
+      const tilt = strength * center * 5;
+      card.style.transform = bend
+        ? `perspective(1300px) rotateX(${tilt.toFixed(3)}deg) scaleX(${width.toFixed(5)})`
+        : '';
       if (card.style.filter !== filter) card.style.filter = filter;
     }
     if (bend) bendFrame = requestAnimationFrame(drawBend);
@@ -333,22 +341,15 @@ export function renderWork(content, korean) {
   // Keep fractional movement across frames, including small momentum events.
   const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
   let position, target, previousTime, frameId;
-  let velocity = 0;
   function resetMotion() {
     cancelAnimationFrame(frameId);
     frameId = undefined;
-    velocity = 0;
   }
   function advance(time) {
     const dt = Math.max(1, Math.min(50, time - previousTime));
     previousTime = time;
-    // Critically damped motion retains speed between ticks without overshooting.
-    const distance = position - target;
-    const rate = 1 / 52;
-    const decay = Math.exp(-rate * dt);
-    const change = (velocity + rate * distance) * dt;
-    position = target + (distance + change) * decay;
-    velocity = (velocity - rate * change) * decay;
+    // Cover 10% of the remaining distance per 60 Hz frame at any refresh rate.
+    position += (target - position) * (1 - Math.pow(.9, dt * 60 / 1000));
     const done = Math.abs(position - target) < .25;
     window.scrollTo({top: done ? target : position, behavior: 'instant'});
     if (done) return resetMotion();
@@ -363,14 +364,13 @@ export function renderWork(content, korean) {
 
     if (frameId == null || (target - position) * dy < 0) {
       position = target = window.scrollY;
-      velocity = 0;
     }
     const limit = document.documentElement.scrollHeight - innerHeight;
     target = Math.max(0, Math.min(limit, target + dy * (mode === 1 ? 18 : 1)));
     if (target === position) return resetMotion();
     event.preventDefault();
     if (frameId == null) {
-      previousTime = performance.now() - 8;
+      previousTime = performance.now() - 12;
       frameId = requestAnimationFrame(advance);
     }
   }, {passive: false});
