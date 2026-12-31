@@ -1,6 +1,6 @@
 import { homeInventory, galleryColumns, cardTitle, mosaic, photoLanes } from './gallery.js?v=yhc120';
-import { projects } from './projects.js?v=yhc133';
-import { renderAbout, renderWork, renderProject, works } from './pages.js?v=yhc133';
+import { projects } from './projects.js?v=yhc134';
+import { renderAbout, renderWork, renderProject, works } from './pages.js?v=yhc134';
 
 const email = 'yhcgrp.contact@gmail.com';
 const page = new URL(location.href);
@@ -341,7 +341,9 @@ if (document.body.classList.contains('home-page')) {
     img.alt = '';
     img.loading = 'lazy';
     img.decoding = 'async';
-    img.src = './assets/home83-' + String(number).padStart(2,'0') + '.jpg';
+    img.src = number === 27 && projectId === 'seongsu'
+      ? './seongsu-center-3.png'
+      : './assets/home83-' + String(number).padStart(2,'0') + '.jpg';
     if (crop) {
       const [width,height,left,top] = crop;
       img.style.cssText = `position:absolute;width:${width}%;height:${height}%;left:${left}%;top:${top}%`;

@@ -134,7 +134,7 @@ export const projects = {
     title: "SULLUUSU",
     titleKo: "술루우수우",
     credits: [["Date", "2021"], ["Service", "Stage Design"]],
-    media: [["sulluusu-stage-03.jpg", 955], ["sulluusu-stage-02.jpg", 761], ["sulluusu-stage-04.jpg", 1079], ["../sulluusu-gallery-01.jpg", 1018.28], ["../sulluusu-gallery-02.jpg", 1034.92], ["../sulluusu-gallery-03.jpg", 993.06], ["../sulluusu-gallery-04.jpg", 1046.42], ["../sulluusu-gallery-05.jpg", 1006.32]],
+    media: [["sulluusu-stage-03.jpg", 955], ["sulluusu-stage-02.jpg", 761], ["sulluusu-stage-04.jpg", 1079], ["../sulluusu-gallery-02.jpg", 1034.92], ["../sulluusu-gallery-03.jpg", 993.06], ["../sulluusu-gallery-04.jpg", 1046.42], ["../sulluusu-gallery-05.jpg", 1006.32]],
     info: [["PROJECT DESCRIPTION", "2021년 7월 23일부터 25일까지 국립아시아문화전당 예술극장 극장2에서 선보인 〈술루우수우〉의 무대와 영상을 디자인했습니다."]],
     articleHeight: 450,
     footerHeight: 552,
