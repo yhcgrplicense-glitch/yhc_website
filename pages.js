@@ -273,36 +273,47 @@ export function renderWork(content, korean) {
   const filters = content.querySelector('.work-filters');
   const buttons = [...filters.querySelectorAll('[data-category]')];
   const list = content.querySelector('.work-list');
-  // Interpolate discrete wheel ticks only. Leave gestures and small deltas native.
+  // Keep fractional movement across frames, including small momentum events.
   const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
-  let pending = 0, frameId, previousTime, nativeUntil = 0;
+  let position, target, previousTime, frameId;
+  let velocity = 0;
   function resetMotion() {
     cancelAnimationFrame(frameId);
     frameId = undefined;
-    pending = 0;
+    velocity = 0;
   }
   function advance(time) {
     const dt = Math.max(1, Math.min(50, time - previousTime));
     previousTime = time;
-    const step = Math.abs(pending) < 1 ? pending : pending * (1 - Math.exp(-dt / 55));
-    window.scrollBy({top: step, behavior: 'instant'});
-    pending -= step;
-    if (Math.abs(pending) < 0.5) return resetMotion();
+    // Critically damped motion retains speed between ticks without overshooting.
+    const distance = position - target;
+    const rate = 1 / 52;
+    const decay = Math.exp(-rate * dt);
+    const change = (velocity + rate * distance) * dt;
+    position = target + (distance + change) * decay;
+    velocity = (velocity - rate * change) * decay;
+    const done = Math.abs(position - target) < .25;
+    window.scrollTo({top: done ? target : position, behavior: 'instant'});
+    if (done) return resetMotion();
     frameId = requestAnimationFrame(advance);
   }
   window.addEventListener('wheel', event => {
-    const now = performance.now();
     const mode = event.deltaMode;
     const dy = event.deltaY;
-    if (mode === 0 && (Math.abs(dy) < 80 || !Number.isInteger(dy))) nativeUntil = now + 180;
     if (event.defaultPrevented || !event.cancelable || event.ctrlKey || event.metaKey ||
-        event.shiftKey || event.deltaX || !dy || mode === 2 || now < nativeUntil ||
-        reduceMotion.matches) return resetMotion();
+        event.shiftKey || !dy || Math.abs(event.deltaX) >= Math.abs(dy) ||
+        mode === 2 || reduceMotion.matches) return resetMotion();
+
+    if (frameId == null || (target - position) * dy < 0) {
+      position = target = window.scrollY;
+      velocity = 0;
+    }
+    const limit = document.documentElement.scrollHeight - innerHeight;
+    target = Math.max(0, Math.min(limit, target + dy * (mode === 1 ? 18 : 1)));
+    if (target === position) return resetMotion();
     event.preventDefault();
-    if (pending * dy < 0) pending = 0;
-    pending += dy * (mode === 1 ? 18 : 1);
     if (frameId == null) {
-      previousTime = now;
+      previousTime = performance.now() - 8;
       frameId = requestAnimationFrame(advance);
     }
   }, {passive: false});
