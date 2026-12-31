@@ -67,9 +67,37 @@ export const projects = {
     footerHeight: 552,
     production: true
   },
+  "dasibom": {
+    title: "DASIBOM",
+    titleKo: "다시봄",
+    credits: [["Date", "2026"], ["Service", "Media Art"]],
+    media: [["../dasibom-gallery-01.jpg", 810.0], ["../dasibom-gallery-02.jpg", 1080.25], ["../dasibom-gallery-03.jpg", 810.0], ["../dasibom-gallery-04.jpg", 810.0], ["../dasibom-gallery-05.jpg", 810.0], ["../dasibom-gallery-06.jpg", 810.0], ["../dasibom-gallery-07.jpg", 810.05], ["../dasibom-gallery-08.jpg", 810.0], ["../dasibom-gallery-09.jpg", 2036.86], ["../dasibom-gallery-10.jpg", 1234.29]],
+    info: [], articleHeight: 450, footerHeight: 552
+  },
+  "bangrangja": {
+    title: "BANGRANGJA",
+    titleKo: "방랑자",
+    credits: [["Date", "2026"], ["Service", "Performance"]],
+    media: [["../bangrangja-gallery-06.jpg", 810.0], ["../bangrangja-gallery-01.jpg", 1920.0], ["../bangrangja-gallery-02.jpg", 1920.0], ["../bangrangja-gallery-03.jpg", 1920.0], ["../bangrangja-gallery-04.jpg", 1920.0], ["../bangrangja-gallery-05.jpg", 1920.0], ["../bangrangja-gallery-07.jpg", 805.32], ["../bangrangja-gallery-08.jpg", 805.32], ["../bangrangja-gallery-09.png", 833.81], ["../bangrangja-gallery-10.png", 833.81]],
+    info: [], articleHeight: 450, footerHeight: 552
+  },
+  "chungnam-reuse": {
+    title: "CHUNGNAM REUSABLE CONTAINERS",
+    titleKo: "충남 다회용기",
+    credits: [["Date", "2023"], ["Service", "Production"]],
+    media: [["../chungnam-reuse-gallery-01.jpg", 864.0], ["../chungnam-reuse-gallery-02.jpg", 864.0]],
+    info: [], articleHeight: 450, footerHeight: 552, production: true
+  },
+  "love-messenger": {
+    title: "LOVE MESSENGER",
+    titleKo: "연극 〈연애차사〉 무대연출",
+    credits: [["Date", "2020"], ["Service", "Stage Direction"]],
+    media: [["../love-messenger-gallery-01.jpg", 753.9], ["../love-messenger-gallery-02.jpg", 1018.37]],
+    info: [], articleHeight: 450, footerHeight: 552
+  },
   "a-maze-ing": {
-    title: "A-maze-ing", credits: [["Date", "2022"]],
-    media: [], info: [], articleHeight: 320, footerHeight: 450
+    title: "A-maze-ing", titleKo: "어메이징", credits: [["Date", "2022"], ["Location", "Gyeongju"]],
+    media: [["../a-maze-ing-gallery-01.jpg", 810.0], ["../a-maze-ing-gallery-02.jpg", 810.0]], info: [], articleHeight: 320, footerHeight: 450
   },
   "guri-2025": {
     heroVideo: "./guri-film.mp4",
@@ -106,7 +134,7 @@ export const projects = {
     title: "SULLUUSU",
     titleKo: "술루우수우",
     credits: [["Date", "2021"], ["Service", "Stage Design"]],
-    media: [["sulluusu-stage-03.jpg", 955], ["sulluusu-stage-02.jpg", 761], ["sulluusu-stage-04.jpg", 1079], ["sulluusu-stage-01.png", 1035]],
+    media: [["sulluusu-stage-03.jpg", 955], ["sulluusu-stage-02.jpg", 761], ["sulluusu-stage-04.jpg", 1079], ["../sulluusu-gallery-01.jpg", 1018.28], ["../sulluusu-gallery-02.jpg", 1034.92], ["../sulluusu-gallery-03.jpg", 993.06], ["../sulluusu-gallery-04.jpg", 1046.42], ["../sulluusu-gallery-05.jpg", 1006.32]],
     info: [["PROJECT DESCRIPTION", "2021년 7월 23일부터 25일까지 국립아시아문화전당 예술극장 극장2에서 선보인 〈술루우수우〉의 무대와 영상을 디자인했습니다."]],
     articleHeight: 450,
     footerHeight: 552,
@@ -387,7 +415,7 @@ export const projects = {
     titleKo: "아시아문화지도 실크로드, 혜초의 길",
     title: "ASIA CULTURE MAP\nSILK ROAD – THE ROAD OF HAECHO",
     credits: [["Date", "2021"], ["Client", "GIST (Gwangju Institute of Science and Technology)"], ["Director", "YunHyuk Chang"], ["D.O.P", "Yoonho Jang"], ["Camera Assistant", "Sam Hong"], ["Title/VFX", "YunHyuk Chang"], ["Edit", "Yoonho Jang"]],
-    media: [["../silk-road-original.png", 809.36], ["haecho-hd-02.jpg", 805], ["silk-road-3.jpg", 806], ["haecho-hd-01.jpg", 801], ["silk-road-5.jpg", 806]],
+    media: [["../silk-road-original.png", 809.36], ["haecho-hd-02.jpg", 805], ["silk-road-3.jpg", 806], ["haecho-hd-01.jpg", 801], ["silk-road-5.jpg", 806], ["../silk-road-gallery-01.jpg", 2030.66]],
     info: [],
     articleHeight: 649,
     footerHeight: 597,

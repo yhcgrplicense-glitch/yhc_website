@@ -1,5 +1,5 @@
 import { columns, cardTitle } from './gallery.js?v=yhc120';
-import { projects } from './projects.js?v=yhc124';
+import { projects } from './projects.js?v=yhc132';
 import { clientLogos } from './about-logos.js';
 
 function photo(file, height, crop = [], eager = false) {
@@ -166,7 +166,7 @@ export const works = [
   { home: 322, ko: '2022 얕은 바다', en: '2022 Shallow Sea', project: 'shallow-sea', file: 'home83-22.jpg', categories: ['spatial'] },
   { home: 318, ko: '2026 대머리였던가 성수', en: '2026 Was Seongsu Bald?', project: 'seongsu-bald', file: 'home83-18.jpg', categories: ['spatial'] },
   { home: 316, ko: '2019 아니 그냥 죽으려고 그래', en: '2019 No, I’m Just Going to Die', project: 'just-going', file: 'home83-16.jpg', categories: ['spatial'] },
-  { home: 200, ko: '2026 다시봄', en: '2026 Dasibom', categories: ['media'] },
+  { home: 200, ko: '2026 다시봄', en: '2026 Dasibom', project: 'dasibom', file: '../dasibom-gallery-02.jpg', categories: ['media'] },
   { home: 201, ko: '2025 구리시 미디어아트', en: '2025 Guri Media Art', project: 'guri-2025', file: '../guri-photo-2.jpg', categories: ['media'] },
   { home: 202, ko: '2024 서울라이티움 — 더 오퍼레이터: 노테이티드 휴먼', en: '2024 Seoul Lightium — The Operator: Notated Human', project: 'notated-human', file: 'ex-notated-1.webp', categories: ['media'] },
   { home: 236, ko: '2023 더 오퍼레이터: 프로토타입', en: '2023 The Operator: prototype', project: 'the-operator', file: 'ex-prototype-1.webp', categories: ['media'] },
@@ -185,7 +185,7 @@ export const works = [
   { home: 213, ko: '2023 의정부 스마트도시', en: '2023 Uijeongbu Smart City', categories: ['production'] },
   { home: 214, ko: '2023 개발×사경 매칭데이', en: '2023 Development × Social Economy Matching Day', categories: ['production'] },
   { home: 215, ko: '2023 양천구 신월3동 스마트리빙랩', en: '2023 Yangcheon-gu Sinwol 3-dong Smart Living Lab', project: 'sinwol-lab', file: 'sinwol-lab-02.jpg', categories: ['production'] },
-  { home: 216, ko: '2023 충남 다회용기', en: '2023 Chungnam Reusable Containers', categories: ['production'] },
+  { home: 216, ko: '2023 충남 다회용기', en: '2023 Chungnam Reusable Containers', project: 'chungnam-reuse', file: '../chungnam-reuse-gallery-02.jpg', categories: ['production'] },
   { home: 217, ko: '2022 종로구 수어통역 사인커넥트', en: '2022 Jongno Sign Language Interpretation Sign Connect', categories: ['production'] },
   { home: 218, ko: '2021 창부애가', en: '2021 Changbu Aega', categories: ['production'] },
   { home: 252, ko: '2021 정책주간지 공감', en: '2021 Gonggam Weekly Policy Magazine', project: 'gonggam', file: 'gonggam-notext.png', zoom: 145, cover: 'gonggam-1.jpg', categories: ['production'] },
@@ -198,16 +198,16 @@ export const works = [
   { home: 222, ko: '2021 <코드: 정체성의 기록> 총괄', en: '2021 <Code: Register of Identity> — Direction', project: 'code-register', file: 'yhc-register-01.jpg', categories: ['spatial', 'media'] },
   { home: 223, ko: '2021 무용극 <춤의 정원> 무대영상디자인', en: '2021 <Garden of Dance> — Stage Visual Design', project: 'garden-of-dance-2021', file: 'garden-of-dance-2021-02.jpg', categories: ['spatial'] },
   { home: 225, ko: '2021 <청소의 원리> 무대·영상 디자인', en: '2021 <The Principle of Cleaning> — Stage & Visual Design', project: 'cleaning', file: 'cleaning-stage-03.jpg', zoom: 128, categories: ['spatial', 'production'] },
-  { home: 226, ko: '2020 연극 <연애차사> 무대연출', en: '2020 <Love Messenger> — Stage Direction', categories: ['spatial'] },
+  { home: 226, ko: '2020 연극 <연애차사> 무대연출', en: '2020 <Love Messenger> — Stage Direction', project: 'love-messenger', file: '../love-messenger-gallery-01.jpg', categories: ['spatial'] },
   { home: 227, ko: '2020 뮤지컬 <코드네임> 무대디자인', en: '2020 Musical <Code Name> — Stage Design', project: 'code-name', file: '코드네임_02_작음.jpg', cover: '코드네임_무대사진_05.jpg', categories: ['spatial'] },
   { home: 228, ko: '2017 한양대학교 예술극장 리모델링 디자인 총괄', en: '2017 Hanyang University Arts Theater — Renovation Design', categories: ['spatial'] },
   { home: 229, ko: '2023 더 오퍼레이터: 노테이티드 휴먼 — 한전아트센터', en: '2023 The Operator: Notated Human — KEPCO Art Center', project: 'notated-human', file: 'yhc-notated-kepco-01.jpg', cover: 'yhc-notated-kepco-03.jpg', categories: ['spatial'] },
   { home: 230, ko: '2024 한국콘텐츠진흥원', en: '2024 Korea Creative Content Agency', categories: ['spatial'] },
   { home: 231, ko: '2024 더 오퍼레이터 시리즈 1 — 서울라이티움', en: '2024 The Operator Series 1 — Seoul Lightium', project: 'operator-lightium-one', file: 'ex79-lightium-one-02.jpg', categories: ['spatial'] },
   { home: 232, ko: '2024 더 오퍼레이터 시리즈 2 — 서울라이티움', en: '2024 The Operator Series 2 — Seoul Lightium', project: 'notated-human', file: 'ex-notated-3.webp', cover: 'notated-lightium-01.jpg', categories: ['spatial'] },
-  { home: 233, ko: '2026 방랑자 (공연)', en: '2026 Bangrangja (Performance)', categories: ['spatial'] },
+  { home: 233, ko: '2026 방랑자 (공연)', en: '2026 Bangrangja (Performance)', project: 'bangrangja', file: '../bangrangja-gallery-06.jpg', categories: ['spatial'] },
   { home: 234, ko: '2025 소년소녀백서 (공연)', en: '2025 Sonyeon Sonyeo Baekseo (Performance)', project: 'sonyeon-sonyeo-baekseo', file: 'sonyeon-sonyeo-baekseo-02.jpg', categories: ['spatial'] },
-  { home: 238, ko: '2022 어메이징', en: '2022 A-maze-ing', project: 'a-maze-ing', categories: ['contribution'] },
+  { home: 238, ko: '2022 어메이징', en: '2022 A-maze-ing', project: 'a-maze-ing', file: '../a-maze-ing-gallery-02.jpg', categories: ['contribution'] },
   { home: 239, ko: '2022 뮤지컬 <유진과 유진> 무대디자인', en: '2022 Musical <Eugene & Eugene> — Stage Design', project: 'eugene', file: 'eugene-stage-02.jpg', categories: ['contribution'] },
   { home: 240, ko: '2021 <신명: 무감서다> 공간·파빌리온 디자인', en: '2021 <Shinmyeong: Mugamseoda> — Spatial & Pavilion Design', project: 'shinmyeong-mugamseoda', file: 'yhc-mugamseoda-02.jpg', categories: ['contribution'] },
   { home: 241, ko: '2021 광주 디자인 비엔날레 신명 공간기획·디자인', en: '2021 Gwangju Design Biennale — Shinmyeong Spatial Design', project: 'shinmyeong-gwangju', file: 'yhc-shinmyeong-gwangju-02.jpg', categories: ['contribution'] },

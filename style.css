@@ -669,7 +669,22 @@ html:lang(ko) .about-page .contact-callout h2{
 .project-content[data-project="guri-2025"] > .page-photo:nth-last-child(-n+2){
   width:50%;display:inline-block;vertical-align:top;
 }
-.project-content[data-project="a-maze-ing"] .project-hero{height:clamp(160px,16vw,280px)}
+.project-content[data-project="bangrangja"] > .page-photo:has(img[src$=".png"]){
+  display:inline-block;width:50%;vertical-align:top;
+}
+.project-content[data-project="bangrangja"] > .page-photo:has(img[src$="gallery-09.png"]){background:#fafafa}
+.project-content[data-project="bangrangja"] > .page-photo img[src$=".png"]{object-fit:contain;padding:10%}
+.project-content > .page-photo:has(img:is([src$="silk-road-gallery-01.jpg"],[src$="dasibom-gallery-09.jpg"])){
+  width:min(100%,800px);margin-inline:auto;
+}
+@media(min-width:741px){
+  .project-content[data-project="bangrangja"] > .page-photo:has(img[src*="bangrangja-gallery-0"]):nth-child(-n+6){
+    display:inline-block;width:50%;vertical-align:top;
+  }
+  .project-content[data-project="bangrangja"] > .page-photo:has(img[src$="gallery-05.jpg"]){
+    width:min(65%,850px);margin-inline:auto;
+  }
+}
 
 
 /* Figma gallery composition and continuing archive */
